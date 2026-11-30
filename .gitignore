@@ -1,0 +1,10 @@
+*.o
+*.cvimodel
+*.f32
+*.f32pack
+*.npz
+*.fit
+*.uimg
+__pycache__/
+src/act_e2e_infer
+src/act_packed_bench
