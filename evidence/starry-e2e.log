@@ -1,0 +1,38 @@
+ACT_STARRY_E2E_INIT
+Linux starry 10.0.0 10.0.0 riscv64 GNU/Linux
+root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200 earlycon=sbi riscv.fwsz=0x80000 init=/bin/sh -- /mnt/data/codex-act-20261117/optimization-20261130/e2e/run_starry_e2e.sh
+crw-rw-rw-    1 root     root      240,   0 Jan  1 00:00 /dev/cvi-tpu0
+crw-rw-rw-    1 root     root       10,  56 Jan  1 00:00 /dev/ion
+-rwxr-xr-x    1 root     root         55520 Jan  1  1970 /mnt/data/codex-act-20261117/optimization-20261130/e2e/act_e2e_infer
+=== ACT_STARRY_E2E_MODEL stage7 ===
+-rw-------    1 root     root      91439160 Jan  1  1970 /mnt/data/codex-act-20261117/optimization-20261130/accuracy/act_backbone_stage7.cvimodel
+ACT_E2E_META os="Linux starry 10.0.0 riscv64" binary_bytes=55520 model_path=/mnt/data/codex-act-20261117/optimization-20261130/accuracy/act_backbone_stage7.cvimodel model_bytes=91439160 runs=5 warmup=1 dead_zone=0.005000
+ACT_E2E_MEM_BEFORE total_kib=249408 free_kib=228362 avail_kib=231730 cached_kib=3368 anon_kib=2320
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 14:56:26 For platform cv181x
+Max SharedMem size:1206272
+ACT_E2E_MODEL_LOADED load_ms=26190.623 ion_bytes=unavailable peak_rss_kib=2788 mem_avail_delta_kib=99401 mem_free_kib=130977 mem_avail_kib=132329 cached_kib=1352
+ACT_E2E_FRAME id=frame_000000 img_src=320x240 raw_state=0.0000,0.0000 norm_state=-0.433692,-1.000000 preprocess_ms=119.899 forward_mean_ms=80.070 forward_p95_ms=80.208 postprocess_ms=0.018 e2e_ms=199.986 step0_left_vel=-0.001270 step0_right_vel=0.007422 step0_gripper=-0.000000 step0_turn_delta=+0.008691 steering=LEFT peak_rss_kib=2788 ion_bytes=unavailable
+ACT_E2E_FRAME id=frame_000227 img_src=320x240 raw_state=0.0000,0.0000 norm_state=-0.433692,-1.000000 preprocess_ms=78.931 forward_mean_ms=80.058 forward_p95_ms=80.076 postprocess_ms=0.018 e2e_ms=159.006 step0_left_vel=0.005762 step0_right_vel=0.000000 step0_gripper=-0.000000 step0_turn_delta=-0.005762 steering=RIGHT peak_rss_kib=2788 ion_bytes=unavailable
+ACT_E2E_DONE ion_bytes_after_cleanup=unavailable peak_rss_kib=2788 mem_avail_after_kib=231607 mem_avail_retained_kib=123 cached_after_kib=1400
+ACT_STARRY_E2E_BITEXACT_MATCH stage7
+=== ACT_STARRY_E2E_MODEL late34_encoder_ffn ===
+-rw-------    1 root     root      76090128 Jan  1  1970 /mnt/data/codex-act-20261117/optimization-20261130/targeted/late34_encoder_ffn.cvimodel
+ACT_E2E_META os="Linux starry 10.0.0 riscv64" binary_bytes=55520 model_path=/mnt/data/codex-act-20261117/optimization-20261130/targeted/late34_encoder_ffn.cvimodel model_bytes=76090128 runs=5 warmup=1 dead_zone=0.005000
+ACT_E2E_MEM_BEFORE total_kib=249408 free_kib=227882 avail_kib=231478 cached_kib=3596 anon_kib=2264
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 15:18:21 For platform cv181x
+Max SharedMem size:1206272
+ACT_E2E_MODEL_LOADED load_ms=21296.612 ion_bytes=unavailable peak_rss_kib=2700 mem_avail_delta_kib=84091 mem_free_kib=131067 mem_avail_kib=147387 cached_kib=16320
+ACT_E2E_FRAME id=frame_000000 img_src=320x240 raw_state=0.0000,0.0000 norm_state=-0.433692,-1.000000 preprocess_ms=79.172 forward_mean_ms=66.885 forward_p95_ms=66.943 postprocess_ms=0.018 e2e_ms=146.074 step0_left_vel=-0.001270 step0_right_vel=0.007422 step0_gripper=-0.000000 step0_turn_delta=+0.008691 steering=LEFT peak_rss_kib=3088 ion_bytes=unavailable
+ACT_E2E_FRAME id=frame_000227 img_src=320x240 raw_state=0.0000,0.0000 norm_state=-0.433692,-1.000000 preprocess_ms=61.211 forward_mean_ms=66.839 forward_p95_ms=67.025 postprocess_ms=0.018 e2e_ms=128.068 step0_left_vel=0.005762 step0_right_vel=0.000000 step0_gripper=-0.000000 step0_turn_delta=-0.005762 steering=RIGHT peak_rss_kib=3092 ion_bytes=unavailable
+ACT_E2E_DONE ion_bytes_after_cleanup=unavailable peak_rss_kib=3092 mem_avail_after_kib=231388 mem_avail_retained_kib=90 cached_after_kib=1416
+ACT_STARRY_E2E_BITEXACT_MATCH late34_encoder_ffn
+=== ACT_STARRY_E2E_SHA256 ===
+02434e3af4773d2cdb9db20c24c20279821732b0a27af1af00499f73ffe6678d  /mnt/data/codex-act-20261117/optimization-20261130/e2e/act_e2e_infer
+7053bab59ac4668c68c92ecd8ead30d824c2574de236f5a311cea067ef29afd2  /mnt/data/codex-act-20261117/optimization-20261130/accuracy/act_backbone_stage7.cvimodel
+3f5c367f7435de5e3d42aef5b44add410fac1b330a3ebdd535411b11e0d0cd0e  /mnt/data/codex-act-20261117/optimization-20261130/targeted/late34_encoder_ffn.cvimodel
+b5653f6cf3652f4bf130b25b089209d8782044df57293ccd3bd3c577769a110e  /mnt/data/codex-act-20261117/inputs/frame_000000.jpg
+3a1dd8bfac02a5fd044ea97c595c0a336e982cd498bf90aef22be1fe3b813767  /mnt/data/codex-act-20261117/inputs/frame_000227.jpg
+ACT_STARRY_E2E_PASSED
+ACT_STARRY_E2E_RESET

@@ -1,0 +1,15 @@
+# Verified SHA-256 digests recorded on StarryOS 10.0.0 and Buildroot Linux (SG2002 / LicheeRV Nano)
+# Binaries and raw official sample inputs
+02434e3af4773d2cdb9db20c24c20279821732b0a27af1af00499f73ffe6678d  act_e2e_infer
+b5653f6cf3652f4bf130b25b089209d8782044df57293ccd3bd3c577769a110e  frame_000000.jpg
+3a1dd8bfac02a5fd044ea97c595c0a336e982cd498bf90aef22be1fe3b813767  frame_000227.jpg
+
+# Compiled CV181x/SG2002 TPU models (.cvimodel)
+7053bab59ac4668c68c92ecd8ead30d824c2574de236f5a311cea067ef29afd2  act_backbone_stage7.cvimodel
+3f5c367f7435de5e3d42aef5b44add410fac1b330a3ebdd535411b11e0d0cd0e  late34_encoder_ffn.cvimodel
+
+# Upstream PyTorch checkpoint and 666-frame regression anchors (from evidence/provenance.json)
+e3fd21a39e22d756da1229847d15a991ebfe550f9a3eccd0e31d55cdef98d2ed  proj57_model_checkpoint.pt
+c22c3eeae45e2e940aec209d908a01fe91981dd3ad8725336b71ba8ee81674e6  all_board_inputs.tar.gz
+422fbfde395d874c7ec78418ca3f173377fb5fb5750395cc7b4461e7f6d3f831  pytorch-all.f32
+210f48523d06560fd86919091c9792b17112bd5426d2e65274d799b7412c91f3  board-bf16-all.f32

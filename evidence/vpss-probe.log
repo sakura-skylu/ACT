@@ -1,0 +1,6 @@
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 15:15:01 For platform cv181x
+Max SharedMem size:1206272
+VPSS frame 224x224 format=2 stride=256/256/256
+VPSS frame 224x224 format=2 stride=256/256/256
+VPSS_PHYSICAL_INPUT_MATCHES_COPY_FOR_TWO_FRAMES
