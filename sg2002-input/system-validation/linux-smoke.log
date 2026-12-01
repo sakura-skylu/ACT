@@ -1,0 +1,24 @@
+ACT_STAGE7_TRIAL_INIT
+Linux licheervnano-f2fa 5.10.4-tag- #10 PREEMPT Mon Dec 29 19:52:50 CST 2025 riscv64 GNU/Linux
+root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200 earlycon=sbi riscv.fwsz=0x80000 release loglevel=0
+crw-------    1 root     root      246,   0 Jan  1 00:46 /dev/cvi-tpu0
+crw-------    1 root     root       10,  63 Jan  1 00:46 /dev/ion
+ACT_STAGE7_FRAME 000000
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 14:56:26 For platform cv181x
+Max SharedMem size:1206272
+input name=image fmt=0 count=150528 bytes=602112
+input name=state fmt=0 count=2 bytes=8
+input name=latent fmt=0 count=32 bytes=128
+output name=action_Add_f32 fmt=0 count=24
+load_ms=8890.598 forward_mean_ms=76.911 p95_ms=76.925 stable=1 peak_rss_kib=1768 ion_bytes=93085696
+ACT_STAGE7_FRAME 000227
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 14:56:26 For platform cv181x
+Max SharedMem size:1206272
+input name=image fmt=0 count=150528 bytes=602112
+input name=state fmt=0 count=2 bytes=8
+input name=latent fmt=0 count=32 bytes=128
+output name=action_Add_f32 fmt=0 count=24
+load_ms=8144.326 forward_mean_ms=76.908 p95_ms=76.941 stable=1 peak_rss_kib=1768 ion_bytes=93085696
+ACT_STAGE7_TRIAL_PASSED

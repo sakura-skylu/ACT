@@ -1,0 +1,20 @@
+{
+  "frame_count": 666,
+  "board_directory": "/mnt/data/codex-act-20261117",
+  "proj57_source": {
+    "repository": "https://github.com/chenlongos/proj57",
+    "commit": "6705a2624f33a2ef69663bc3b84cd50b7f1be8d2"
+  },
+  "pytorch_checkpoint": {
+    "repository": "https://huggingface.co/bobodai/proj57_model",
+    "revision": "294847a4c873ae739f11292bcc7847535418ec11",
+    "sha256": "e3fd21a39e22d756da1229847d15a991ebfe550f9a3eccd0e31d55cdef98d2ed"
+  },
+  "board_fixture_archive_sha256": "c22c3eeae45e2e940aec209d908a01fe91981dd3ad8725336b71ba8ee81674e6",
+  "pytorch_fp32_output_sha256": "422fbfde395d874c7ec78418ca3f173377fb5fb5750395cc7b4461e7f6d3f831",
+  "board_bf16_output_sha256": "210f48523d06560fd86919091c9792b17112bd5426d2e65274d799b7412c91f3",
+  "max_abs_error_vs_two_saved_pytorch_anchors": 3.5762787e-7,
+  "exploratory_dead_zone": 0.005,
+  "turn_definition": "right_vel - left_vel after action denormalization",
+  "holdout_note": "602 board fixtures after excluding the 64 selected calibration frames. The dataset is a single existing fixture corpus, with no independent driving episode claimed."
+}

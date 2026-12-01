@@ -1,0 +1,26 @@
+ACT_STAGE7_TRIAL_INIT
+Linux starry 10.0.0 10.0.0 riscv64 GNU/Linux
+root=/dev/mmcblk0p2 rootwait rw console=ttyS0,115200 earlycon=sbi riscv.fwsz=0x80000 init=/bin/sh -- /mnt/data/codex-act-20261117/optimization-20261130/starry-stage7/run_starry_stage7.sh
+cat: can't open '/proc/version': No such file or directory
+crw-rw-rw-    1 root     root      240,   0 Jan  1 00:00 /dev/cvi-tpu0
+crw-rw-rw-    1 root     root       10,  56 Jan  1 00:00 /dev/ion
+ACT_STAGE7_FRAME 000000
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 14:56:26 For platform cv181x
+Max SharedMem size:1206272
+input name=image fmt=0 count=150528 bytes=602112
+input name=state fmt=0 count=2 bytes=8
+input name=latent fmt=0 count=32 bytes=128
+output name=action_Add_f32 fmt=0 count=24
+load_ms=25810.893 forward_mean_ms=80.044 p95_ms=80.143 stable=1 peak_rss_kib=1336 ion_bytes=0
+ACT_STAGE7_FRAME 000227
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 14:56:26 For platform cv181x
+Max SharedMem size:1206272
+input name=image fmt=0 count=150528 bytes=602112
+input name=state fmt=0 count=2 bytes=8
+input name=latent fmt=0 count=32 bytes=128
+output name=action_Add_f32 fmt=0 count=24
+load_ms=25690.177 forward_mean_ms=80.062 p95_ms=80.200 stable=1 peak_rss_kib=1336 ion_bytes=0
+ACT_STAGE7_TRIAL_PASSED
+ACT_STAGE7_TRIAL_RESET

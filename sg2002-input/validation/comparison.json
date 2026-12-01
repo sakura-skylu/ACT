@@ -1,0 +1,114 @@
+{
+  "dead_zone": 0.005,
+  "frame_000227_pytorch_turn": -0.005804979887678918,
+  "models": {
+    "bf16": {
+      "mean_forward_ms": 86.467656,
+      "mean_pipeline_ms": 87.15481,
+      "ion_mib": 96.8828125,
+      "active_frames": 462,
+      "reversals": 0,
+      "prediction_in_dead_zone": 6,
+      "turn_mae": 0.000575898807720661,
+      "turn_p99": 0.0016552686937938432,
+      "chunk_rmse": 0.00039146961444246005,
+      "frame_000227_turn": -0.0057617188358563,
+      "holdout": {
+        "total_frames": 602,
+        "active_frames": 406,
+        "reversals": 0,
+        "prediction_in_dead_zone": 6
+      }
+    },
+    "mixed": {
+      "mean_forward_ms": 49.865382,
+      "mean_pipeline_ms": 54.069231,
+      "ion_mib": 50.66796875,
+      "active_frames": 462,
+      "reversals": 64,
+      "prediction_in_dead_zone": 16,
+      "turn_mae": 0.00929554067979055,
+      "turn_p99": 0.03485341645558798,
+      "chunk_rmse": 0.012931338205331417,
+      "frame_000227_turn": 0.005957031338766683
+    },
+    "decoder_bf16": {
+      "mean_forward_ms": 55.132773,
+      "mean_pipeline_ms": 58.109841,
+      "ion_mib": 68.43359375,
+      "active_frames": 462,
+      "reversals": 52,
+      "prediction_in_dead_zone": 66,
+      "turn_mae": 0.0022988719598543697,
+      "turn_p99": 0.010748948913051937,
+      "chunk_rmse": 0.01094795597939615,
+      "frame_000227_turn": 0.004589843818394002
+    },
+    "backbone_int8": {
+      "mean_forward_ms": 65.053711,
+      "mean_pipeline_ms": 68.726783,
+      "ion_mib": 85.65234375,
+      "active_frames": 462,
+      "reversals": 50,
+      "prediction_in_dead_zone": 60,
+      "turn_mae": 0.0023384603139206487,
+      "turn_p99": 0.013221174824553409,
+      "chunk_rmse": 0.011061739080734422,
+      "frame_000227_turn": 0.0009765625145519152
+    },
+    "backbone-input-p99.99": {
+      "mean_forward_ms": 65.089583,
+      "mean_pipeline_ms": 68.751436,
+      "ion_mib": 85.65234375,
+      "active_frames": 462,
+      "reversals": 0,
+      "prediction_in_dead_zone": 52,
+      "turn_mae": 0.0015083380726935883,
+      "turn_p99": 0.014420305705373076,
+      "chunk_rmse": 0.006908371240120404,
+      "frame_000227_turn": -0.0023437500349245965,
+      "holdout": {
+        "total_frames": 602,
+        "active_frames": 406,
+        "reversals": 0,
+        "prediction_in_dead_zone": 49
+      }
+    },
+    "backbone-stage7": {
+      "mean_forward_ms": 77.154378,
+      "mean_pipeline_ms": 77.850247,
+      "ion_mib": 88.7734375,
+      "active_frames": 462,
+      "reversals": 0,
+      "prediction_in_dead_zone": 3,
+      "turn_mae": 0.0005807303347916574,
+      "turn_p99": 0.0014920170827510543,
+      "chunk_rmse": 0.0004951513857496049,
+      "frame_000227_turn": -0.007128906356228981,
+      "holdout": {
+        "total_frames": 602,
+        "active_frames": 406,
+        "reversals": 0,
+        "prediction_in_dead_zone": 3
+      }
+    },
+    "backbone-stratified": {
+      "mean_forward_ms": 65.118495,
+      "mean_pipeline_ms": 68.806782,
+      "ion_mib": 85.65234375,
+      "active_frames": 462,
+      "reversals": 0,
+      "prediction_in_dead_zone": 53,
+      "turn_mae": 0.001457762394242945,
+      "turn_p99": 0.013473682306314738,
+      "chunk_rmse": 0.006667210037987823,
+      "frame_000227_turn": -0.0029296875436557457,
+      "holdout": {
+        "total_frames": 602,
+        "active_frames": 406,
+        "reversals": 0,
+        "prediction_in_dead_zone": 50
+      }
+    }
+  }
+}

@@ -1,0 +1,417 @@
+2026/11/30 15:14:57 - INFO : TPU-MLIR v1.30.2-20260831
+Entering FusePreprocessPass.
+Inserting DWConvOp.
+output_bytes: 96, before group, NetStatisticPass total_bytes: 118677746
+Can not open hash file from all available paths:
+  - current directory: 4290640667669873320
+[                                                  ] 0%                                                  ] 0%#                                               ] 6%#                                            ] 12%#                                         ] 18%#                                    ] 28%#                                 ] 34%#                              ] 40%#                           ] 46%#                         ] 50%#                      ] 56%#                   ] 62%#                ] 68%#           ] 78%#        ] 84%#     ] 90%#  ] 96%#] 100%[                                                  ] 0%                                                  ] 0%#                                               ] 6%#                                            ] 12%#                                         ] 18%#                                    ] 28%#                                 ] 34%#                              ] 40%#                           ] 46%#                         ] 50%#                      ] 56%#                   ] 62%#                ] 68%#           ] 78%#        ] 84%#     ] 90%#  ] 96%#] 100%Dumping LgConfig!
+Global Configs:
+  shape_secs_search_strategy = 0
+  structure_detect_opt = 1
+Search Method Config: sc_method_quick_search
+  CSECS_SEARCH_RECORD_THRESHOLD = -1
+  DSECS_SEARCH_RECORD_THRESHOLD = -1
+  HSECS_SEARCH_RECORD_THRESHOLD = -1
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = -1
+  WSECS_SEARCH_RECORD_THRESHOLD = -1
+Search Method Config: sc_method_search_better_v1
+  CSECS_SEARCH_RECORD_THRESHOLD = 3
+  DSECS_SEARCH_RECORD_THRESHOLD = 3
+  HSECS_SEARCH_RECORD_THRESHOLD = 3
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = 3
+  WSECS_SEARCH_RECORD_THRESHOLD = 3
+Search Method Config: sc_method_search_better_v2
+  CSECS_SEARCH_RECORD_THRESHOLD = 2
+  DSECS_SEARCH_RECORD_THRESHOLD = 2
+  HSECS_SEARCH_RECORD_THRESHOLD = 2
+  MAX_CSECS = 32
+  MAX_DSECS = 32
+  MAX_HSECS = 32
+  MAX_NSECS = 32
+  MAX_TRY_NUM = 20
+  MAX_WSECS = 32
+  NSECS_SEARCH_RECORD_THRESHOLD = 2
+  WSECS_SEARCH_RECORD_THRESHOLD = 2
+Load debugger file "act_sg2002_cv181x_bf16.layer_group_config.json" success!
+==---------------------------==
+Run LayerGroupSearchPass : 
+    Searching the optimal layer groups
+==---------------------------==
+
+=======================================================
+***** Dynamic Programming layer group with cluster ****
+=======================================================
+total num of base_group is 293
+process base group 0, layer_num=1, cluster_num=1
+process base group 1, layer_num=1, cluster_num=1
+process base group 2, layer_num=1, cluster_num=1
+process base group 3, layer_num=1, cluster_num=1
+process base group 4, layer_num=1, cluster_num=1
+process base group 5, layer_num=1, cluster_num=1
+process base group 6, layer_num=1, cluster_num=1
+process base group 7, layer_num=1, cluster_num=1
+process base group 8, layer_num=1, cluster_num=1
+process base group 9, layer_num=34, cluster_num=34
+Searching best group slices...
+Getting single group cost...
+
+Getting cost table...
+
+process base group 10, layer_num=1, cluster_num=1
+process base group 11, layer_num=1, cluster_num=1
+process base group 12, layer_num=1, cluster_num=1
+process base group 13, layer_num=1, cluster_num=1
+process base group 14, layer_num=1, cluster_num=1
+process base group 15, layer_num=1, cluster_num=1
+process base group 16, layer_num=1, cluster_num=1
+process base group 17, layer_num=1, cluster_num=1
+process base group 18, layer_num=1, cluster_num=1
+process base group 19, layer_num=1, cluster_num=1
+process base group 20, layer_num=1, cluster_num=1
+process base group 21, layer_num=1, cluster_num=1
+process base group 22, layer_num=1, cluster_num=1
+process base group 23, layer_num=1, cluster_num=1
+process base group 24, layer_num=1, cluster_num=1
+process base group 25, layer_num=1, cluster_num=1
+process base group 26, layer_num=1, cluster_num=1
+process base group 27, layer_num=1, cluster_num=1
+process base group 28, layer_num=1, cluster_num=1
+process base group 29, layer_num=1, cluster_num=1
+process base group 30, layer_num=1, cluster_num=1
+process base group 31, layer_num=1, cluster_num=1
+process base group 32, layer_num=1, cluster_num=1
+process base group 33, layer_num=1, cluster_num=1
+process base group 34, layer_num=1, cluster_num=1
+process base group 35, layer_num=1, cluster_num=1
+process base group 36, layer_num=1, cluster_num=1
+process base group 37, layer_num=1, cluster_num=1
+process base group 38, layer_num=1, cluster_num=1
+process base group 39, layer_num=1, cluster_num=1
+process base group 40, layer_num=1, cluster_num=1
+process base group 41, layer_num=1, cluster_num=1
+process base group 42, layer_num=1, cluster_num=1
+process base group 43, layer_num=1, cluster_num=1
+process base group 44, layer_num=1, cluster_num=1
+process base group 45, layer_num=1, cluster_num=1
+process base group 46, layer_num=1, cluster_num=1
+process base group 47, layer_num=1, cluster_num=1
+process base group 48, layer_num=1, cluster_num=1
+process base group 49, layer_num=1, cluster_num=1
+process base group 50, layer_num=1, cluster_num=1
+process base group 51, layer_num=1, cluster_num=1
+process base group 52, layer_num=1, cluster_num=1
+process base group 53, layer_num=1, cluster_num=1
+process base group 54, layer_num=1, cluster_num=1
+process base group 55, layer_num=1, cluster_num=1
+process base group 56, layer_num=1, cluster_num=1
+process base group 57, layer_num=1, cluster_num=1
+process base group 58, layer_num=1, cluster_num=1
+process base group 59, layer_num=1, cluster_num=1
+process base group 60, layer_num=1, cluster_num=1
+process base group 61, layer_num=1, cluster_num=1
+process base group 62, layer_num=1, cluster_num=1
+process base group 63, layer_num=1, cluster_num=1
+process base group 64, layer_num=1, cluster_num=1
+process base group 65, layer_num=1, cluster_num=1
+process base group 66, layer_num=1, cluster_num=1
+process base group 67, layer_num=1, cluster_num=1
+process base group 68, layer_num=1, cluster_num=1
+process base group 69, layer_num=1, cluster_num=1
+process base group 70, layer_num=1, cluster_num=1
+process base group 71, layer_num=1, cluster_num=1
+process base group 72, layer_num=1, cluster_num=1
+process base group 73, layer_num=1, cluster_num=1
+process base group 74, layer_num=1, cluster_num=1
+process base group 75, layer_num=1, cluster_num=1
+process base group 76, layer_num=1, cluster_num=1
+process base group 77, layer_num=1, cluster_num=1
+process base group 78, layer_num=1, cluster_num=1
+process base group 79, layer_num=1, cluster_num=1
+process base group 80, layer_num=1, cluster_num=1
+process base group 81, layer_num=1, cluster_num=1
+process base group 82, layer_num=1, cluster_num=1
+process base group 83, layer_num=1, cluster_num=1
+process base group 84, layer_num=1, cluster_num=1
+process base group 85, layer_num=1, cluster_num=1
+process base group 86, layer_num=1, cluster_num=1
+process base group 87, layer_num=1, cluster_num=1
+process base group 88, layer_num=1, cluster_num=1
+process base group 89, layer_num=1, cluster_num=1
+process base group 90, layer_num=1, cluster_num=1
+process base group 91, layer_num=1, cluster_num=1
+process base group 92, layer_num=1, cluster_num=1
+process base group 93, layer_num=1, cluster_num=1
+process base group 94, layer_num=1, cluster_num=1
+process base group 95, layer_num=1, cluster_num=1
+process base group 96, layer_num=1, cluster_num=1
+process base group 97, layer_num=1, cluster_num=1
+process base group 98, layer_num=1, cluster_num=1
+process base group 99, layer_num=1, cluster_num=1
+process base group 100, layer_num=1, cluster_num=1
+process base group 101, layer_num=1, cluster_num=1
+process base group 102, layer_num=1, cluster_num=1
+process base group 103, layer_num=1, cluster_num=1
+process base group 104, layer_num=1, cluster_num=1
+process base group 105, layer_num=1, cluster_num=1
+process base group 106, layer_num=1, cluster_num=1
+process base group 107, layer_num=1, cluster_num=1
+process base group 108, layer_num=1, cluster_num=1
+process base group 109, layer_num=1, cluster_num=1
+process base group 110, layer_num=1, cluster_num=1
+process base group 111, layer_num=1, cluster_num=1
+process base group 112, layer_num=1, cluster_num=1
+process base group 113, layer_num=1, cluster_num=1
+process base group 114, layer_num=1, cluster_num=1
+process base group 115, layer_num=1, cluster_num=1
+process base group 116, layer_num=1, cluster_num=1
+process base group 117, layer_num=1, cluster_num=1
+process base group 118, layer_num=1, cluster_num=1
+process base group 119, layer_num=1, cluster_num=1
+process base group 120, layer_num=1, cluster_num=1
+process base group 121, layer_num=1, cluster_num=1
+process base group 122, layer_num=1, cluster_num=1
+process base group 123, layer_num=1, cluster_num=1
+process base group 124, layer_num=1, cluster_num=1
+process base group 125, layer_num=1, cluster_num=1
+process base group 126, layer_num=1, cluster_num=1
+process base group 127, layer_num=1, cluster_num=1
+process base group 128, layer_num=1, cluster_num=1
+process base group 129, layer_num=1, cluster_num=1
+process base group 130, layer_num=1, cluster_num=1
+process base group 131, layer_num=1, cluster_num=1
+process base group 132, layer_num=1, cluster_num=1
+process base group 133, layer_num=1, cluster_num=1
+process base group 134, layer_num=1, cluster_num=1
+process base group 135, layer_num=1, cluster_num=1
+process base group 136, layer_num=1, cluster_num=1
+process base group 137, layer_num=1, cluster_num=1
+process base group 138, layer_num=1, cluster_num=1
+process base group 139, layer_num=1, cluster_num=1
+process base group 140, layer_num=1, cluster_num=1
+process base group 141, layer_num=1, cluster_num=1
+process base group 142, layer_num=1, cluster_num=1
+process base group 143, layer_num=1, cluster_num=1
+process base group 144, layer_num=1, cluster_num=1
+process base group 145, layer_num=1, cluster_num=1
+process base group 146, layer_num=1, cluster_num=1
+process base group 147, layer_num=1, cluster_num=1
+process base group 148, layer_num=1, cluster_num=1
+process base group 149, layer_num=1, cluster_num=1
+process base group 150, layer_num=1, cluster_num=1
+process base group 151, layer_num=1, cluster_num=1
+process base group 152, layer_num=1, cluster_num=1
+process base group 153, layer_num=1, cluster_num=1
+process base group 154, layer_num=1, cluster_num=1
+process base group 155, layer_num=1, cluster_num=1
+process base group 156, layer_num=1, cluster_num=1
+process base group 157, layer_num=1, cluster_num=1
+process base group 158, layer_num=1, cluster_num=1
+process base group 159, layer_num=1, cluster_num=1
+process base group 160, layer_num=1, cluster_num=1
+process base group 161, layer_num=1, cluster_num=1
+process base group 162, layer_num=1, cluster_num=1
+process base group 163, layer_num=1, cluster_num=1
+process base group 164, layer_num=1, cluster_num=1
+process base group 165, layer_num=1, cluster_num=1
+process base group 166, layer_num=1, cluster_num=1
+process base group 167, layer_num=1, cluster_num=1
+process base group 168, layer_num=1, cluster_num=1
+process base group 169, layer_num=1, cluster_num=1
+process base group 170, layer_num=1, cluster_num=1
+process base group 171, layer_num=1, cluster_num=1
+process base group 172, layer_num=1, cluster_num=1
+process base group 173, layer_num=1, cluster_num=1
+process base group 174, layer_num=1, cluster_num=1
+process base group 175, layer_num=1, cluster_num=1
+process base group 176, layer_num=1, cluster_num=1
+process base group 177, layer_num=1, cluster_num=1
+process base group 178, layer_num=1, cluster_num=1
+process base group 179, layer_num=1, cluster_num=1
+process base group 180, layer_num=1, cluster_num=1
+process base group 181, layer_num=1, cluster_num=1
+process base group 182, layer_num=1, cluster_num=1
+process base group 183, layer_num=1, cluster_num=1
+process base group 184, layer_num=1, cluster_num=1
+process base group 185, layer_num=1, cluster_num=1
+process base group 186, layer_num=1, cluster_num=1
+process base group 187, layer_num=1, cluster_num=1
+process base group 188, layer_num=1, cluster_num=1
+process base group 189, layer_num=1, cluster_num=1
+process base group 190, layer_num=1, cluster_num=1
+process base group 191, layer_num=1, cluster_num=1
+process base group 192, layer_num=1, cluster_num=1
+process base group 193, layer_num=1, cluster_num=1
+process base group 194, layer_num=1, cluster_num=1
+process base group 195, layer_num=1, cluster_num=1
+process base group 196, layer_num=1, cluster_num=1
+process base group 197, layer_num=1, cluster_num=1
+process base group 198, layer_num=1, cluster_num=1
+process base group 199, layer_num=1, cluster_num=1
+process base group 200, layer_num=1, cluster_num=1
+process base group 201, layer_num=1, cluster_num=1
+process base group 202, layer_num=1, cluster_num=1
+process base group 203, layer_num=1, cluster_num=1
+process base group 204, layer_num=1, cluster_num=1
+process base group 205, layer_num=1, cluster_num=1
+process base group 206, layer_num=1, cluster_num=1
+process base group 207, layer_num=1, cluster_num=1
+process base group 208, layer_num=1, cluster_num=1
+process base group 209, layer_num=1, cluster_num=1
+process base group 210, layer_num=1, cluster_num=1
+process base group 211, layer_num=1, cluster_num=1
+process base group 212, layer_num=1, cluster_num=1
+process base group 213, layer_num=1, cluster_num=1
+process base group 214, layer_num=1, cluster_num=1
+process base group 215, layer_num=1, cluster_num=1
+process base group 216, layer_num=1, cluster_num=1
+process base group 217, layer_num=1, cluster_num=1
+process base group 218, layer_num=1, cluster_num=1
+process base group 219, layer_num=1, cluster_num=1
+process base group 220, layer_num=1, cluster_num=1
+process base group 221, layer_num=1, cluster_num=1
+process base group 222, layer_num=1, cluster_num=1
+process base group 223, layer_num=1, cluster_num=1
+process base group 224, layer_num=1, cluster_num=1
+process base group 225, layer_num=1, cluster_num=1
+process base group 226, layer_num=1, cluster_num=1
+process base group 227, layer_num=1, cluster_num=1
+process base group 228, layer_num=1, cluster_num=1
+process base group 229, layer_num=1, cluster_num=1
+process base group 230, layer_num=1, cluster_num=1
+process base group 231, layer_num=1, cluster_num=1
+process base group 232, layer_num=1, cluster_num=1
+process base group 233, layer_num=1, cluster_num=1
+process base group 234, layer_num=1, cluster_num=1
+process base group 235, layer_num=1, cluster_num=1
+process base group 236, layer_num=1, cluster_num=1
+process base group 237, layer_num=1, cluster_num=1
+process base group 238, layer_num=1, cluster_num=1
+process base group 239, layer_num=1, cluster_num=1
+process base group 240, layer_num=1, cluster_num=1
+process base group 241, layer_num=1, cluster_num=1
+process base group 242, layer_num=1, cluster_num=1
+process base group 243, layer_num=1, cluster_num=1
+process base group 244, layer_num=1, cluster_num=1
+process base group 245, layer_num=1, cluster_num=1
+process base group 246, layer_num=1, cluster_num=1
+process base group 247, layer_num=1, cluster_num=1
+process base group 248, layer_num=1, cluster_num=1
+process base group 249, layer_num=1, cluster_num=1
+process base group 250, layer_num=1, cluster_num=1
+process base group 251, layer_num=1, cluster_num=1
+process base group 252, layer_num=1, cluster_num=1
+process base group 253, layer_num=1, cluster_num=1
+process base group 254, layer_num=1, cluster_num=1
+process base group 255, layer_num=1, cluster_num=1
+process base group 256, layer_num=1, cluster_num=1
+process base group 257, layer_num=1, cluster_num=1
+process base group 258, layer_num=1, cluster_num=1
+process base group 259, layer_num=1, cluster_num=1
+process base group 260, layer_num=1, cluster_num=1
+process base group 261, layer_num=1, cluster_num=1
+process base group 262, layer_num=1, cluster_num=1
+process base group 263, layer_num=1, cluster_num=1
+process base group 264, layer_num=1, cluster_num=1
+process base group 265, layer_num=1, cluster_num=1
+process base group 266, layer_num=1, cluster_num=1
+process base group 267, layer_num=1, cluster_num=1
+process base group 268, layer_num=1, cluster_num=1
+process base group 269, layer_num=1, cluster_num=1
+process base group 270, layer_num=1, cluster_num=1
+process base group 271, layer_num=1, cluster_num=1
+process base group 272, layer_num=1, cluster_num=1
+process base group 273, layer_num=1, cluster_num=1
+process base group 274, layer_num=1, cluster_num=1
+process base group 275, layer_num=1, cluster_num=1
+process base group 276, layer_num=1, cluster_num=1
+process base group 277, layer_num=1, cluster_num=1
+process base group 278, layer_num=1, cluster_num=1
+process base group 279, layer_num=1, cluster_num=1
+process base group 280, layer_num=1, cluster_num=1
+process base group 281, layer_num=1, cluster_num=1
+process base group 282, layer_num=1, cluster_num=1
+process base group 283, layer_num=1, cluster_num=1
+process base group 284, layer_num=1, cluster_num=1
+process base group 285, layer_num=1, cluster_num=1
+process base group 286, layer_num=1, cluster_num=1
+process base group 287, layer_num=1, cluster_num=1
+process base group 288, layer_num=1, cluster_num=1
+process base group 289, layer_num=1, cluster_num=1
+process base group 290, layer_num=1, cluster_num=1
+process base group 291, layer_num=1, cluster_num=1
+process base g================FINAL GROUP================
+GroupMethod_process time:1454803
+roup 292, layer_num=1, cluster_num=1
+==---------------------------==
+Run GroupPostTransformPass : 
+    Some transform after layer groups is determined
+==---------------------------==
+==---------------------------==
+Run TimeStepAssignmentPass : 
+    Assign timestep task for each group.
+==---------------------------==
+==---------------------------==
+Run LocalMemoryAllocationPass : 
+    Allocate local memory for all layer groups
+==---------------------------==
+==---------------------------==
+Run TimeStepCombinePass : 
+    Combine time step for better parallel balance
+==---------------------------==
+==---------------------------==
+Run GroupDataMoveOverlapPass : 
+    Overlap data move between two layer group
+==---------------------------==
+GmemAllocator use FitFirstAssign
+cv181x input tensor[1, 3,224,224]  pixel_format: RGB_PLANAR  y aligned:64  w aligned:64  c aligned:64  tensor size:172032 tensor dtype:7  dsize:1
+[Success] Create config file 'act_sg2002_cv181x_bf16.layer_group_config.json'.
+Content:
+{
+  "shape_secs_search_strategy": 0,
+  "structure_detect_opt": true,
+  "sc_method_configs": [
+    {
+      "sc_method": "sc_method_quick_search",
+      "MAX_TRY_NUM": 20
+    },
+    {
+      "sc_method": "sc_method_search_better_v1",
+      "NSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "CSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "DSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "HSECS_SEARCH_RECORD_THRESHOLD": 3,
+      "WSECS_SEARCH_RECORD_THRESHOLD": 3
+    },
+    {
+      "sc_method": "sc_method_search_better_v2",
+      "MAX_NSECS": 32,
+      "MAX_CSECS": 32,
+      "MAX_DSECS": 32,
+      "MAX_HSECS": 32,
+      "MAX_WSECS": 32,
+      "NSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "CSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "DSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "HSECS_SEARCH_RECORD_THRESHOLD": 2,
+      "WSECS_SEARCH_RECORD_THRESHOLD": 2
+    }
+  ]
+}
+[Running]: tpuc-opt act.mlir --processor-assign="chip=cv181x mode=BF16 num_device=1 num_core=1 addr_mode=auto high_precision=False" --processor-top-optimize --fuse-preprocess="mode=BF16 customization_format=RGB_PLANAR align=True" --convert-top-to-tpu="weightFileName=act_sg2002_cv181x_bf16_tpu_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal" --canonicalize --weight-fold -o act_sg2002_cv181x_bf16_tpu.mlir
+[Success]: tpuc-opt act.mlir --processor-assign="chip=cv181x mode=BF16 num_device=1 num_core=1 addr_mode=auto high_precision=False" --processor-top-optimize --fuse-preprocess="mode=BF16 customization_format=RGB_PLANAR align=True" --convert-top-to-tpu="weightFileName=act_sg2002_cv181x_bf16_tpu_weights.npz asymmetric=False doWinograd=False q_group_size=0 q_symmetric=False matmul_perchannel=False gelu_mode=normal" --canonicalize --weight-fold -o act_sg2002_cv181x_bf16_tpu.mlir
+[Running]: tpuc-opt act_sg2002_cv181x_bf16_tpu.mlir --mlir-disable-threading --strip-io-quant="quant_input=False quant_output=False quant_input_list= quant_output_list= quant_output_bf16=False quant_input_int8=False quant_output_int8=False " --processor-tpu-optimize --dev-parallel --weight-reorder  --subnet-divide="dynamic=False" --op-reorder --topo-sort --layer-group="opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=" --affine-opt  --core-parallel  --after-layergroup-weight-reorder  --address-assign -o act_sg2002_cv181x_bf16_final.mlir --debug_cmd=
+[Success]: tpuc-opt act_sg2002_cv181x_bf16_tpu.mlir --mlir-disable-threading --strip-io-quant="quant_input=False quant_output=False quant_input_list= quant_output_list= quant_output_bf16=False quant_input_int8=False quant_output_int8=False " --processor-tpu-optimize --dev-parallel --weight-reorder  --subnet-divide="dynamic=False" --op-reorder --topo-sort --layer-group="opt=2 group_by_cores=auto compress_mode=none debugger=0 disable_group_overlap=false lgcache=true config_filename= enable_lghash=False lghash_dir=" --affine-opt  --core-parallel  --after-layergroup-weight-reorder  --address-assign -o act_sg2002_cv181x_bf16_final.mlir --debug_cmd=
+[Running]: tpuc-opt act_sg2002_cv181x_bf16_final.mlir --codegen="model_file=bf16-aligned.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False" -o /dev/null
+[Success]: tpuc-opt act_sg2002_cv181x_bf16_final.mlir --codegen="model_file=bf16-aligned.cvimodel embed_debug_info=False model_version=latest bmodel_only=False gdma_check=False rvti=False" -o /dev/null

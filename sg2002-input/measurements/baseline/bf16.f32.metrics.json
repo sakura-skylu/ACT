@@ -1,0 +1,14 @@
+{
+  "frames":666,
+  "warmup":5,
+  "model_load_ms":8913.742680,
+  "forward_mean_ms":86.681130,
+  "forward_p50_ms":86.210320,
+  "forward_p95_ms":88.954000,
+  "forward_p99_ms":89.503920,
+  "input_read_mean_ms":61.365698,
+  "tensor_pipeline_mean_ms":148.046828,
+  "process_peak_rss_kib":3640,
+  "ion_used_before_cleanup_bytes":101588992,
+  "ion_used_after_cleanup_bytes":0
+}

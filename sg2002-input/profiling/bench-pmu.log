@@ -1,0 +1,38 @@
+version: 1.4.0
+act_sg2002 Build at 2026-11-17 16:06:48 For platform cv181x
+Max SharedMem size:1206272
+input name=image fmt=0 count=150528 bytes=602112
+input name=state fmt=0 count=2 bytes=8
+input name=latent fmt=0 count=32 bytes=128
+output name=action_Add_f32 fmt=0 count=24
+=======================inference total info ==========================
+cv181x_tpu_clock:         700Mhz, inferece_data:          139.80MB, inference_bw:        1625.51MB/s
+tdma_exe_tick:         30234957t, tiu_exe_tick           50394455t, inference_tick         60202096t
+tdma_exe_percent:         50.22%, tiu_exe_percent:          83.71%, paralellism_percent      133.93%
+tdma_exe_ms:             43.19ms, tiu_exe_ms:              71.99ms, inference_ms:            86.00ms
+=======================inference total info ==========================
+cv181x_tpu_clock:         700Mhz, inferece_data:          139.80MB, inference_bw:        1625.41MB/s
+tdma_exe_tick:         30233739t, tiu_exe_tick           50394455t, inference_tick         60205909t
+tdma_exe_percent:         50.22%, tiu_exe_percent:          83.70%, paralellism_percent      133.92%
+tdma_exe_ms:             43.19ms, tiu_exe_ms:              71.99ms, inference_ms:            86.01ms
+=======================inference total info ==========================
+cv181x_tpu_clock:         700Mhz, inferece_data:          139.80MB, inference_bw:        1625.68MB/s
+tdma_exe_tick:         30223483t, tiu_exe_tick           50394455t, inference_tick         60195942t
+tdma_exe_percent:         50.21%, tiu_exe_percent:          83.72%, paralellism_percent      133.93%
+tdma_exe_ms:             43.18ms, tiu_exe_ms:              71.99ms, inference_ms:            85.99ms
+=======================inference total info ==========================
+cv181x_tpu_clock:         700Mhz, inferece_data:          139.80MB, inference_bw:        1625.50MB/s
+tdma_exe_tick:         30229913t, tiu_exe_tick           50394455t, inference_tick         60202628t
+tdma_exe_percent:         50.21%, tiu_exe_percent:          83.71%, paralellism_percent      133.92%
+tdma_exe_ms:             43.19ms, tiu_exe_ms:              71.99ms, inference_ms:            86.00ms
+=======================inference total info ==========================
+cv181x_tpu_clock:         700Mhz, inferece_data:          139.80MB, inference_bw:        1625.36MB/s
+tdma_exe_tick:         30234840t, tiu_exe_tick           50394455t, inference_tick         60207603t
+tdma_exe_percent:         50.22%, tiu_exe_percent:          83.70%, paralellism_percent      133.92%
+tdma_exe_ms:             43.19ms, tiu_exe_ms:              71.99ms, inference_ms:            86.01ms
+=======================inference total info ==========================
+cv181x_tpu_clock:         700Mhz, inferece_data:          139.80MB, inference_bw:        1625.63MB/s
+tdma_exe_tick:         30224199t, tiu_exe_tick           50394455t, inference_tick         60197903t
+tdma_exe_percent:         50.21%, tiu_exe_percent:          83.71%, paralellism_percent      133.92%
+tdma_exe_ms:             43.18ms, tiu_exe_ms:              71.99ms, inference_ms:            86.00ms
+load_ms=10220.498 forward_mean_ms=732.257 p95_ms=732.257 stable=1 peak_rss_kib=12060 ion_bytes=102838272

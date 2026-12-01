@@ -1,0 +1,5 @@
+Results: /mnt/data/codex-act-20261117/optimization-20261130/smoke/targeted
+version: 1.4.0
+act_sg2002 Build at 2026-11-30 15:18:21 For platform cv181x
+Max SharedMem size:1206272
+frames=2 warmup=5 model_load_ms=6789.380000 batch_ms=131.028960 mean_frame_ms=65.514480 fps=15.263801 input_wait_and_fill_ms=1.750660 forward_mean_ms=63.660880 peak_rss_kib=4280 ion_before_bytes=77746176 ion_after_bytes=0

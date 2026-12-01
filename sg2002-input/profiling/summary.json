@@ -1,0 +1,71 @@
+{
+  "clock_mhz": 700.0,
+  "layer_trace_span_ms": 85.99664285714286,
+  "module_active_ms": {
+    "State and latent": 0.12943,
+    "Backbone": 46.96687,
+    "Vision projection": 0.35053142857142855,
+    "Glue and unattributed": 0.14786285714285713,
+    "Encoder": 25.665341428571427,
+    "Decoder": 12.714797142857142,
+    "Action head": 0.010327142857142858
+  },
+  "layer_active_times_can_overlap": true,
+  "engine_active_ms": {
+    "TDMA": 43.17742714285714,
+    "TIU": 71.99207857142858
+  },
+  "descriptor_sum_ms": {
+    "TIU BF16 Convolution": 43.42393285714286,
+    "TIU BF16 Matrix Multiplication": 26.04395,
+    "TDMA Matrix Load Compression": 15.07734,
+    "TDMA Tensor Load": 9.46546,
+    "TDMA Matrix Load": 7.663197142857143,
+    "TDMA Tensor Load Compression": 6.580888571428572,
+    "TDMA Tensor Store": 2.71174,
+    "TIU Lookup Table": 1.5038057142857142,
+    "TDMA Matrix Store": 1.0261742857142857,
+    "TDMA Tensor Move": 0.6526271428571429,
+    "TIU BF16 Element-wise Mul": 0.19368142857142856,
+    "TIU BF16 Element-wise Copy": 0.19172714285714285,
+    "TIU BF16 Element-wise Mac": 0.1553442857142857,
+    "TIU BF16 Average Pooling": 0.13054285714285715,
+    "TIU BF16 Max Pooling": 0.12929714285714286,
+    "TIU Element-wise Copy": 0.11365428571428571,
+    "TIU BF16 Element-wise Sub": 0.08398142857142857,
+    "TIU BF16 Element-wise Add": 0.022038571428571428,
+    "TIU Element-wise XOR": 0.00012285714285714287
+  },
+  "permutation_named_layer_sum_ms": 0.9588771428571429,
+  "run_modes": [
+    "TPU_STATIC"
+  ],
+  "explicit_cpu_ops": [],
+  "model_routines": [
+    "tpu"
+  ],
+  "deduplicated_graph_weight_bytes_by_module": {
+    "State and latent": 565248,
+    "Backbone": 22353024,
+    "Vision projection": 526336,
+    "Unattributed": 50176,
+    "Shared": 57344,
+    "Encoder": 34713600,
+    "Decoder": 40531968,
+    "Action head": 3084
+  },
+  "model_section_bytes": {
+    "weight": 98800784,
+    "cmdbuf": 1057560
+  },
+  "compiler_activation_bytes": {
+    "private_gmem_size": 0,
+    "shared_gmem_size": 1206272
+  },
+  "runtime_io_tensors": [
+    "input name=image fmt=0 count=150528 bytes=602112",
+    "input name=state fmt=0 count=2 bytes=8",
+    "input name=latent fmt=0 count=32 bytes=128",
+    "output name=action_Add_f32 fmt=0 count=24"
+  ]
+}

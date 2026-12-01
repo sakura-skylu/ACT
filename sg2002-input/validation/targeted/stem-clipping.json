@@ -1,0 +1,61 @@
+{
+  "scope": "retained unquantized TOP tensor dump, one input; thresholds are from the 64-frame calibration",
+  "layers": [
+    {
+      "name": "image",
+      "threshold": 2.0956736,
+      "calibration_max_abs": 2.4134207,
+      "saved_tensor_exceedance": 0.0,
+      "max_saved_channel_exceedance": 0.0
+    },
+    {
+      "name": "/backbone/backbone.2/Relu_output_0_Relu",
+      "threshold": 1.072992,
+      "calibration_max_abs": 5.4990182,
+      "saved_tensor_exceedance": 0.008442781409438776,
+      "max_saved_channel_exceedance": 0.09789540816326531
+    },
+    {
+      "name": "/backbone/backbone.4/backbone.4.0/relu/Relu_output_0_Relu",
+      "threshold": 0.9939743,
+      "calibration_max_abs": 3.6389914,
+      "saved_tensor_exceedance": 0.002610809948979592,
+      "max_saved_channel_exceedance": 0.028380102040816327
+    },
+    {
+      "name": "/backbone/backbone.4/backbone.4.0/conv2/Conv_output_0_Conv",
+      "threshold": 2.1628668,
+      "calibration_max_abs": 7.8533425,
+      "saved_tensor_exceedance": 0.00244140625,
+      "max_saved_channel_exceedance": 0.02646683673469388
+    },
+    {
+      "name": "/backbone/backbone.4/backbone.4.0/relu_1/Relu_output_0_Relu",
+      "threshold": 2.0998211,
+      "calibration_max_abs": 6.9666624,
+      "saved_tensor_exceedance": 0.0029894770408163264,
+      "max_saved_channel_exceedance": 0.039540816326530615
+    },
+    {
+      "name": "/backbone/backbone.4/backbone.4.1/relu/Relu_output_0_Relu",
+      "threshold": 0.996019,
+      "calibration_max_abs": 4.4887381,
+      "saved_tensor_exceedance": 0.0022819674744897957,
+      "max_saved_channel_exceedance": 0.03571428571428571
+    },
+    {
+      "name": "/backbone/backbone.4/backbone.4.1/conv2/Conv_output_0_Conv",
+      "threshold": 3.8383086,
+      "calibration_max_abs": 9.1669025,
+      "saved_tensor_exceedance": 0.0004434390943877551,
+      "max_saved_channel_exceedance": 0.010841836734693877
+    },
+    {
+      "name": "/backbone/backbone.4/backbone.4.1/relu_1/Relu_output_0_Relu",
+      "threshold": 2.9468932,
+      "calibration_max_abs": 12.0098419,
+      "saved_tensor_exceedance": 0.001180843431122449,
+      "max_saved_channel_exceedance": 0.012755102040816327
+    }
+  ]
+}

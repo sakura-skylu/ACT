@@ -1,0 +1,95 @@
+{
+  "holdout_frames": 602,
+  "dead_zone": 0.005,
+  "first_round_stage7": {
+    "mean_forward_ms": 77.154378,
+    "mean_pipeline_ms": 77.850247,
+    "ion_mib": 88.7734375,
+    "active_frames": 462,
+    "reversals": 0,
+    "prediction_in_dead_zone": 3,
+    "turn_mae": 0.0005807303347916574,
+    "turn_p99": 0.0014920170827510543,
+    "chunk_rmse": 0.0004951513857496049,
+    "frame_000227_turn": -0.007128906356228981,
+    "holdout": {
+      "total_frames": 602,
+      "active_frames": 406,
+      "reversals": 0,
+      "prediction_in_dead_zone": 3
+    }
+  },
+  "selected": "late34_encoder_ffn",
+  "models": {
+    "decoder_ffn": {
+      "forward_ms": 84.403259,
+      "pipeline_ms": 85.524891,
+      "ion_mib": 84.3359375,
+      "active_frames": 406,
+      "reversals": 59,
+      "suppressed": 52,
+      "turn_p99": 0.018364228276375356,
+      "chunk_rmse": 0.004940368616480444
+    },
+    "ffn": {
+      "forward_ms": 78.066034,
+      "pipeline_ms": 78.765037,
+      "ion_mib": 71.77734375,
+      "active_frames": 406,
+      "reversals": 59,
+      "suppressed": 52,
+      "turn_p99": 0.020236328128521566,
+      "chunk_rmse": 0.004928510354167527
+    },
+    "late234": {
+      "forward_ms": 62.983224,
+      "pipeline_ms": 63.703592,
+      "ion_mib": 86.15625,
+      "active_frames": 406,
+      "reversals": 0,
+      "suppressed": 0,
+      "turn_p99": 0.003795867559252196,
+      "chunk_rmse": 0.0014384029640484818
+    },
+    "late34": {
+      "forward_ms": 70.05498,
+      "pipeline_ms": 70.739715,
+      "ion_mib": 86.703125,
+      "active_frames": 406,
+      "reversals": 0,
+      "suppressed": 1,
+      "turn_p99": 0.0016647884497760007,
+      "chunk_rmse": 0.0007872115047503858
+    },
+    "late34_encoder_ffn": {
+      "forward_ms": 63.841671,
+      "pipeline_ms": 64.570116,
+      "ion_mib": 74.14453125,
+      "active_frames": 406,
+      "reversals": 0,
+      "suppressed": 1,
+      "turn_p99": 0.0018754349034344388,
+      "chunk_rmse": 0.0007838159603299328
+    },
+    "late34_linear1": {
+      "forward_ms": 65.787755,
+      "pipeline_ms": 66.496922,
+      "ion_mib": 74.140625,
+      "active_frames": 406,
+      "reversals": 59,
+      "suppressed": 100,
+      "turn_p99": 0.020137646855974897,
+      "chunk_rmse": 0.0059716386103518485
+    },
+    "stage7_ffn": {
+      "forward_ms": 68.78268,
+      "pipeline_ms": 69.502692,
+      "ion_mib": 63.671875,
+      "active_frames": 406,
+      "reversals": 59,
+      "suppressed": 49,
+      "turn_p99": 0.019623108597444136,
+      "chunk_rmse": 0.004954319525330295
+    }
+  }
+}
