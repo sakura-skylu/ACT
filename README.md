@@ -10,25 +10,32 @@
 
 ### 1. StarryOS 10.0.0 与 Buildroot Linux 端到端实板对比（原始 320×240 JPEG + 原始状态 `[0.0, 0.0]` → 转向决策）
 
-同一 `act_e2e_infer`（strip 后 **55,520 B / 54.2 KiB**）在两个操作系统上均以**逐字节一致**的输出通过官方左右转样例验证（详见 [evidence/starry-e2e.log](evidence/starry-e2e.log) 与 [evidence/buildroot-e2e-smoke.log](evidence/buildroot-e2e-smoke.log)）：
+纯 C 零 Python 引擎 `act_e2e_infer`（v1 strip 后 **54.2 KiB**；v2 含缓存暂存、系数复用、`count=2/3/4` 行序特化及双缓冲重叠流水线 `--pipeline` 后 **66.3 KiB**）已完成实板全链路验收（详见 [evidence/starry-e2e.log](evidence/starry-e2e.log)、[evidence/buildroot-e2e-smoke.log](evidence/buildroot-e2e-smoke.log) 与 [evidence/buildroot-e2e-v2.log](evidence/buildroot-e2e-v2.log)）：
 
-| 操作系统与模型 | 模型大小 | 冷加载耗时 | 预处理 | TPU 前向 (均值 / P95) | 后处理 | 端到端耗时 | 内存占用 (ION / StarryOS `MemAvailable` Δ) | 进程峰值 RSS | `frame_000000` / `frame_000227` 转向 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Buildroot · 全 BF16（基线） | 95.30 MiB | ~8.5 s | — | 86.47 ms | — | — | 96.88 MiB ION | — | 回归基线 |
-| Buildroot · Stage 4 INT8 (`act_backbone_stage7`) | 87.20 MiB | 8.17 s | 25.2–42.6 ms | 76.90 / 76.94 ms | 0.004 ms | 102.1–119.5 ms | 88.77 MiB ION（退出归零） | 3,576 KiB | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
-| Buildroot · 最快混合精度 (`late34_encoder_ffn`) | **72.56 MiB** | 6.79 s | **25.1–26.2 ms** | **63.55 / 63.57 ms** | 0.004 ms | **88.7–89.8 ms (~11.2 FPS)** | **74.14 MiB ION**（退出归零） | 3,608 KiB | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
-| **StarryOS 10.0.0 · Stage 4 INT8 (`act_backbone_stage7`)** | 87.20 MiB | 26.19 s | 78.9–119.9 ms | 80.06 / 80.21 ms | 0.018 ms | 159.0–200.0 ms | **97.07 MiB** (`MemAvail` Δ; 释放残留 123 KiB) | **2,788 KiB** | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
-| **StarryOS 10.0.0 · 最快混合精度 (`late34_encoder_ffn`)** | **72.56 MiB** | **21.30 s** | **61.2–79.2 ms** | **66.84 / 67.03 ms** | 0.018 ms | **128.1–146.1 ms (~7.8 FPS)** | **82.12 MiB** (`MemAvail` Δ; 释放残留 90 KiB) | **3,092 KiB** | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
+| 操作系统与模型 | 模型大小 | 冷加载耗时 | 预处理 (解码+缩放) | TPU 前向 (均值 / P95) | 端到端 (串行 / `--pipeline` 20 帧) | 内存占用 (ION / StarryOS `MemAvail` Δ) | `frame_000000` / `frame_000227` 转向 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Buildroot · 全 BF16（基线） | 95.30 MiB | ~8.5 s | — | 86.47 ms | — | 96.88 MiB ION | 回归基线 |
+| Buildroot · Stage 4 INT8 (`stage7`, v1) | 87.20 MiB | 8.17 s | 25.2–42.6 ms | 76.90 / 76.94 ms | 102.1–119.5 ms / — | 88.77 MiB ION（退出归零） | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
+| Buildroot · R1 最优 (`late34_encoder_ffn`, v2) | 72.56 MiB | 6.80 s | 21.65 ms (11.9+9.2) | 63.55 / 63.57 ms | 85.21 ms / **65.50 ms (15.27 FPS)** | 74.14 MiB ION（退出归零） | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
+| **Buildroot · R2 高精度双达标 (`late34_enc_all_dec0_ffn_dec012_attn`, v2)** | **60.65 MiB** | **5.68 s** | **21.74 ms** (11.8+9.3) | **59.94 / 59.96 ms** | 81.80 ms / **61.88 ms (16.16 FPS)** | **62.22 MiB ION**（退出归零） | **LEFT** (`+0.008691`) / **RIGHT** (`-0.006250`) |
+| **Buildroot · R2 速度均衡双达标 (`late234_enc_all_dec01_ffn`, v2)** | **61.73 MiB** | **5.78 s** | **21.77 ms** (11.9+9.2) | **53.56 / 53.59 ms** | 75.40 ms / **55.61 ms (17.98 FPS)** | **63.31 MiB ION**（退出归零） | **LEFT** (`+0.010742`) / **RIGHT** (`-0.005078`) |
+| **Buildroot · R2 极速极省双达标 (`late234_enc_all_dec012_ffn`, v2)** | **58.59 MiB** | **5.49 s** | **21.75 ms** (11.9+9.3) | **53.00 / 53.01 ms** | 74.76 ms / **55.03 ms (18.17 FPS)** | **60.17 MiB ION**（退出归零） | **LEFT** (`+0.010254`) / **RIGHT** (`-0.005273`) |
+| **StarryOS 10.0.0 · Stage 4 INT8 (`stage7`, v1)** | 87.20 MiB | 26.19 s | 78.9–119.9 ms | 80.06 / 80.21 ms | 159.0–200.0 ms / — | **97.07 MiB** (`MemAvail` Δ; 残留 123 KiB) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
+| **StarryOS 10.0.0 · R1 最优 (`late34_encoder_ffn`, v1)** | 72.56 MiB | **21.30 s** | 61.2–79.2 ms | **66.84 / 67.03 ms** | 128.1–146.1 ms / — | **82.12 MiB** (`MemAvail` Δ; 残留 90 KiB) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
 
-> **注**：StarryOS 暂未实现 Linux ION debugfs（`/sys/kernel/debug/ion/...`），日志如实输出 `ion_bytes=unavailable`，并通过读取 StarryOS 内核 `proc.rs` 实现的 `/proc/meminfo` 中 `MemAvailable` 加载前后差值精确观测 DMA+运行时总占用及释放归还情况；Buildroot 侧另以 Linux ION debugfs 实测记录。
+> **注**：
+> 1. StarryOS 10.0.0 实板数据来自 `evidence/starry-e2e.log`（v1 与 Buildroot 逐字节一致）；Round 2 双达标模型与 `act_e2e_infer` v2 已完成 Buildroot 全量 666 帧回归及 20 帧流水线逐字节核验，并已预置 `scripts/run_starry_e2e_v2.sh` / `scripts/uEnv-e2e-v2.txt` 待现场一键上 StarryOS 复测。
+> 2. 我们进一步通过 `tgoskits` (`93ad9be`) 源码定位了 StarryOS 预处理/冷加载偏慢的内核根因（`sg2002-tpu` 缺少平头哥 C906 dcache 指令致 `/dev/ion` 被迫非缓存映射），并提供了经 `git apply --check` 校验的两份内核补丁（见 [patches/README.md](patches/README.md)）。
 
 ### 2. 精度与控制安全性（602 帧 Holdout 回归 + 官方左右转样例）
 
 - **官方双帧端到端核对 PyTorch FP32**（死区阈值 $\tau = 0.005$，转向差定义 `turn_delta = right_vel - left_vel`）：
-  - `frame_000000.jpg`（左转）：PyTorch FP32 `+0.009020 (LEFT)` vs StarryOS 端到端 `+0.008691 (LEFT)`（误差 `0.000329`）。
-  - `frame_000227.jpg`（右转）：PyTorch FP32 `-0.005805 (RIGHT)` vs StarryOS 端到端 `-0.005762 (RIGHT)`（误差 `0.000043`）。
-- **602 帧 Holdout 控制门禁**（666 帧全语料剔除 64 帧分层校准集，详见 [evidence/targeted-comparison.json](evidence/targeted-comparison.json)）：
-  - `late34_encoder_ffn`：406 个非死区参考帧 **0 次转向反转**，首步转向 P99 误差 **0.00188**，8 步 Chunk RMSE **0.000784**；相比宽范围/Decoder FFN INT8（59 次转向反转）彻底消除了控制反转风险。
+  - `frame_000000.jpg`（左转）：PyTorch FP32 `+0.009020 (LEFT)` vs `late34_encoder_ffn` / `late34_enc_all_dec0_ffn_dec012_attn` `+0.008691 (LEFT)`（误差 `0.000329`）。
+  - `frame_000227.jpg`（右转）：PyTorch FP32 `-0.005805 (RIGHT)` vs `late34_encoder_ffn` `-0.005762 (RIGHT)`（误差 `0.000043`） / `late34_enc_all_dec0_ffn_dec012_attn` `-0.006250 (RIGHT)`（误差 `0.000445`）。
+- **602 帧 Holdout 控制门禁**（两轮共 21 组消融，详见 [evidence/targeted-comparison.json](evidence/targeted-comparison.json) 与 [evidence/round2-comparison.json](evidence/round2-comparison.json)）：
+  - 逐层消融证实 Decoder 的 59 次反转**100% 来自末层 `decoder.layers.3`**；保护 `decoder.layers.3` 为 BF16 后：
+  - `late34_enc_all_dec0_ffn_dec012_attn`：**59.94–60.27 ms / 62.22 MiB ION**（双双突破 `<65 ms` 与 `<65 MiB`），406 个非死区帧 **0 反转**，首步转向 P99 误差 **0.00290**，Chunk RMSE **0.000908**；
+  - `late234_enc_all_dec01_ffn` / `late234_enc_all_dec012_ffn`：**53.00–53.92 ms / 60.17–63.31 MiB ION**，406 个非死区帧 **0 反转**，流水线稳态达 **17.98–18.17 FPS**。
 
 ---
 
@@ -56,19 +63,26 @@
 │   ├── evaluate_actions.py            # 动作反归一化、转向门禁与误差评估脚本
 │   ├── summarize_pmu.py               # CV181x TPU PMU 分层与描述符耗时归因脚本
 │   └── reference_params.json          # Proj57 归一化分位数与 ImageNet 均值方差
+├── patches/
+│   ├── README.md                                            # StarryOS 内核瓶颈定位与补丁说明
+│   ├── 0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch # C906 dcache 刷/失效 + 可缓存 ION mmap + VMA 锚点
+│   └── 0002-starryos-proc-ion-observability.patch           # StarryOS /proc/ion 实时内存统计接口
 ├── scripts/
-│   ├── run_starry_e2e.sh              # StarryOS / Buildroot 统一端到端验收入口
-│   ├── uEnv-e2e.txt                   # U-Boot 一次性 StarryOS FIT 引导配置
+│   ├── run_starry_e2e.sh              # StarryOS / Buildroot R1 验收入口
+│   ├── run_starry_e2e_v2.sh           # StarryOS / Buildroot R2 双达标模型 + 流水线验收入口
+│   ├── uEnv-e2e.txt / uEnv-e2e-v2.txt # U-Boot 一次性 StarryOS FIT 安全引导配置
 │   ├── run_targeted_on_board.sh       # 666 帧靶向混合精度板上回归脚本
 │   ├── run_stage7_on_board.sh         # 666 帧 Stage 4 板上回归脚本
 │   └── pack_fixtures.sh               # 连续打包张量语料生成脚本
 └── evidence/
     ├── starry-e2e.log                 # StarryOS 10.0.0 双模型端到端实板完整日志
-    ├── buildroot-e2e-smoke.log        # Buildroot Linux 同入口端到端烟测日志
+    ├── buildroot-e2e-smoke.log        # Buildroot Linux R1 烟测日志
+    ├── buildroot-e2e-v2.log           # Buildroot Linux R2 双达标模型与 18.17 FPS 流水线实板日志
     ├── starry-stage7.log              # 早期 StarryOS 静态基线实测日志
     ├── vpss-probe.log                 # Buildroot VPSS 硬件零拷贝实测日志
     ├── pmu-summary.json               # BF16 TPU PMU 剖析汇总
-    ├── targeted-comparison.json       # 8 组混合精度 602 帧 Holdout 对比汇总
+    ├── targeted-comparison.json       # Round 1 (8 组) 602 帧 Holdout 对比汇总
+    ├── round2-comparison.json         # Round 2 (13 组) 逐层消融与双达标帕累托汇总
     ├── provenance.json                # 上游权重/提交/输入语料溯源清单
     └── SHA256SUMS.txt                 # 实板二进制、模型与样例 SHA-256 清单
 ```

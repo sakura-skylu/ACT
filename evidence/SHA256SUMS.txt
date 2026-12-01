@@ -1,12 +1,19 @@
 # Verified SHA-256 digests recorded on StarryOS 10.0.0 and Buildroot Linux (SG2002 / LicheeRV Nano)
 # Binaries and raw official sample inputs
-02434e3af4773d2cdb9db20c24c20279821732b0a27af1af00499f73ffe6678d  act_e2e_infer
+02434e3af4773d2cdb9db20c24c20279821732b0a27af1af00499f73ffe6678d  act_e2e_infer (v1, StarryOS 10.0.0 verified)
+e9abf3006244cbad7a2c172dc134e5461d2e7979166169ff8832feea647226e4  act_e2e_infer_v2 (v2 cached+pipeline, Buildroot verified)
 b5653f6cf3652f4bf130b25b089209d8782044df57293ccd3bd3c577769a110e  frame_000000.jpg
 3a1dd8bfac02a5fd044ea97c595c0a336e982cd498bf90aef22be1fe3b813767  frame_000227.jpg
 
 # Compiled CV181x/SG2002 TPU models (.cvimodel)
+# Round 1 (verified on both StarryOS 10.0.0 and Buildroot Linux)
 7053bab59ac4668c68c92ecd8ead30d824c2574de236f5a311cea067ef29afd2  act_backbone_stage7.cvimodel
 3f5c367f7435de5e3d42aef5b44add410fac1b330a3ebdd535411b11e0d0cd0e  late34_encoder_ffn.cvimodel
+
+# Round 2 dual-target (<65 ms & <65 MiB & 0 reversals) Pareto models (666-frame & E2E Buildroot verified, staged for StarryOS v2)
+5349bf47797102cdcad21ac5ca6a92e60808fdb425121cb4e98c34530b702f0c  late34_enc_all_dec0_ffn_dec012_attn.cvimodel
+e9bab66f0e6a7f6c52806eac7b659f181c4d8ba039b0c695763994ddffc60684  late234_enc_all_dec01_ffn.cvimodel
+520c79672046b9ea4061f3d488f5bb3ef7e11ecac6db48145e5f7b2aa1a1adb2  late234_enc_all_dec012_ffn.cvimodel
 
 # Upstream PyTorch checkpoint and 666-frame regression anchors (from evidence/provenance.json)
 e3fd21a39e22d756da1229847d15a991ebfe550f9a3eccd0e31d55cdef98d2ed  proj57_model_checkpoint.pt

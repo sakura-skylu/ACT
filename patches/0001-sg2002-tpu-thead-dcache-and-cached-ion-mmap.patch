@@ -1,0 +1,123 @@
+From: ACT Optimization Team <act@local>
+Subject: [PATCH 1/2] sg2002-tpu & ion: implement T-Head C906 dcache ops and cacheable ION mmap
+
+Base commit: tgoskits 93ad9be
+
+Root cause addressed:
+1. drivers/tpu/sg2002-tpu/src/tpu/device.rs implemented cache_flush_paddr and
+   cache_invalidate_paddr as `fence iorw, iorw` no-ops instead of T-Head C906
+   physical D-cache maintenance instructions (`th.dcache.cpa` / `th.dcache.cipa`
+   + `th.sync.is`), forcing /dev/ion to map buffers as uncached DeviceMmap::Physical.
+2. Uncached ION mappings cause 2.5x-4.5x CPU slowdown on StarryOS during 76 MB
+   model weight copies, 150,528-float input tensor writes, and output reads.
+3. IonBufferFile::device_mmap and IonDevice::mmap passed `None` instead of an
+   Arc<IonBuffer> VMA retainer, risking premature page release if userspace
+   closes the ION fd before munmap.
+
+diff --git a/drivers/tpu/sg2002-tpu/src/tpu/device.rs b/drivers/tpu/sg2002-tpu/src/tpu/device.rs
+index d41d2a8..6cd95c4 100644
+--- a/drivers/tpu/sg2002-tpu/src/tpu/device.rs
++++ b/drivers/tpu/sg2002-tpu/src/tpu/device.rs
+@@ -337,34 +337,62 @@ impl Sg2002Tpu {
+         result
+     }
+ 
+-    /// 刷新 DMA buffer 缓存 (通过物理地址)
++    /// 刷新 DMA buffer 缓存 (通过物理地址，使用平头哥 C906 th.dcache.cpa + th.sync.is)
+     pub fn cache_flush_paddr(&self, paddr: u64, size: u64) -> Result<(), TpuError> {
+         debug!("TPU cache flush: paddr=0x{:x}, size={}", paddr, size);
++        if size == 0 {
++            return Ok(());
++        }
+ 
+-        // 在 RISC-V 上执行 cache flush
+         #[cfg(target_arch = "riscv64")]
+         {
+-            // 使用 fence 指令确保内存一致性
++            const LINE_SIZE: u64 = 64;
++            let start = paddr & !(LINE_SIZE - 1);
++            let end = paddr.saturating_add(size).saturating_add(LINE_SIZE - 1) & !(LINE_SIZE - 1);
++            let mut line = start;
++            while line < end {
++                // th.dcache.cpa a0 (0x0295000b): clean physical D-cache line to DDR
++                unsafe {
++                    core::arch::asm!(".long 0x0295000b", in("a0") line, options(nostack));
++                }
++                line = line.saturating_add(LINE_SIZE);
++            }
++            // th.sync.is (0x01b0000b) + fence iorw, iorw
+             unsafe {
+-                core::arch::asm!("fence iorw, iorw");
++                core::arch::asm!(".long 0x01b0000b", "fence iorw, iorw", options(nostack));
+             }
+         }
++        #[cfg(not(target_arch = "riscv64"))]
+         let _ = (paddr, size);
+ 
+         Ok(())
+     }
+ 
+-    /// 无效化 DMA buffer 缓存 (通过物理地址)
++    /// 无效化 DMA buffer 缓存 (通过物理地址，使用平头哥 C906 th.dcache.cipa + th.sync.is)
+     pub fn cache_invalidate_paddr(&self, paddr: u64, size: u64) -> Result<(), TpuError> {
+         debug!("TPU cache invalidate: paddr=0x{:x}, size={}", paddr, size);
++        if size == 0 {
++            return Ok(());
++        }
+ 
+-        // 在 RISC-V 上执行 cache invalidate
+         #[cfg(target_arch = "riscv64")]
+         {
++            const LINE_SIZE: u64 = 64;
++            let start = paddr & !(LINE_SIZE - 1);
++            let end = paddr.saturating_add(size).saturating_add(LINE_SIZE - 1) & !(LINE_SIZE - 1);
++            let mut line = start;
++            while line < end {
++                // th.dcache.cipa a0 (0x02b5000b): clean & invalidate physical D-cache line
++                unsafe {
++                    core::arch::asm!(".long 0x02b5000b", in("a0") line, options(nostack));
++                }
++                line = line.saturating_add(LINE_SIZE);
++            }
+             unsafe {
+-                core::arch::asm!("fence iorw, iorw");
++                core::arch::asm!(".long 0x01b0000b", "fence iorw, iorw", options(nostack));
+             }
+         }
++        #[cfg(not(target_arch = "riscv64"))]
+         let _ = (paddr, size);
+ 
+         Ok(())
+diff --git a/os/StarryOS/kernel/src/file/ion.rs b/os/StarryOS/kernel/src/file/ion.rs
+index e6e895b..e43f5c2 100644
+--- a/os/StarryOS/kernel/src/file/ion.rs
++++ b/os/StarryOS/kernel/src/file/ion.rs
+@@ -84,7 +84,10 @@ impl FileLike for IonBufferFile {
+     }
+ 
+     fn device_mmap(&self, _offset: u64, _length: u64) -> StarryResult<DeviceMmap> {
+-        Ok(DeviceMmap::Physical(self.phys_range(), None))
++        // Map ION buffers cacheable (matching CVIRuntime explicit CVITPU_DMABUF_FLUSH/INVLD
++        // ioctls) and retain Arc<IonBuffer> for the lifetime of the VMA.
++        let retainer: Arc<dyn core::any::Any + Send + Sync> = self.buffer.clone();
++        Ok(DeviceMmap::PhysicalCached(self.phys_range(), Some(retainer)))
+     }
+ }
+ 
+diff --git a/os/StarryOS/kernel/src/pseudofs/dev/ion/device.rs b/os/StarryOS/kernel/src/pseudofs/dev/ion/device.rs
+index 9459db8..b81f843 100644
+--- a/os/StarryOS/kernel/src/pseudofs/dev/ion/device.rs
++++ b/os/StarryOS/kernel/src/pseudofs/dev/ion/device.rs
+@@ -307,9 +307,10 @@ impl DeviceOps for IonDevice {
+                     offset, phys_addr, size
+                 );
+ 
+-                DeviceMmap::Physical(
++                let retainer: Arc<dyn Any + Send + Sync> = buffer.clone();
++                DeviceMmap::PhysicalCached(
+                     PhysAddrRange::from_start_size(ax_memory_addr::PhysAddr::from(phys_addr), size),
+-                    None,
++                    Some(retainer),
+                 )
+             }
+             Err(e) => {

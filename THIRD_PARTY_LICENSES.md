@@ -16,19 +16,19 @@
 ## 2. 本队自研增量内容
 
 1. **StarryOS / Buildroot 双平台端到端纯 C ACT 推理引擎 (`src/act_e2e_infer.c`)**：
-   - 从原始 320×240 RGB JPEG 与机器人关节/轮速状态出发，实现零 Python 依赖的完整推理闭环；
-   - 实现 Pillow 兼容的 Q15 定点可分离抗锯齿双线性缩放与 256 项 ImageNet 归一化查表（LUT），将单核 C906 CPU 预处理从 61.8 ms 降至 25.1 ms（Buildroot）；
-   - 实现动作分位数反归一化、首步转向差 `right_vel - left_vel` 计算与死区转向判定（`LEFT` / `RIGHT` / `STRAIGHT`）；
-   - 结合 StarryOS 内核 `/proc/meminfo` 实现机制，新增模型加载前/后/清理后的 `MemAvailable` 差值与残留观测，填补 StarryOS 无 Linux ION debugfs 下的实时内存与无泄漏验收能力。
-2. **PMU 剖析驱动的靶向混合精度量化方案 (`model-build/`)**：
+   - 从原始 320×240 RGB JPEG 与机器人关节/轮速状态出发，实现零 Python 依赖的完整推理闭环（v1 54.2 KiB / v2 66.3 KiB）；
+   - 实现 Pillow 兼容的 Q15 定点可分离抗锯齿双线性缩放、跨帧系数与 LUT 缓存、`count=2/3/4` 行序访存特化及可缓存暂存区连续 `memcpy` 写入，将 Buildroot 纯视觉缩放与归一化压至 **9.2 ms**（总预处理 21.7 ms，较初版浮点加速 ~2.8×），并兼容 `--fuse_preprocess` `uint8` 输入张量；
+   - 实现 2-slot `pthread` 双缓冲 CPU/TPU 重叠流水线（`--pipeline`），彻底隐藏预处理耗时，将 Buildroot 原始 320×240 JPEG 端到端稳态吞吐提升至 **55.03 ms（18.17 FPS）**且与串行输出逐字节一致；
+   - 实现动作分位数反归一化、首步转向差 `right_vel - left_vel` 计算与死区转向判定，并结合 StarryOS 内核 `/proc/meminfo`、`/proc/meminfo2` 与 `/proc/ion` 实现无 debugfs 下的实时 DMA 占用与零泄漏观测。
+2. **PMU 剖析驱动的两轮靶向混合精度量化方案 (`model-build/`)**：
    - 编写 PMU 逐层/描述符归因脚本 (`summarize_pmu.py`)、7 区间有符号转向分层校准选择器 (`prepare_calibration.py`)、靶向混合精度编译框架 (`compile_targeted_models.py`) 与 602 帧 holdout 控制安全门禁脚本 (`evaluate_actions.py`)；
-   - 通过 8 组消融实验定位 Decoder FFN 敏感性根因，得出 `late34_encoder_ffn`（Backbone Stage 3+4 + Encoder FFN INT8，保护 Decoder BF16）方案，在 406 个非死区帧实现 0 转向反转的同时实现大幅提速与显存压缩。
+   - 通过两轮共 21 组实板消融精确归因 Decoder 末层 `decoder.layers.3` 为全部 59 次反转的唯一根因，构建出同时突破 `<65 ms` 与 `<65 MiB` 且 406/406 非死区帧零反转的帕累托前沿模型（`late34_enc_all_dec0_ffn_dec012_attn`：60.27 ms / 62.22 MiB / P99 0.00290；`late234_enc_all_dec01_ffn`：53.92 ms / 63.31 MiB；`late234_enc_all_dec012_ffn`：53.36 ms / 60.17 MiB）。
 3. **高吞吐流水线与硬件零拷贝验证 (`src/act_packed_bench.c`, `src/vpss_probe.c`)**：
    - 实现连续打包读取 + 双缓冲多线程预取，将 666 帧离线回放流水线从 148.05 ms/帧压至 87.15 ms/帧（BF16）；
    - 在 Buildroot 实板跑通硬件 VPSS 缩放并通过 `CVI_NN_SetTensorPhysicalAddr` 绑定物理地址零拷贝输入 TPU，两帧输出与拷贝路径逐字节一致。
-4. **StarryOS 实板部署、PageCache/DMA 冲突定位与自动化验证体系 (`scripts/run_starry_e2e.sh`, `scripts/uEnv-e2e.txt`)**：
+4. **StarryOS 实板部署、内核瓶颈根因定位与补丁集 (`scripts/`, `patches/`)**：
    - 设计安全的一次性 U-Boot FIT 引导方案（`ACTONCE.TXT` 自动销毁回退 Buildroot），实现无人值守 SD 卡日志落盘与逐字节回归核对；
-   - 定位 StarryOS `/dev/ion` 共享全局页分配器与 VFS `PageCache` 导致的 90 MB 连续 DMA 分配 `ENOMEM` 根因，并通过加载前零冗余读盘顺序修复，使 `stage7` 与 `late34_encoder_ffn` 双模型均在 StarryOS 10.0.0 实板一次性通过端到端验收。
+   - 定位 StarryOS `/dev/ion` 共享全局页分配器与 VFS `PageCache` 导致的连续 DMA 分配 `ENOMEM`，以及 `sg2002-tpu` 缺少平头哥 C906 dcache 刷/失效指令导致 `/dev/ion` 被迫非缓存映射（并遗漏 VMA retainer）的深层内核根因，并交付两份经 `git apply --check` 针对 `tgoskits` (`93ad9be`) 校验的内核补丁。
 
 ## 3. AI 辅助工具使用声明
 

@@ -1,0 +1,48 @@
+From: ACT Optimization Team <act@local>
+Subject: [PATCH 2/2] starryos: expose /proc/ion buffer count and byte usage
+
+Base commit: tgoskits 93ad9be
+
+Exposes live ION allocation count and total byte usage via `/proc/ion`
+(`buffers:<n> used:<bytes>`), matching the `used:<bytes>` format used by
+Linux CV181x ION debugfs so userspace inference benchmarks can verify
+exact ION occupancy and zero-leak cleanup on StarryOS.
+
+diff --git a/drivers/tpu/sg2002-tpu/src/ion/buffer.rs b/drivers/tpu/sg2002-tpu/src/ion/buffer.rs
+index 127db8c..90959fe 100644
+--- a/drivers/tpu/sg2002-tpu/src/ion/buffer.rs
++++ b/drivers/tpu/sg2002-tpu/src/ion/buffer.rs
+@@ -61,6 +61,13 @@ impl IonBufferManager {
+             .ok_or(IonError::BufferNotFound)
+     }
+ 
++    /// 返回当前已注册的 (缓冲区数量, 总字节数)
++    pub fn stats(&self) -> (usize, usize) {
++        let buffers = self.buffers.lock_irqsave();
++        let total_bytes = buffers.values().map(|b| b.size).sum();
++        (buffers.len(), total_bytes)
++    }
++
+     /// 清理所有缓冲区
+     pub fn cleanup_all(&self) {
+         let mut buffers = self.buffers.lock_irqsave();
+diff --git a/os/StarryOS/kernel/src/pseudofs/proc.rs b/os/StarryOS/kernel/src/pseudofs/proc.rs
+index d64eae6..2484147 100644
+--- a/os/StarryOS/kernel/src/pseudofs/proc.rs
++++ b/os/StarryOS/kernel/src/pseudofs/proc.rs
+@@ -2186,6 +2186,15 @@ fn builder(fs: Arc<SimpleFs>, view: PidView) -> DirMaker {
+             Ok(format!("{:?}\n", allocator.usages()))
+         }),
+     );
++    #[cfg(feature = "sg2002")]
++    root.add(
++        "ion",
++        SimpleFile::new_regular(fs.clone(), || {
++            let mgr = crate::pseudofs::dev::ion::global_ion_buffer_manager();
++            let (count, used_bytes) = mgr.stats();
++            Ok(format!("buffers:{count} used:{used_bytes}\n"))
++        }),
++    );
+     root.add(
+         "instret",
+         SimpleFile::new_regular(fs.clone(), || {
