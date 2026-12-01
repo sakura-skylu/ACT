@@ -8,12 +8,39 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
-STAGES = ["/backbone/backbone.5/", "/backbone/backbone.6/", "/backbone/backbone.7/"]
-FFN = re.compile(r"^/(encoder|decoder)/layers\.\d+/linear([12])/")
+STAGES = ["/backbone/backbone.4/", "/backbone/backbone.5/", "/backbone/backbone.6/", "/backbone/backbone.7/"]
+FFN = re.compile(r"^/(encoder|decoder)/layers\.(\d+)/linear([12])/")
+ATTN_PROJ = re.compile(
+    r"^/(encoder|decoder)/layers\.(\d+)/(self_attn|multihead_attn)/(Add(_\d+)?_output_0_Add|Gemm_output_0_Gemm)$"
+)
 VARIANTS = [
+    # Round 1 ablations
     "late34", "late234", "w8_transformer", "decoder_ffn", "ffn", "stage7_ffn",
     "late34_encoder_ffn", "late34_linear1",
+    # Round 2 fine-grained ablations & Pareto frontier (<65 ms & <65 MiB & 0 reversals)
+    "late234_encoder_ffn", "late234_encoder_all", "late1234_encoder_ffn",
+    "dec_l0_ffn", "dec_l1_ffn", "dec_l2_ffn", "dec_l3_ffn", "dec_attn_proj",
+    "late234_enc_all_dec01_ffn", "late234_enc_all_dec012_ffn",
+    "late234_enc_all_dec0_ffn_dec012_attn",
+    "late34_enc_all_dec012_ffn", "late34_enc_all_dec0_ffn_dec012_attn",
 ]
+
+ROUND2_SPECS = {
+    # variant: (backbone_stages, enc_attn_proj, dec_ffn_layers, dec_attn_layers)
+    "late234_encoder_ffn": (STAGES[1:], False, set(), set()),
+    "late234_encoder_all": (STAGES[1:], True, set(), set()),
+    "late1234_encoder_ffn": (STAGES, False, set(), set()),
+    "dec_l0_ffn": (STAGES[1:], False, {0}, set()),
+    "dec_l1_ffn": (STAGES[1:], False, {1}, set()),
+    "dec_l2_ffn": (STAGES[1:], False, {2}, set()),
+    "dec_l3_ffn": (STAGES[1:], False, {3}, set()),
+    "dec_attn_proj": (STAGES[1:], True, set(), {0, 1, 2, 3}),
+    "late234_enc_all_dec01_ffn": (STAGES[1:], True, {0, 1}, set()),
+    "late234_enc_all_dec012_ffn": (STAGES[1:], True, {0, 1, 2}, set()),
+    "late234_enc_all_dec0_ffn_dec012_attn": (STAGES[1:], True, {0}, {0, 1, 2}),
+    "late34_enc_all_dec012_ffn": (STAGES[2:], True, {0, 1, 2}, set()),
+    "late34_enc_all_dec0_ffn_dec012_attn": (STAGES[2:], True, {0}, {0, 1, 2}),
+}
 
 
 def operators(graph):
@@ -26,19 +53,35 @@ def operators(graph):
 
 
 def quantization(name, op, variant):
+    if variant in ROUND2_SPECS:
+        stages, enc_attn, dec_ffn_layers, dec_attn_layers = ROUND2_SPECS[variant]
+        if name.startswith(tuple(stages)):
+            return "INT8"
+        if op == "MatMul":
+            m_ffn = FFN.match(name)
+            if m_ffn:
+                if m_ffn[1] == "encoder" or int(m_ffn[2]) in dec_ffn_layers:
+                    return "INT8"
+            m_attn = ATTN_PROJ.match(name)
+            if m_attn:
+                if (m_attn[1] == "encoder" and enc_attn) or (
+                    m_attn[1] == "decoder" and int(m_attn[2]) in dec_attn_layers
+                ):
+                    return "INT8"
+        return "BF16"
     if variant == "w8_transformer":
         return "W8BF16" if op == "MatMul" and name.startswith(("/encoder/", "/decoder/")) else "BF16"
     if variant in {"late34", "late234"}:
-        prefixes = STAGES[1:] if variant == "late34" else STAGES
+        prefixes = STAGES[2:] if variant == "late34" else STAGES[1:]
         return "INT8" if name.startswith(tuple(prefixes)) else "BF16"
     match = FFN.match(name)
     ffn = op == "MatMul" and match and (
         (variant != "decoder_ffn" or match[1] == "decoder")
         and (variant != "late34_encoder_ffn" or match[1] == "encoder")
-        and (variant != "late34_linear1" or match[2] == "1")
+        and (variant != "late34_linear1" or match[3] == "1")
     )
     backbone = ((variant == "stage7_ffn" and name.startswith(STAGES[-1])) or
-                (variant.startswith("late34_") and name.startswith(tuple(STAGES[1:]))))
+                (variant.startswith("late34_") and name.startswith(tuple(STAGES[2:]))))
     return "INT8" if ffn or backbone else "BF16"
 
 
