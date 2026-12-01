@@ -1,0 +1,119 @@
+diff --git a/drivers/tpu/sg2002-tpu/src/tpu/device.rs b/drivers/tpu/sg2002-tpu/src/tpu/device.rs
+index d41d2a8..2f9ddae 100644
+--- a/drivers/tpu/sg2002-tpu/src/tpu/device.rs
++++ b/drivers/tpu/sg2002-tpu/src/tpu/device.rs
+@@ -74,14 +74,17 @@ pub struct Sg2002Tpu {
+     wait_fn: AtomicUsize,
+ }
+ 
+-/// 等待 TDMA 完成时每轮睡眠让出的时长（微秒）。
++/// 确认外部 IRQ 活跃后等待 TDMA 完成的单轮阻塞时长（微秒）。
+ ///
+-/// `run_one` 每隔该间隔被唤醒检查一次中断标志/硬件状态；注入了阻塞等待
+-/// 函数后这段时间睡眠让出 CPU，而非空转自旋。
+-const WAIT_POLL_INTERVAL_US: u64 = 100;
++/// 外部 IRQ 到达会通过 `IrqWaitCell` 立即唤醒 worker，长阻塞窗口可避免在单核
++/// C906 上以 10 kHz 频率被定时器唤醒打断用户态流水线，同时保留定期安全超时兜底。
++const WAIT_IRQ_INTERVAL_US: u64 = 250_000;
+ 
+-/// 等待 TDMA 完成的总超时（约 10 秒），以轮询间隔为步长。
+-const WAIT_TOTAL_STEPS: u64 = 10_000_000 / WAIT_POLL_INTERVAL_US;
++/// 尚未观测到外部 IRQ 时保留的短轮询兜底窗口（微秒）。
++const WAIT_POLL_FALLBACK_US: u64 = 100;
++
++/// 等待 TDMA 完成的总超时（10 秒，微秒）。
++const WAIT_TOTAL_TIMEOUT_US: u64 = 10_000_000;
+ 
+ impl Sg2002Tpu {
+     /// 创建未初始化的 TPU 设备
+@@ -274,10 +277,11 @@ impl Sg2002Tpu {
+         let tdma_irq_poll = unsafe { TdmaRegs::new(self.tdma_vaddr) };
+ 
+         let wait_irq = || -> Result<(), TpuError> {
+-            // 优先等待外部 IRQ：每轮睡眠 `WAIT_POLL_INTERVAL_US` 让出 CPU，
+-            // 醒来后检查中断标志；并保留直接读 TDMA 状态寄存器的 MMIO 兜底。
+-            let mut steps = 0u64;
+-            while steps < WAIT_TOTAL_STEPS {
++            // 优先等待外部 IRQ：一旦确认硬件外部中断已正常工作（irq_handler_hits > 0）
++            // 且注入了阻塞等待函数，采用长阻塞窗口纯中断唤醒，消除单核 10 kHz 定时器打断；
++            // 尚未观测到外部 IRQ 时保留短窗口 MMIO 轮询兜底。
++            let mut waited_us = 0u64;
++            while waited_us < WAIT_TOTAL_TIMEOUT_US {
+                 if self.irq_pending.swap(false, Ordering::AcqRel) {
+                     return Ok(());
+                 }
+@@ -299,10 +303,19 @@ impl Sg2002Tpu {
+                     return Ok(());
+                 }
+ 
+-                // 睡眠让出 CPU 一轮；若注入的等待函数报告 IRQ 已到达则下一轮
+-                // 立即被 swap 命中返回。
+-                self.wait_irq_blocking(WAIT_POLL_INTERVAL_US);
+-                steps += 1;
++                let interval_us = if self.wait_fn.load(Ordering::Acquire) != 0
++                    && self.irq_handler_hits.load(Ordering::Acquire) > 0
++                {
++                    WAIT_IRQ_INTERVAL_US
++                } else {
++                    WAIT_POLL_FALLBACK_US
++                };
++                let step_us = interval_us.min(WAIT_TOTAL_TIMEOUT_US - waited_us);
++                // 睡眠让出 CPU；若外部 IRQ 到达则立即被唤醒，下一轮被 swap 命中返回。
++                if self.wait_irq_blocking(step_us) {
++                    continue;
++                }
++                waited_us = waited_us.saturating_add(step_us);
+             }
+             Err(TpuError::Timeout)
+         };
+diff --git a/os/StarryOS/kernel/src/pseudofs/dev/tpu/device.rs b/os/StarryOS/kernel/src/pseudofs/dev/tpu/device.rs
+index 639de11..ab327b2 100644
+--- a/os/StarryOS/kernel/src/pseudofs/dev/tpu/device.rs
++++ b/os/StarryOS/kernel/src/pseudofs/dev/tpu/device.rs
+@@ -111,6 +111,16 @@ static WORKER_SPAWNED: AtomicBool = AtomicBool::new(false);
+ /// 周期与内核同长，这里的裸指针始终有效。
+ static HW_PTR: AtomicPtr<Sg2002Tpu> = AtomicPtr::new(core::ptr::null_mut());
+ 
++/// 返回全局 TPU 硬件中断统计 `(irq_handler_hits, poll_fallback_hits)`。
++pub fn global_tpu_irq_stats() -> Option<(u64, u64)> {
++    let hw = HW_PTR.load(Ordering::Acquire);
++    if hw.is_null() {
++        return None;
++    }
++    // SAFETY: HW_PTR 指向由常驻 worker 线程持有的 Arc<Sg2002Tpu>，生命周期与内核同长。
++    Some(unsafe { (&*hw).irq_stats() })
++}
++
+ /// TPU 字符设备
+ pub struct TpuDevice {
+     /// 硬件层
+diff --git a/os/StarryOS/kernel/src/pseudofs/dev/tpu/mod.rs b/os/StarryOS/kernel/src/pseudofs/dev/tpu/mod.rs
+index 8ad458d..2eebdc3 100644
+--- a/os/StarryOS/kernel/src/pseudofs/dev/tpu/mod.rs
++++ b/os/StarryOS/kernel/src/pseudofs/dev/tpu/mod.rs
+@@ -5,4 +5,4 @@
+ 
+ mod device;
+ 
+-pub use device::TpuDevice;
++pub use device::{TpuDevice, global_tpu_irq_stats};
+diff --git a/os/StarryOS/kernel/src/pseudofs/proc.rs b/os/StarryOS/kernel/src/pseudofs/proc.rs
+index 2484147..7bf6db5 100644
+--- a/os/StarryOS/kernel/src/pseudofs/proc.rs
++++ b/os/StarryOS/kernel/src/pseudofs/proc.rs
+@@ -2195,6 +2195,15 @@ fn builder(fs: Arc<SimpleFs>, view: PidView) -> DirMaker {
+             Ok(format!("buffers:{count} used:{used_bytes}\n"))
+         }),
+     );
++    #[cfg(feature = "sg2002")]
++    root.add(
++        "tpu",
++        SimpleFile::new_regular(fs.clone(), || {
++            let (irq_hits, poll_hits) =
++                crate::pseudofs::dev::tpu::global_tpu_irq_stats().unwrap_or((0, 0));
++            Ok(format!("irq_hits:{irq_hits} poll_hits:{poll_hits}\n"))
++        }),
++    );
+     root.add(
+         "instret",
+         SimpleFile::new_regular(fs.clone(), || {

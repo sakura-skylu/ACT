@@ -2,7 +2,9 @@
 # Binaries, patched StarryOS FIT image, and raw official sample inputs
 02434e3af4773d2cdb9db20c24c20279821732b0a27af1af00499f73ffe6678d  act_e2e_infer (v1, StarryOS 10.0.0 & Buildroot verified)
 e9abf3006244cbad7a2c172dc134e5461d2e7979166169ff8832feea647226e4  act_e2e_infer_v2 (v2 cached+pipeline, StarryOS 10.0.0 & Buildroot verified)
-ffd59e062293fb5f53fb9ef50c4722598474d8b2098288ba6b53cf5c052d3130  starry-act-patched.fit (StarryOS 10.0.0 + patches 0001 & 0002, kernel sha256 796eeb537ce96b26a172c132feb90f097cd602dc45cc92a60bf7ffe09ec9c7e6)
+e6daf825d7b01698411c0cc2bf692d0f8986feccc42c0b763d6ac808c7882920  act_e2e_infer_v3 (v3 STBI_NO_STDIO single-read+pipeline, 63,792 B, StarryOS 10.0.0 & Buildroot verified)
+ffd59e062293fb5f53fb9ef50c4722598474d8b2098288ba6b53cf5c052d3130  starry-act-patched.fit (v2: StarryOS 10.0.0 + patches 0001 & 0002, kernel sha256 796eeb537ce96b26a172c132feb90f097cd602dc45cc92a60bf7ffe09ec9c7e6)
+6ef62e9ef053a812fede3692dc9866782e301919fdf19ca80c9c0d608d2175b7  starry-act-patched.fit (v3: StarryOS 10.0.0 + patches 0001, 0002 & 0003, kernel sha256 71ce1ae6176fa96b8fb0948b215dfc29486e052e5e5f0ba2203b28ea3b3193a5)
 b5653f6cf3652f4bf130b25b089209d8782044df57293ccd3bd3c577769a110e  frame_000000.jpg
 3a1dd8bfac02a5fd044ea97c595c0a336e982cd498bf90aef22be1fe3b813767  frame_000227.jpg
 

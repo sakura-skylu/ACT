@@ -10,7 +10,7 @@
 
 ### 1. StarryOS 10.0.0 与 Buildroot Linux 端到端实板对比（原始 320×240 JPEG + 原始状态 `[0.0, 0.0]` → 转向决策）
 
-同一纯 C 零 Python 引擎 `act_e2e_infer`（v1 strip 后 **54.2 KiB**；v2 含缓存暂存、系数复用、`count=2/3/4` 行序特化、双缓冲重叠流水线 `--pipeline` 及 StarryOS `/proc/ion` + `/proc/meminfo2` DMA 直读后 **66.3 KiB**）已在 **StarryOS 10.0.0 原版**、**StarryOS 10.0.0 内核补丁版（`ION_FLAG_CACHED` + C906 dcache + `/proc/ion`）** 与 **Buildroot Linux 5.10.4** 实板完成全量逐字节一致验收（详见 [evidence/starry-e2e-patched.log](evidence/starry-e2e-patched.log)、[evidence/starry-e2e-v2.log](evidence/starry-e2e-v2.log)、[evidence/buildroot-e2e-v2.log](evidence/buildroot-e2e-v2.log) 与 [evidence/starry-e2e.log](evidence/starry-e2e.log)）：
+同一纯 C 零 Python 引擎 `act_e2e_infer`（v1 strip 后 **54.2 KiB**；v2 含缓存暂存与双缓冲流水线 **66.3 KiB**；v3 启用 `STBI_NO_STDIO` 复用缓冲单次 `read()` 精简至 **62.3 KiB**）已在 **StarryOS 10.0.0 原版**、**StarryOS 10.0.0 三联内核补丁版（`ION_FLAG_CACHED` + C906 dcache + 自适应 TPU 外部中断阻塞等待 + `/proc/ion` + `/proc/tpu`）** 与 **Buildroot Linux 5.10.4** 实板完成全量逐字节一致验收（详见 [evidence/starry-e2e-v3.log](evidence/starry-e2e-v3.log)、[evidence/starry-e2e-patched.log](evidence/starry-e2e-patched.log)、[evidence/starry-e2e-v2.log](evidence/starry-e2e-v2.log) 与 [evidence/buildroot-e2e-v2.log](evidence/buildroot-e2e-v2.log)）：
 
 | 操作系统与模型 | 模型大小 | 冷加载耗时 | 稳态预处理 (`decode`+`resize`+`copy`) | TPU 前向 (均值 / P95) | 端到端 (串行 / `--pipeline` 20 帧) | 精确 DMA / ION 占用（清理后残留） | `frame_000000` / `frame_000227` 转向 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -21,14 +21,14 @@
 | Buildroot · R2 极速极省双达标 (`late234_enc_all_dec012_ffn`, v2) | **58.59 MiB** | **5.49 s** | 21.75 ms (11.9+9.3+0.6) | **53.00 / 53.01 ms** | 74.76 ms / **55.03 ms (18.17 FPS)** | **60.17 MiB ION** (`0 B`) | **LEFT** (`+0.010254`) / **RIGHT** (`-0.005273`) |
 | StarryOS 10.0.0 原版 · Stage 4 INT8 (`stage7`, v1 基线) | 87.20 MiB | 26.19 s | 78.9–119.9 ms | 80.06 / 80.21 ms | 159.0–200.0 ms / — | 97.07 MiB (`MemAvail` Δ) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
 | StarryOS 10.0.0 原版 · R2 极速极省 (`late234_enc_all_dec012_ffn`, v2) | 58.59 MiB | 17.00 s | 53.04 ms (34.6+11.4+7.1) | 56.05 / 56.39 ms | 109.19 ms / 107.38 ms (9.31 FPS) | 60.17 MiB DMA (`0 B`) | **LEFT** (`+0.010254`) / **RIGHT** (`-0.005273`) |
-| **StarryOS 10.0.0 补丁版 · R1 最优 (`late34_encoder_ffn`, v2)** | 72.56 MiB | 21.70 s | **46.07 ms** (34.3+11.1+**0.63**) | 66.96 / 67.08 ms | **113.14 ms** / **109.00 ms (9.17 FPS, +26.8%)** | **74.14 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
-| **StarryOS 10.0.0 补丁版 · R2 高精度双达标 (`late34_enc_all_dec0_ffn_dec012_attn`, v2)** | **60.65 MiB** | **17.88 s** (热 9.7 s) | **46.58 ms** (34.4+11.2+**0.63**) | **63.21 / 63.36 ms** (`<65`!) | **109.85 ms** / **104.42 ms (9.58 FPS)** | **62.22 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.006250`) |
-| **StarryOS 10.0.0 补丁版 · R2 速度均衡双达标 (`late234_enc_all_dec01_ffn`, v2)** | **61.73 MiB** | **18.26 s** | **47.06 ms** (35.3+11.2+**0.62**) | **56.84 / 56.95 ms** (`<60`!) | **103.93 ms** / **101.38 ms (9.86 FPS)** | **63.31 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.010742`) / **RIGHT** (`-0.005078`) |
-| **StarryOS 10.0.0 补丁版 · R2 极速极省双达标 (`late234_enc_all_dec012_ffn`, v2)** | **58.59 MiB** | **17.28 s** (热 14.3 s) | **46.68 ms** (34.8+11.3+**0.62**) | **56.13 / 56.18 ms** (`<57`!) | **102.83 ms** / **98.70 ms (10.13 FPS!)** | **60.17 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.010254`) / **RIGHT** (`-0.005273`) |
+| **StarryOS 10.0.0 补丁版 v3 · R1 最优 (`late34_encoder_ffn`)** | 72.56 MiB | 21.68 s | **46.11 ms** (34.2+11.3+**0.63**) | **64.20 / 64.22 ms** (`<65`!) | **110.33 ms** / **85.14 ms (11.75 FPS, +62.5%)** | **74.14 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.005762`) |
+| **StarryOS 10.0.0 补丁版 v3 · R2 高精度双达标 (`late34_enc_all_dec0_ffn_dec012_attn`)** | **60.65 MiB** | **17.80 s** (热 9.7 s) | **46.12 ms** (34.3+11.2+**0.63**) | **60.63 / 60.72 ms** (差 Linux 0.69 ms!) | **106.76 ms** / **66.97 ms (14.93 FPS!)** | **62.22 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.008691`) / **RIGHT** (`-0.006250`) |
+| **StarryOS 10.0.0 补丁版 v3 · R2 速度均衡双达标 (`late234_enc_all_dec01_ffn`)** | **61.73 MiB** | **18.22 s** | **46.82 ms** (35.0+11.2+**0.62**) | **54.19 / 54.25 ms** (差 Linux 0.63 ms!) | **101.03 ms** / **64.55 ms (15.49 FPS!)** | **63.31 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.010742`) / **RIGHT** (`-0.005078`) |
+| **StarryOS 10.0.0 补丁版 v3 · R2 极速极省双达标 (`late234_enc_all_dec012_ffn`)** | **58.59 MiB** | **17.27 s** (热 14.1 s) | **46.51 ms** (34.6+11.3+**0.63**) | **53.66 / 53.68 ms** (差 Linux 0.66 ms!) | **100.18 ms** / **61.59 ms (16.24 FPS!)** | **60.17 MiB `/proc/ion`** (**`0 B`**) | **LEFT** (`+0.010254`) / **RIGHT** (`-0.005273`) |
 
-> **关键实板发现（StarryOS 10.0.0 原版 vs 内核补丁版）**：
-> 1. **在 StarryOS 10.0.0 本体上首次同时击穿 `<65 ms` 前向与 `<65 MiB` 精确 DMA 占用**：借助 `/proc/ion`（补丁 0002）与 `/proc/meminfo2` 直接测得 ION/DMA 占用与 Buildroot debugfs **逐字节一致**（`63,078,776 B` / `65,229,560 B`），且退出清理后全部精确归零（`ion_bytes_after_cleanup=0`、`starry_dma_retained_bytes=0`）。
-> 2. **内核补丁 0001 + 0002 实板闭环验证（[patches/README.md](patches/README.md)）**：在未打补丁的 StarryOS 上，v2 拆分计时定位到 `copy_in_ms = 6.6–7.1 ms`（比 Buildroot `0.62 ms` 慢 **11×**）；应用补丁 0001（支持 `ION_FLAG_CACHED` 可缓存映射、修复 `mmap.rs` `IonBufferFile` 快速路径强制 `UNCACHED`、接入 `ax_hal::mem::dcache_range` 平头哥 C906 dcache 维护与 VMA `Arc<IonBuffer>` 锚点）后，实板 **`copy_in_ms` 从 `7.10 ms` 暴降至 `0.623–0.627 ms`（11.4× 加速，完全追平 Linux `0.62 ms`）**，流水线 `mean_copy_ms` 加速 **11.2–15.0×**，端到端吞吐提升 **+8.6% 至 +26.8%** 并突破 **10.13 FPS（98.70 ms/帧）**，全部 4 模型 ×（串行 + 20 帧流水线）8 组输出仍与 Buildroot **100% 逐字节一致（`cmp` 0）**。不含磁盘 JPEG 解码的纯摄像头帧端到端已达 **`68.0 ms`（~14.7 FPS）**。
+> **关键实板突破（StarryOS 10.0.0 原版 → 三联内核补丁版 v3）**：
+> 1. **补丁 0001 + 0002（可缓存 ION + C906 dcache + `/proc/ion`）**：实板将 `copy_in_ms` 从 `7.10 ms` 暴降至 **`0.624 ms`（11.4× 提速，精确追平 Linux `0.62 ms`）**，`/proc/ion` 占用与 Linux debugfs 逐字节一致且退出归零（`0 B`）；
+> 2. **补丁 0003（自适应 TPU 外部中断阻塞等待 + `/proc/tpu`）**：消除 `WAIT_POLL_INTERVAL_US = 100 µs`（10 kHz）定时器高频打断后，实板测得 **`irq_hits:180 poll_hits:0`**（100% 硬件外部中断），**全部 4 个模型 TPU 前向再降 2.5–2.8 ms（仅差 Linux `0.63–0.69 ms`，达 Linux 原生 TPU 速度的 98.8%！）**，单核 `--pipeline` 的 `mean_wait_pre_ms` 从 `40.3 ms` 骤降至 **`3.17–3.60 ms`**，StarryOS 原始 320×240 JPEG 端到端吞吐一举飙升至 **`16.24 FPS`（`61.59 ms/帧`，p50 `57.80 ms`，相对原版 `9.31 FPS` 提速 +74.4%，达到 Buildroot Linux `18.17 FPS` 的 89.4%！）**，8/8 组输出 100% 逐字节一致（`cmp` 0）。
 
 ### 2. 精度与控制安全性（602 帧 Holdout 回归 + 官方左右转样例）
 
@@ -67,9 +67,10 @@
 │   ├── summarize_pmu.py               # CV181x TPU PMU 分层与描述符耗时归因脚本
 │   └── reference_params.json          # Proj57 归一化分位数与 ImageNet 均值方差
 ├── patches/
-│   ├── README.md                                            # StarryOS 内核瓶颈定位与补丁说明
+│   ├── README.md                                            # StarryOS 内核瓶颈定位与三联补丁实板验收说明
 │   ├── 0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch # C906 dcache 刷/失效 + 可缓存 ION mmap + VMA 锚点
-│   └── 0002-starryos-proc-ion-observability.patch           # StarryOS /proc/ion 实时内存统计接口
+│   ├── 0002-starryos-proc-ion-observability.patch           # StarryOS /proc/ion 实时内存统计接口
+│   └── 0003-sg2002-tpu-adaptive-irq-wait-and-proc-tpu.patch # 自适应 TPU 外部中断阻塞等待 + /proc/tpu（16.24 FPS！）
 ├── scripts/
 │   ├── run_starry_e2e.sh              # StarryOS / Buildroot R1 验收入口
 │   ├── run_starry_e2e_v2.sh           # StarryOS / Buildroot R2 双达标模型 + 流水线验收入口
@@ -80,7 +81,8 @@
 └── evidence/
     ├── starry-e2e.log                 # StarryOS 10.0.0 R1 (v1) 双模型端到端实板完整日志
     ├── starry-e2e-v2.log              # StarryOS 10.0.0 原版 R2 (v2) 四模型串行+20帧流水线+DMA归零实板日志
-    ├── starry-e2e-patched.log         # StarryOS 10.0.0 补丁版 (ION_FLAG_CACHED+C906 dcache+/proc/ion) 实板验收日志
+    ├── starry-e2e-patched.log         # StarryOS 10.0.0 补丁 0001+0002 (ION_FLAG_CACHED+C906 dcache+/proc/ion) 实板日志
+    ├── starry-e2e-v3.log              # StarryOS 10.0.0 补丁 0001+0002+0003 (自适应 IRQ 等待 16.24 FPS + /proc/tpu) 实板日志
     ├── buildroot-e2e-smoke.log        # Buildroot Linux R1 烟测日志
     ├── buildroot-e2e-v2.log           # Buildroot Linux R2 双达标模型与 18.17 FPS 流水线实板日志
     ├── starry-stage7.log              # 早期 StarryOS 静态基线实测日志

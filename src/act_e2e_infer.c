@@ -2,6 +2,7 @@
 
 #include <ctype.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <math.h>
 #include <pthread.h>
 #include <semaphore.h>
@@ -21,6 +22,7 @@
 #define STBI_ONLY_JPEG
 #define STBI_NO_LINEAR
 #define STBI_NO_HDR
+#define STBI_NO_STDIO
 #define STB_IMAGE_IMPLEMENTATION
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
@@ -75,6 +77,8 @@ typedef struct {
     int32_t *h_kk;
     int32_t *v_kk;
     uint8_t *tmp;
+    uint8_t *io_buf;
+    size_t io_cap;
     float lut_r[256];
     float lut_g[256];
     float lut_b[256];
@@ -86,6 +90,8 @@ typedef struct {
     int case_idx;
     int src_w;
     int src_h;
+    double io_ms;
+    double jpeg_ms;
     double decode_ms;
     double resize_norm_ms;
     float *image_f32;
@@ -313,14 +319,69 @@ static bool load_params_json(const char *path, ActParams *p)
     return true;
 }
 
+static bool read_file_cached(const char *path, PreprocCache *cache, size_t *out_len)
+{
+    int fd = open(path, O_RDONLY);
+    if (fd < 0)
+        return false;
+    struct stat st;
+    if (fstat(fd, &st) != 0 || st.st_size <= 0 || st.st_size > 16 * 1024 * 1024) {
+        close(fd);
+        return false;
+    }
+    size_t sz = (size_t)st.st_size;
+    if (cache->io_cap < sz) {
+        size_t new_cap = sz < 65536 ? 65536 : sz;
+        uint8_t *nb = realloc(cache->io_buf, new_cap);
+        if (!nb) {
+            close(fd);
+            return false;
+        }
+        cache->io_buf = nb;
+        cache->io_cap = new_cap;
+    }
+    size_t got = 0;
+    while (got < sz) {
+        ssize_t n = read(fd, cache->io_buf + got, sz - got);
+        if (n < 0) {
+            if (errno == EINTR)
+                continue;
+            close(fd);
+            return false;
+        }
+        if (n == 0)
+            break;
+        got += (size_t)n;
+    }
+    close(fd);
+    if (got != sz)
+        return false;
+    *out_len = got;
+    return true;
+}
+
 static bool read_f32_file(const char *path, float *dst, size_t count)
 {
-    FILE *fp = fopen(path, "rb");
-    if (!fp)
+    int fd = open(path, O_RDONLY);
+    if (fd < 0)
         return false;
-    size_t got = fread(dst, sizeof(float), count, fp);
-    fclose(fp);
-    return got == count;
+    size_t want = count * sizeof(float);
+    size_t got = 0;
+    uint8_t *p = (uint8_t *)dst;
+    while (got < want) {
+        ssize_t n = read(fd, p + got, want - got);
+        if (n < 0) {
+            if (errno == EINTR)
+                continue;
+            close(fd);
+            return false;
+        }
+        if (n == 0)
+            break;
+        got += (size_t)n;
+    }
+    close(fd);
+    return got == want;
 }
 
 static bool write_f32_file(const char *path, const float *src, size_t count)
@@ -400,9 +461,12 @@ static void preproc_cache_free(PreprocCache *cache)
     free(cache->h_kk);
     free(cache->v_kk);
     free(cache->tmp);
+    free(cache->io_buf);
     cache->h_kk = NULL;
     cache->v_kk = NULL;
     cache->tmp = NULL;
+    cache->io_buf = NULL;
+    cache->io_cap = 0;
     cache->src_w = 0;
     cache->src_h = 0;
 }
@@ -719,8 +783,14 @@ static bool stage_case_input(const InferCase *c, int case_idx,
     out->case_idx = case_idx;
 
     double t0 = now_ms();
+    size_t jpeg_len = 0;
+    if (!read_file_cached(c->image_path, cache, &jpeg_len)) {
+        fprintf(stderr, "Failed to read image file %s\n", c->image_path);
+        return false;
+    }
+    double t_io = now_ms();
     int src_w = 0, src_h = 0, src_ch = 0;
-    uint8_t *rgb = stbi_load(c->image_path, &src_w, &src_h, &src_ch, 3);
+    uint8_t *rgb = stbi_load_from_memory(cache->io_buf, (int)jpeg_len, &src_w, &src_h, &src_ch, 3);
     double t1 = now_ms();
     if (!rgb || src_w <= 0 || src_h <= 0) {
         fprintf(stderr, "Failed to decode image %s: %s\n",
@@ -752,6 +822,8 @@ static bool stage_case_input(const InferCase *c, int case_idx,
 
     out->src_w = src_w;
     out->src_h = src_h;
+    out->io_ms = t_io - t0;
+    out->jpeg_ms = t1 - t_io;
     out->decode_ms = t1 - t0;
     out->resize_norm_ms = t2 - t1;
     out->valid = true;
@@ -1105,13 +1177,13 @@ int main(int argc, char **argv)
                 long long ion_now = get_ion_bytes();
                 long long rss_kib = get_peak_rss_kib();
                 printf("ACT_E2E_FRAME id=%s img_src=%dx%d raw_state=%.4f,%.4f norm_state=%.6f,%.6f "
-                       "decode_ms=%.3f resize_norm_ms=%.3f copy_in_ms=%.3f preprocess_ms=%.3f "
+                       "io_ms=%.3f jpeg_ms=%.3f decode_ms=%.3f resize_norm_ms=%.3f copy_in_ms=%.3f preprocess_ms=%.3f "
                        "forward_mean_ms=%.3f forward_p95_ms=%.3f postprocess_ms=%.3f e2e_ms=%.3f "
                        "step0_left_vel=%.6f step0_right_vel=%.6f step0_gripper=%.6f step0_turn_delta=%+.6f steering=%s "
                        "peak_rss_kib=%lld ",
                        c->frame_id, staged.src_w, staged.src_h, c->raw_state[0], c->raw_state[1],
                        staged.state[0], staged.state[1],
-                       staged.decode_ms, staged.resize_norm_ms, copy_in_ms, preprocess_ms,
+                       staged.io_ms, staged.jpeg_ms, staged.decode_ms, staged.resize_norm_ms, copy_in_ms, preprocess_ms,
                        fwd_mean_ms, fwd_p95_ms, postprocess_ms, e2e_ms,
                        left_vel, right_vel, gripper, turn_delta, steering, rss_kib);
                 if (ion_now >= 0)
