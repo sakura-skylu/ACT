@@ -11,7 +11,7 @@ CFLAGS ?= -O3 -Wall -Wextra -Werror -std=c11
 all: act_e2e_infer act_packed_bench
 
 act_e2e_infer: act_e2e_infer.c third_party/stb_image.h
-	$(CC) $(CPPFLAGS) $(CFLAGS) -I"$(SDK_INCLUDE)" act_e2e_infer.c \
+	$(CC) $(CPPFLAGS) $(CFLAGS) -pthread -I"$(SDK_INCLUDE)" act_e2e_infer.c \
 		$(LDFLAGS) -L"$(SDK_LIB)" -Wl,-rpath-link,"$(SDK_LIB)" -lcviruntime -lm -o $@
 
 act_packed_bench: act_packed_bench.c
