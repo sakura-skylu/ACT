@@ -1,0 +1,10 @@
+version: 1.4.0
+act_sg2002 Build at 2026-12-01 12:18:50 For platform cv181x
+Max SharedMem size:1206272
+progress=100/666
+progress=200/666
+progress=300/666
+progress=400/666
+progress=500/666
+progress=600/666
+frames=666 warmup=5 model_load_ms=5692.203400 batch_ms=40609.309360 mean_frame_ms=60.974939 fps=16.400180 input_wait_and_fill_ms=0.638835 forward_mean_ms=60.269501 peak_rss_kib=4244 ion_before_bytes=65245184 ion_after_bytes=0

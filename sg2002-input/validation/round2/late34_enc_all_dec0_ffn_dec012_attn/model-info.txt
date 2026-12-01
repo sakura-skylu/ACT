@@ -1,0 +1,783 @@
+Mlir Version: v1.30.2-20260831
+Cvimodel Version: 1.4.0
+act_sg2002 Build at 2026-12-01 12:18:50
+For cv181x chip ONLY
+CviModel Need ION Memory Size: (62.27 MB)
+
+Sections:
+ID   TYPE      NAME                     SIZE        OFFSET      MD5
+000  weight    weight                   62775184    0           4dd0e278007d03a560b72a19baf90d8c
+001  cmdbuf    subfunc_0                710400      62775184    e8d9baeff1561f65c279821e4b51e452
+
+WeightMap:
+ID   OFFSET    SIZE      TYPE    N    C    H    W    NAME
+000  42436112  2048      int32   512  1    1    1    latent_proj.bias
+001  42706960  32768     bf16    32   512  1    1    latent_proj.weight_fix_bf16
+002  34086160  2048      int32   1    1    512  1    state_encoder.encoder.0.bias
+003  35732752  2048      bf16    2    512  1    1    onnx::MatMul_1839_bf16
+004  46199312  18816     bf16    1    64   49   3    /backbone/backbone.2/Relu_output_0_Relu_filter_reordered
+005  27747088  256       uint16  2    64   1    1    /backbone/backbone.2/Relu_output_0_Relu_bias_reordered
+006  19582480  73728     bf16    1    64   9    64   /backbone/backbone.4/backbone.4.0/relu/Relu_output_0_Relu_filter_reordered
+007  31099920  256       uint16  2    64   1    1    /backbone/backbone.4/backbone.4.0/relu/Relu_output_0_Relu_bias_reordered
+008  27749392  73728     bf16    1    64   9    64   /backbone/backbone.4/backbone.4.0/conv2/Conv_output_0_Conv_filter_reordered
+009  35737872  256       uint16  2    64   1    1    /backbone/backbone.4/backbone.4.0/conv2/Conv_output_0_Conv_bias_reordered
+010  26032144  73728     bf16    1    64   9    64   /backbone/backbone.4/backbone.4.1/relu/Relu_output_0_Relu_filter_reordered
+011  60079248  256       uint16  2    64   1    1    /backbone/backbone.4/backbone.4.1/relu/Relu_output_0_Relu_bias_reordered
+012  25679632  73728     bf16    1    64   9    64   /backbone/backbone.4/backbone.4.1/conv2/Conv_output_0_Conv_filter_reordered
+013  37411344  256       uint16  2    64   1    1    /backbone/backbone.4/backbone.4.1/conv2/Conv_output_0_Conv_bias_reordered
+014  40331280  16384     bf16    1    128  1    64   /backbone/backbone.5/backbone.5.0/downsample/downsample.0/Conv_output_0_Conv_filter_reordered
+015  40348688  512       uint16  2    128  1    1    /backbone/backbone.5/backbone.5.0/downsample/downsample.0/Conv_output_0_Conv_bias_reordered
+016  40349200  147456    bf16    1    128  9    64   /backbone/backbone.5/backbone.5.0/relu/Relu_output_0_Relu_filter_reordered
+017  46194704  512       uint16  2    128  1    1    /backbone/backbone.5/backbone.5.0/relu/Relu_output_0_Relu_bias_reordered
+018  36854288  294912    bf16    1    128  9    128  /backbone/backbone.5/backbone.5.0/conv2/Conv_output_0_Conv_filter_reordered
+019  60079504  512       uint16  2    128  1    1    /backbone/backbone.5/backbone.5.0/conv2/Conv_output_0_Conv_bias_reordered
+020  40036368  294912    bf16    1    128  9    128  /backbone/backbone.5/backbone.5.1/relu/Relu_output_0_Relu_filter_reordered
+021  27746576  512       uint16  2    128  1    1    /backbone/backbone.5/backbone.5.1/relu/Relu_output_0_Relu_bias_reordered
+022  42741776  294912    bf16    1    128  9    128  /backbone/backbone.5/backbone.5.1/conv2/Conv_output_0_Conv_filter_reordered
+023  25756688  512       uint16  2    128  1    1    /backbone/backbone.5/backbone.5.1/conv2/Conv_output_0_Conv_bias_reordered
+024  27744272  2304      int8    1    256  1    9    /backbone/backbone.6/backbone.6.0/downsample/downsample.0/Conv_output_0_Conv_bias_packed
+025  31104272  32768     int8    1    256  1    128  /backbone/backbone.6/backbone.6.0/downsample/downsample.0/Conv_output_0_Conv_filter_reordered
+026  40034064  2304      int8    1    256  1    9    /backbone/backbone.6/backbone.6.0/relu/Relu_output_0_Relu_bias_packed
+027  42136080  294912    int8    1    256  9    128  /backbone/backbone.6/backbone.6.0/relu/Relu_output_0_Relu_filter_reordered
+028  49706384  2304      int8    1    256  1    9    /backbone/backbone.6/backbone.6.0/conv2/Conv_output_0_Conv_bias_packed
+029  36264464  589824    int8    1    256  9    256  /backbone/backbone.6/backbone.6.0/conv2/Conv_output_0_Conv_filter_reordered
+030  25676304  2304      int8    1    256  1    9    /backbone/backbone.6/backbone.6.1/relu/Relu_output_0_Relu_bias_packed
+031  31137040  589824    int8    1    256  9    256  /backbone/backbone.6/backbone.6.1/relu/Relu_output_0_Relu_filter_reordered
+032  25754384  2304      int8    1    256  1    9    /backbone/backbone.6/backbone.6.1/conv2/Conv_output_0_Conv_bias_packed
+033  19778064  589824    int8    1    256  9    256  /backbone/backbone.6/backbone.6.1/conv2/Conv_output_0_Conv_filter_reordered
+034  19716112  4608      int8    1    512  1    9    /backbone/backbone.7/backbone.7.0/downsample/downsample.0/Conv_output_0_Conv_bias_packed
+035  25545232  131072    int8    1    512  1    256  /backbone/backbone.7/backbone.7.0/downsample/downsample.0/Conv_output_0_Conv_filter_reordered
+036  26019344  4608      int8    1    512  1    9    /backbone/backbone.7/backbone.7.0/relu/Relu_output_0_Relu_bias_packed
+037  18400272  1179648   int8    1    512  9    256  /backbone/backbone.7/backbone.7.0/relu/Relu_output_0_Relu_filter_reordered
+038  42431504  4608      int8    1    512  1    9    /backbone/backbone.7/backbone.7.0/conv2/Conv_output_0_Conv_bias_packed
+039  37674768  2359296   int8    1    512  9    512  /backbone/backbone.7/backbone.7.0/conv2/Conv_output_0_Conv_filter_reordered
+040  42702352  4608      int8    1    512  1    9    /backbone/backbone.7/backbone.7.1/relu/Relu_output_0_Relu_bias_packed
+041  43562000  2359296   int8    1    512  9    512  /backbone/backbone.7/backbone.7.1/relu/Relu_output_0_Relu_filter_reordered
+042  35726608  4608      int8    1    512  1    9    /backbone/backbone.7/backbone.7.1/conv2/Conv_output_0_Conv_bias_packed
+043  31726864  2359296   int8    1    512  9    512  /backbone/backbone.7/backbone.7.1/conv2/Conv_output_0_Conv_filter_reordered
+044  49182096  524288    bf16    1    512  1    512  /encoder_img_feat_input_proj/Conv_output_0_Conv_filter_reordered
+045  19714064  2048      uint16  2    512  1    1    /encoder_img_feat_input_proj/Conv_output_0_Conv_bias_reordered
+046  19726864  50176     bf16    1    512  7    7    camera_pos_embed_bf16
+047  42430992  512       bf16    1    1    32   8    /state_encoder/encoder/encoder.1/Mul_1_output_0_GELU_slope_table_bf16
+048  19711504  512       bf16    1    1    32   8    /state_encoder/encoder/encoder.1/Mul_1_output_0_GELU_slope_slope_table_bf16
+049  19724816  2048      int32   1    1    512  1    state_encoder.encoder.2.bias
+050  60345232  524288    bf16    512  512  1    1    onnx::MatMul_1840_bf16
+051  19777040  1024      bf16    1    1    512  1    encoder.layers.0.norm1.weight_bf16
+052  25678608  1024      bf16    1    1    512  1    encoder.layers.0.norm1.bias_bf16
+053  45923344  512       bf16    1    1    32   8    /encoder/layers.0/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+054  19579920  512       bf16    1    1    32   8    /encoder/layers.0/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+055  19659280  52224     bf16    1    51   512  1    onnx::Add_1846_4_bf16
+056  37149200  262144    int8    512  512  1    1    /encoder/layers.0/self_attn/Add_2_output_0_Add_filter_i8
+057  18398224  2048      int32   1    1    512  1    /encoder/layers.0/self_attn/Add_2_output_0_Add_bias_int32
+058  18134032  262144    int8    512  512  1    1    /encoder/layers.0/self_attn/Add_1_output_0_Add_filter_i8
+059  45926928  2048      int32   1    1    512  1    /encoder/layers.0/self_attn/Add_1_output_0_Add_bias_int32
+060  43036688  262144    int8    512  512  1    1    /encoder/layers.0/self_attn/Add_output_0_Add_filter_i8
+061  35735824  2048      int32   1    1    512  1    /encoder/layers.0/self_attn/Add_output_0_Add_bias_int32
+062  43298832  512       bf16    1    1    32   8    /encoder/layers.0/self_attn/Mul_output_0_Mul_slope_table_bf16
+063  43561488  512       bf16    1    1    32   8    /encoder/layers.0/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+064  45923856  512       bf16    1    1    32   8    /encoder/layers.0/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+065  45924368  512       bf16    1    1    32   8    /encoder/layers.0/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+066  35731216  512       bf16    1    1    32   8    /encoder/layers.0/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+067  45931024  512       bf16    1    1    32   8    /encoder/layers.0/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+068  45931536  262144    int8    512  512  1    1    /encoder/layers.0/self_attn/Gemm_output_0_Gemm_filter_i8
+069  46195216  2048      int32   512  1    1    1    /encoder/layers.0/self_attn/Gemm_output_0_Gemm_bias_int32
+070  46197264  1024      bf16    1    1    512  1    encoder.layers.0.norm2.weight_bf16
+071  45925904  1024      bf16    1    1    512  1    encoder.layers.0.norm2.bias_bf16
+072  45923344  512       bf16    1    1    32   8    /encoder/layers.0/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+073  19579920  512       bf16    1    1    32   8    /encoder/layers.0/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+074  34088208  1638400   int8    512  3200 1    1    /encoder/layers.0/linear1/Add_output_0_Add_filter_i8
+075  48118672  12800     int32   1    1    3200 1    /encoder/layers.0/linear1/Add_output_0_Add_bias_int32
+076  42430992  512       bf16    1    1    32   8    /encoder/layers.0/Mul_1_output_0_GELU_slope_table_bf16
+077  19711504  512       bf16    1    1    32   8    /encoder/layers.0/Mul_1_output_0_GELU_slope_slope_table_bf16
+078  23906832  1638400   int8    3200 512  1    1    /encoder/layers.0/linear2/Add_output_0_Add_filter_i8
+079  45928976  2048      int32   1    1    512  1    /encoder/layers.0/linear2/Add_output_0_Add_bias_int32
+080  49708688  1024      bf16    1    1    512  1    encoder.layers.1.norm1.weight_bf16
+081  49709712  1024      bf16    1    1    512  1    encoder.layers.1.norm1.bias_bf16
+082  45923344  512       bf16    1    1    32   8    /encoder/layers.1/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+083  19579920  512       bf16    1    1    32   8    /encoder/layers.1/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+084  19659280  52224     bf16    1    51   512  1    onnx::Add_1846_3_bf16
+085  47856528  262144    int8    512  512  1    1    /encoder/layers.1/self_attn/Add_2_output_0_Add_filter_i8
+086  49972880  2048      int32   1    1    512  1    /encoder/layers.1/self_attn/Add_2_output_0_Add_bias_int32
+087  50506384  262144    int8    512  512  1    1    /encoder/layers.1/self_attn/Add_1_output_0_Add_filter_i8
+088  50242192  2048      int32   1    1    512  1    /encoder/layers.1/self_attn/Add_1_output_0_Add_bias_int32
+089  48917904  262144    int8    512  512  1    1    /encoder/layers.1/self_attn/Add_output_0_Add_filter_i8
+090  27747344  2048      int32   1    1    512  1    /encoder/layers.1/self_attn/Add_output_0_Add_bias_int32
+091  43298832  512       bf16    1    1    32   8    /encoder/layers.1/self_attn/Mul_output_0_Mul_slope_table_bf16
+092  43561488  512       bf16    1    1    32   8    /encoder/layers.1/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+093  45923856  512       bf16    1    1    32   8    /encoder/layers.1/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+094  45924368  512       bf16    1    1    32   8    /encoder/layers.1/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+095  35731216  512       bf16    1    1    32   8    /encoder/layers.1/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+096  45931024  512       bf16    1    1    32   8    /encoder/layers.1/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+097  43299344  262144    int8    512  512  1    1    /encoder/layers.1/self_attn/Gemm_output_0_Gemm_filter_i8
+098  45921296  2048      int32   512  1    1    1    /encoder/layers.1/self_attn/Gemm_output_0_Gemm_bias_int32
+099  35731728  1024      bf16    1    1    512  1    encoder.layers.1.norm2.weight_bf16
+100  50768528  1024      bf16    1    1    512  1    encoder.layers.1.norm2.bias_bf16
+101  45923344  512       bf16    1    1    32   8    /encoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+102  19579920  512       bf16    1    1    32   8    /encoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+103  46218128  1638400   int8    512  3200 1    1    /encoder/layers.1/linear1/Add_output_0_Add_filter_i8
+104  50770576  12800     int32   1    1    3200 1    /encoder/layers.1/linear1/Add_output_0_Add_bias_int32
+105  42430992  512       bf16    1    1    32   8    /encoder/layers.1/Mul_1_output_0_GELU_slope_table_bf16
+106  19711504  512       bf16    1    1    32   8    /encoder/layers.1/Mul_1_output_0_GELU_slope_slope_table_bf16
+107  40496656  1638400   int8    3200 512  1    1    /encoder/layers.1/linear2/Add_output_0_Add_filter_i8
+108  36000272  2048      int32   1    1    512  1    /encoder/layers.1/linear2/Add_output_0_Add_bias_int32
+109  50769552  1024      bf16    1    1    512  1    encoder.layers.2.norm1.weight_bf16
+110  25753360  1024      bf16    1    1    512  1    encoder.layers.2.norm1.bias_bf16
+111  45923344  512       bf16    1    1    32   8    /encoder/layers.2/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+112  19579920  512       bf16    1    1    32   8    /encoder/layers.2/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+113  19659280  52224     bf16    1    51   512  1    onnx::Add_1846_2_bf16
+114  36002320  262144    int8    512  512  1    1    /encoder/layers.2/self_attn/Add_2_output_0_Add_filter_i8
+115  31102224  2048      int32   1    1    512  1    /encoder/layers.2/self_attn/Add_2_output_0_Add_bias_int32
+116  51045520  262144    int8    512  512  1    1    /encoder/layers.2/self_attn/Add_1_output_0_Add_filter_i8
+117  51307664  2048      int32   1    1    512  1    /encoder/layers.2/self_attn/Add_1_output_0_Add_bias_int32
+118  60873616  262144    int8    512  512  1    1    /encoder/layers.2/self_attn/Add_output_0_Add_filter_i8
+119  19720720  2048      int32   1    1    512  1    /encoder/layers.2/self_attn/Add_output_0_Add_bias_int32
+120  43298832  512       bf16    1    1    32   8    /encoder/layers.2/self_attn/Mul_output_0_Mul_slope_table_bf16
+121  43561488  512       bf16    1    1    32   8    /encoder/layers.2/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+122  45923856  512       bf16    1    1    32   8    /encoder/layers.2/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+123  45924368  512       bf16    1    1    32   8    /encoder/layers.2/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+124  35731216  512       bf16    1    1    32   8    /encoder/layers.2/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+125  45931024  512       bf16    1    1    32   8    /encoder/layers.2/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+126  49710736  262144    int8    512  512  1    1    /encoder/layers.2/self_attn/Gemm_output_0_Gemm_filter_i8
+127  42438160  2048      int32   512  1    1    1    /encoder/layers.2/self_attn/Gemm_output_0_Gemm_bias_int32
+128  51332752  1024      bf16    1    1    512  1    encoder.layers.2.norm2.weight_bf16
+129  60080016  1024      bf16    1    1    512  1    encoder.layers.2.norm2.bias_bf16
+130  45923344  512       bf16    1    1    32   8    /encoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+131  19579920  512       bf16    1    1    32   8    /encoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+132  52987024  1638400   int8    512  3200 1    1    /encoder/layers.2/linear1/Add_output_0_Add_filter_i8
+133  51333776  12800     int32   1    1    3200 1    /encoder/layers.2/linear1/Add_output_0_Add_bias_int32
+134  42430992  512       bf16    1    1    32   8    /encoder/layers.2/Mul_1_output_0_GELU_slope_table_bf16
+135  19711504  512       bf16    1    1    32   8    /encoder/layers.2/Mul_1_output_0_GELU_slope_slope_table_bf16
+136  57902224  1638400   int8    3200 512  1    1    /encoder/layers.2/linear2/Add_output_0_Add_filter_i8
+137  42739728  2048      int32   1    1    512  1    /encoder/layers.2/linear2/Add_output_0_Add_bias_int32
+138  59541648  1024      bf16    1    1    512  1    encoder.layers.3.norm1.weight_bf16
+139  59543696  1024      bf16    1    1    512  1    encoder.layers.3.norm1.bias_bf16
+140  45923344  512       bf16    1    1    32   8    /encoder/layers.3/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+141  19579920  512       bf16    1    1    32   8    /encoder/layers.3/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+142  19659280  52224     bf16    1    51   512  1    onnx::Add_1846_1_bf16
+143  59554960  262144    int8    512  512  1    1    /encoder/layers.3/self_attn/Add_2_output_0_Add_filter_i8
+144  51330704  2048      int32   1    1    512  1    /encoder/layers.3/self_attn/Add_2_output_0_Add_bias_int32
+145  60081040  262144    int8    512  512  1    1    /encoder/layers.3/self_attn/Add_1_output_0_Add_filter_i8
+146  60343184  2048      int32   1    1    512  1    /encoder/layers.3/self_attn/Add_1_output_0_Add_bias_int32
+147  49978000  262144    int8    512  512  1    1    /encoder/layers.3/self_attn/Add_output_0_Add_filter_i8
+148  60869520  2048      int32   1    1    512  1    /encoder/layers.3/self_attn/Add_output_0_Add_bias_int32
+149  43298832  512       bf16    1    1    32   8    /encoder/layers.3/self_attn/Mul_output_0_Mul_slope_table_bf16
+150  43561488  512       bf16    1    1    32   8    /encoder/layers.3/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+151  45923856  512       bf16    1    1    32   8    /encoder/layers.3/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+152  45924368  512       bf16    1    1    32   8    /encoder/layers.3/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+153  35731216  512       bf16    1    1    32   8    /encoder/layers.3/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+154  45931024  512       bf16    1    1    32   8    /encoder/layers.3/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+155  50783376  262144    int8    512  512  1    1    /encoder/layers.3/self_attn/Gemm_output_0_Gemm_filter_i8
+156  60871568  2048      int32   512  1    1    1    /encoder/layers.3/self_attn/Gemm_output_0_Gemm_bias_int32
+157  61135760  1024      bf16    1    1    512  1    encoder.layers.3.norm2.weight_bf16
+158  45924880  1024      bf16    1    1    512  1    encoder.layers.3.norm2.bias_bf16
+159  45923344  512       bf16    1    1    32   8    /encoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+160  19579920  512       bf16    1    1    32   8    /encoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+161  51346576  1638400   int8    512  3200 1    1    /encoder/layers.3/linear1/Add_output_0_Add_filter_i8
+162  51317904  12800     int32   1    1    3200 1    /encoder/layers.3/linear1/Add_output_0_Add_bias_int32
+163  42430992  512       bf16    1    1    32   8    /encoder/layers.3/Mul_1_output_0_GELU_slope_table_bf16
+164  19711504  512       bf16    1    1    32   8    /encoder/layers.3/Mul_1_output_0_GELU_slope_slope_table_bf16
+165  61136784  1638400   int8    3200 512  1    1    /encoder/layers.3/linear2/Add_output_0_Add_filter_i8
+166  50240144  2048      int32   1    1    512  1    /encoder/layers.3/linear2/Add_output_0_Add_bias_int32
+167  42135056  1024      bf16    1    1    512  1    encoder.norm.weight_bf16
+168  46198288  1024      bf16    1    1    512  1    encoder.norm.bias_bf16
+169  45923344  512       bf16    1    1    32   8    /encoder/norm/LayerNormalization_output_0_LayerNormalization_table_bf16
+170  19579920  512       bf16    1    1    32   8    /encoder/norm/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+171  59552912  2048      int32   1    1    512  1    onnx::Add_2344
+172  48393616  524288    bf16    512  512  1    1    onnx::MatMul_2347_bf16
+173  19659280  52224     bf16    1    51   512  1    onnx::Add_1846_0_bf16
+174  19712016  2048      int32   1    1    512  1    onnx::Add_2342
+175  17607696  524288    bf16    512  512  1    1    onnx::MatMul_2346_bf16
+176  59817104  262144    int8    512  512  1    1    /decoder/layers.2/multihead_attn/Add_2_output_0_Add_filter_i8
+177  49180048  2048      int32   1    1    512  1    /decoder/layers.2/multihead_attn/Add_2_output_0_Add_bias_int32
+178  42440208  262144    int8    512  512  1    1    /decoder/layers.1/multihead_attn/Add_2_output_0_Add_filter_i8
+179  17343504  2048      int32   1    1    512  1    /decoder/layers.1/multihead_attn/Add_2_output_0_Add_bias_int32
+180  17081360  262144    int8    512  512  1    1    /decoder/layers.0/multihead_attn/Add_2_output_0_Add_filter_i8
+181  17079312  2048      int32   1    1    512  1    /decoder/layers.0/multihead_attn/Add_2_output_0_Add_bias_int32
+182  16817168  262144    int8    512  512  1    1    /decoder/layers.2/multihead_attn/Add_1_output_0_Add_filter_i8
+183  16815120  2048      int32   1    1    512  1    /decoder/layers.2/multihead_attn/Add_1_output_0_Add_bias_int32
+184  16552976  262144    int8    512  512  1    1    /decoder/layers.1/multihead_attn/Add_1_output_0_Add_filter_i8
+185  16550928  2048      int32   1    1    512  1    /decoder/layers.1/multihead_attn/Add_1_output_0_Add_bias_int32
+186  35738128  262144    int8    512  512  1    1    /decoder/layers.0/multihead_attn/Add_1_output_0_Add_filter_i8
+187  31100176  2048      int32   1    1    512  1    /decoder/layers.0/multihead_attn/Add_1_output_0_Add_bias_int32
+188  51309712  8192      bf16    8    8    64   1    /decoder/layers.0/multihead_attn/Mul_output_0_bf16
+189  45923856  512       bf16    1    1    32   8    /decoder/layers.0/multihead_attn/Softmax_output_0_Softmax_slope_table_bf16
+190  45924368  512       bf16    1    1    32   8    /decoder/layers.0/multihead_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+191  35731216  512       bf16    1    1    32   8    /decoder/layers.0/multihead_attn/Softmax_output_0_Softmax_pow_table_bf16
+192  45931024  512       bf16    1    1    32   8    /decoder/layers.0/multihead_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+193  48131472  262144    int8    512  512  1    1    /decoder/layers.0/multihead_attn/Gemm_output_0_Gemm_filter_i8
+194  18131984  2048      int32   512  1    1    1    /decoder/layers.0/multihead_attn/Gemm_output_0_Gemm_bias_int32
+195  26023952  8192      bf16    1    8    512  1    /decoder/layers.0/Add_1_output_0_bf16
+196  16548880  1024      bf16    1    1    512  1    decoder.layers.0.norm3.weight_bf16
+197  16547856  1024      bf16    1    1    512  1    decoder.layers.0.norm3.bias_bf16
+198  45923344  512       bf16    1    1    32   8    /decoder/layers.0/norm3/LayerNormalization_output_0_LayerNormalization_table_bf16
+199  19579920  512       bf16    1    1    32   8    /decoder/layers.0/norm3/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+200  26105872  1638400   int8    512  3200 1    1    /decoder/layers.0/linear1/Add_output_0_Add_filter_i8
+201  16535056  12800     int32   1    1    3200 1    /decoder/layers.0/linear1/Add_output_0_Add_bias_int32
+202  42430992  512       bf16    1    1    32   8    /decoder/layers.0/Mul_1_output_0_GELU_slope_table_bf16
+203  19711504  512       bf16    1    1    32   8    /decoder/layers.0/Mul_1_output_0_GELU_slope_slope_table_bf16
+204  14896656  1638400   int8    3200 512  1    1    /decoder/layers.0/linear2/Add_output_0_Add_filter_i8
+205  14894592  2048      int32   1    1    512  1    /decoder/layers.0/linear2/Add_output_0_Add_bias_int32
+206  14893568  1024      bf16    1    1    512  1    decoder.layers.1.norm1.weight_bf16
+207  14892544  1024      bf16    1    1    512  1    decoder.layers.1.norm1.bias_bf16
+208  45923344  512       bf16    1    1    32   8    /decoder/layers.1/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+209  19579920  512       bf16    1    1    32   8    /decoder/layers.1/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+210  59544720  8192      bf16    1    8    512  1    onnx::Add_2023_5_bf16
+211  14630400  262144    int8    512  512  1    1    /decoder/layers.1/self_attn/Add_2_output_0_Add_filter_i8
+212  14628352  2048      int32   1    1    512  1    /decoder/layers.1/self_attn/Add_2_output_0_Add_bias_int32
+213  14353408  262144    int8    512  512  1    1    /decoder/layers.1/self_attn/Add_1_output_0_Add_filter_i8
+214  14351360  2048      int32   1    1    512  1    /decoder/layers.1/self_attn/Add_1_output_0_Add_bias_int32
+215  14086144  262144    int8    512  512  1    1    /decoder/layers.1/self_attn/Add_output_0_Add_filter_i8
+216  14084096  2048      int32   1    1    512  1    /decoder/layers.1/self_attn/Add_output_0_Add_bias_int32
+217  43298832  512       bf16    1    1    32   8    /decoder/layers.1/self_attn/Mul_output_0_Mul_slope_table_bf16
+218  43561488  512       bf16    1    1    32   8    /decoder/layers.1/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+219  45923856  512       bf16    1    1    32   8    /decoder/layers.1/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+220  45924368  512       bf16    1    1    32   8    /decoder/layers.1/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+221  35731216  512       bf16    1    1    32   8    /decoder/layers.1/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+222  45931024  512       bf16    1    1    32   8    /decoder/layers.1/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+223  17345552  262144    int8    512  512  1    1    /decoder/layers.1/self_attn/Gemm_output_0_Gemm_filter_i8
+224  14082048  2048      int32   512  1    1    1    /decoder/layers.1/self_attn/Gemm_output_0_Gemm_bias_int32
+225  16549904  1024      bf16    1    1    512  1    decoder.layers.1.norm2.weight_bf16
+226  40347664  1024      bf16    1    1    512  1    decoder.layers.1.norm2.bias_bf16
+227  45923344  512       bf16    1    1    32   8    /decoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+228  19579920  512       bf16    1    1    32   8    /decoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+229  59544720  8192      bf16    1    8    512  1    onnx::Add_2023_4_bf16
+230  13819904  262144    int8    512  512  1    1    /decoder/layers.1/multihead_attn/Add_output_0_Add_filter_i8
+231  13817856  2048      int32   1    1    512  1    /decoder/layers.1/multihead_attn/Add_output_0_Add_bias_int32
+232  43298832  512       bf16    1    1    32   8    /decoder/layers.1/multihead_attn/Mul_output_0_Mul_slope_table_bf16
+233  43561488  512       bf16    1    1    32   8    /decoder/layers.1/multihead_attn/Mul_output_0_Mul_slope_slope_table_bf16
+234  45923856  512       bf16    1    1    32   8    /decoder/layers.1/multihead_attn/Softmax_output_0_Softmax_slope_table_bf16
+235  45924368  512       bf16    1    1    32   8    /decoder/layers.1/multihead_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+236  35731216  512       bf16    1    1    32   8    /decoder/layers.1/multihead_attn/Softmax_output_0_Softmax_pow_table_bf16
+237  45931024  512       bf16    1    1    32   8    /decoder/layers.1/multihead_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+238  13553664  262144    int8    512  512  1    1    /decoder/layers.1/multihead_attn/Gemm_output_0_Gemm_filter_i8
+239  13551616  2048      int32   512  1    1    1    /decoder/layers.1/multihead_attn/Gemm_output_0_Gemm_bias_int32
+240  13550592  1024      bf16    1    1    512  1    decoder.layers.1.norm3.weight_bf16
+241  13549568  1024      bf16    1    1    512  1    decoder.layers.1.norm3.bias_bf16
+242  45923344  512       bf16    1    1    32   8    /decoder/layers.1/norm3/LayerNormalization_output_0_LayerNormalization_table_bf16
+243  19579920  512       bf16    1    1    32   8    /decoder/layers.1/norm3/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+244  13536768  12800     int32   1    1    3200 1    decoder.layers.1.linear1.bias
+245  10259968  3276800   bf16    512  3200 1    1    onnx::MatMul_2195_bf16
+246  42430992  512       bf16    1    1    32   8    /decoder/layers.1/Mul_1_output_0_GELU_slope_table_bf16
+247  19711504  512       bf16    1    1    32   8    /decoder/layers.1/Mul_1_output_0_GELU_slope_slope_table_bf16
+248  19580432  2048      int32   1    1    512  1    decoder.layers.1.linear2.bias
+249  20630032  3276800   bf16    3200 512  1    1    onnx::MatMul_2196_bf16
+250  19658256  1024      bf16    1    1    512  1    decoder.layers.2.norm1.weight_bf16
+251  10258944  1024      bf16    1    1    512  1    decoder.layers.2.norm1.bias_bf16
+252  45923344  512       bf16    1    1    32   8    /decoder/layers.2/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+253  19579920  512       bf16    1    1    32   8    /decoder/layers.2/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+254  59544720  8192      bf16    1    8    512  1    onnx::Add_2023_3_bf16
+255  50244240  262144    int8    512  512  1    1    /decoder/layers.2/self_attn/Add_2_output_0_Add_filter_i8
+256  19722768  2048      int32   1    1    512  1    /decoder/layers.2/self_attn/Add_2_output_0_Add_bias_int32
+257  37412624  262144    int8    512  512  1    1    /decoder/layers.2/self_attn/Add_1_output_0_Add_filter_i8
+258  10256896  2048      int32   1    1    512  1    /decoder/layers.2/self_attn/Add_1_output_0_Add_bias_int32
+259  25757200  262144    int8    512  512  1    1    /decoder/layers.2/self_attn/Add_output_0_Add_filter_i8
+260  19656208  2048      int32   1    1    512  1    /decoder/layers.2/self_attn/Add_output_0_Add_bias_int32
+261  43298832  512       bf16    1    1    32   8    /decoder/layers.2/self_attn/Mul_output_0_Mul_slope_table_bf16
+262  43561488  512       bf16    1    1    32   8    /decoder/layers.2/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+263  45923856  512       bf16    1    1    32   8    /decoder/layers.2/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+264  45924368  512       bf16    1    1    32   8    /decoder/layers.2/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+265  35731216  512       bf16    1    1    32   8    /decoder/layers.2/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+266  45931024  512       bf16    1    1    32   8    /decoder/layers.2/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+267  9994752   262144    int8    512  512  1    1    /decoder/layers.2/self_attn/Gemm_output_0_Gemm_filter_i8
+268  9992704   2048      int32   512  1    1    1    /decoder/layers.2/self_attn/Gemm_output_0_Gemm_bias_int32
+269  9991680   1024      bf16    1    1    512  1    decoder.layers.2.norm2.weight_bf16
+270  9464320   1024      bf16    1    1    512  1    decoder.layers.2.norm2.bias_bf16
+271  45923344  512       bf16    1    1    32   8    /decoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+272  19579920  512       bf16    1    1    32   8    /decoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+273  59544720  8192      bf16    1    8    512  1    onnx::Add_2023_2_bf16
+274  9202176   262144    int8    512  512  1    1    /decoder/layers.2/multihead_attn/Add_output_0_Add_filter_i8
+275  18396176  2048      int32   1    1    512  1    /decoder/layers.2/multihead_attn/Add_output_0_Add_bias_int32
+276  43298832  512       bf16    1    1    32   8    /decoder/layers.2/multihead_attn/Mul_output_0_Mul_slope_table_bf16
+277  43561488  512       bf16    1    1    32   8    /decoder/layers.2/multihead_attn/Mul_output_0_Mul_slope_slope_table_bf16
+278  45923856  512       bf16    1    1    32   8    /decoder/layers.2/multihead_attn/Softmax_output_0_Softmax_slope_table_bf16
+279  45924368  512       bf16    1    1    32   8    /decoder/layers.2/multihead_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+280  35731216  512       bf16    1    1    32   8    /decoder/layers.2/multihead_attn/Softmax_output_0_Softmax_pow_table_bf16
+281  45931024  512       bf16    1    1    32   8    /decoder/layers.2/multihead_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+282  20367888  262144    int8    512  512  1    1    /decoder/layers.2/multihead_attn/Gemm_output_0_Gemm_filter_i8
+283  9200128   2048      int32   512  1    1    1    /decoder/layers.2/multihead_attn/Gemm_output_0_Gemm_bias_int32
+284  9199104   1024      bf16    1    1    512  1    decoder.layers.2.norm3.weight_bf16
+285  9198080   1024      bf16    1    1    512  1    decoder.layers.2.norm3.bias_bf16
+286  45923344  512       bf16    1    1    32   8    /decoder/layers.2/norm3/LayerNormalization_output_0_LayerNormalization_table_bf16
+287  19579920  512       bf16    1    1    32   8    /decoder/layers.2/norm3/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+288  14615552  12800     int32   1    1    3200 1    decoder.layers.2.linear1.bias
+289  27823120  3276800   bf16    512  3200 1    1    onnx::MatMul_2281_bf16
+290  42430992  512       bf16    1    1    32   8    /decoder/layers.2/Mul_1_output_0_GELU_slope_table_bf16
+291  19711504  512       bf16    1    1    32   8    /decoder/layers.2/Mul_1_output_0_GELU_slope_slope_table_bf16
+292  13815808  2048      int32   1    1    512  1    decoder.layers.2.linear2.bias
+293  5921280   3276800   bf16    3200 512  1    1    onnx::MatMul_2282_bf16
+294  46193680  1024      bf16    1    1    512  1    decoder.layers.3.norm1.weight_bf16
+295  59542672  1024      bf16    1    1    512  1    decoder.layers.3.norm1.bias_bf16
+296  45923344  512       bf16    1    1    32   8    /decoder/layers.3/norm1/LayerNormalization_output_0_LayerNormalization_table_bf16
+297  19579920  512       bf16    1    1    32   8    /decoder/layers.3/norm1/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+298  49975952  2048      int32   1    1    512  1    onnx::Add_2302
+299  5396992   524288    bf16    512  512  1    1    onnx::MatMul_2305_bf16
+300  59544720  8192      bf16    1    8    512  1    onnx::Add_2023_1_bf16
+301  9467392   524288    bf16    512  512  1    1    onnx::MatMul_2303_bf16
+302  5394944   2048      int32   1    1    512  1    onnx::Add_2298
+303  4870656   524288    bf16    512  512  1    1    onnx::MatMul_2304_bf16
+304  4868608   2048      int32   1    1    512  1    onnx::Add_2300
+305  43298832  512       bf16    1    1    32   8    /decoder/layers.3/self_attn/Mul_output_0_Mul_slope_table_bf16
+306  43561488  512       bf16    1    1    32   8    /decoder/layers.3/self_attn/Mul_output_0_Mul_slope_slope_table_bf16
+307  45923856  512       bf16    1    1    32   8    /decoder/layers.3/self_attn/Softmax_output_0_Softmax_slope_table_bf16
+308  45924368  512       bf16    1    1    32   8    /decoder/layers.3/self_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+309  35731216  512       bf16    1    1    32   8    /decoder/layers.3/self_attn/Softmax_output_0_Softmax_pow_table_bf16
+310  45931024  512       bf16    1    1    32   8    /decoder/layers.3/self_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+311  52984976  2048      int32   512  1    1    1    decoder.layers.3.self_attn.out_proj.bias
+312  4344320   524288    bf16    512  512  1    1    decoder.layers.3.self_attn.out_proj.weight_fix_bf16
+313  4343296   1024      bf16    1    1    512  1    decoder.layers.3.norm2.weight_bf16
+314  37411600  1024      bf16    1    1    512  1    decoder.layers.3.norm2.bias_bf16
+315  45923344  512       bf16    1    1    32   8    /decoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization_table_bf16
+316  19579920  512       bf16    1    1    32   8    /decoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+317  59544720  8192      bf16    1    8    512  1    onnx::Add_2023_0_bf16
+318  9465344   2048      int32   1    1    512  1    onnx::Add_2340
+319  3819008   524288    bf16    512  512  1    1    onnx::MatMul_2345_bf16
+320  43298832  512       bf16    1    1    32   8    /decoder/layers.3/multihead_attn/Mul_output_0_Mul_slope_table_bf16
+321  43561488  512       bf16    1    1    32   8    /decoder/layers.3/multihead_attn/Mul_output_0_Mul_slope_slope_table_bf16
+322  45923856  512       bf16    1    1    32   8    /decoder/layers.3/multihead_attn/Softmax_output_0_Softmax_slope_table_bf16
+323  45924368  512       bf16    1    1    32   8    /decoder/layers.3/multihead_attn/Softmax_output_0_Softmax_slope_slope_table_bf16
+324  35731216  512       bf16    1    1    32   8    /decoder/layers.3/multihead_attn/Softmax_output_0_Softmax_pow_table_bf16
+325  45931024  512       bf16    1    1    32   8    /decoder/layers.3/multihead_attn/Softmax_output_0_Softmax_pow_mantissa_table_bf16
+326  3816960   2048      int32   512  1    1    1    decoder.layers.3.multihead_attn.out_proj.bias
+327  3292672   524288    bf16    512  512  1    1    decoder.layers.3.multihead_attn.out_proj.weight_fix_bf16
+328  49974928  1024      bf16    1    1    512  1    decoder.layers.3.norm3.weight_bf16
+329  3291648   1024      bf16    1    1    512  1    decoder.layers.3.norm3.bias_bf16
+330  45923344  512       bf16    1    1    32   8    /decoder/layers.3/norm3/LayerNormalization_output_0_LayerNormalization_table_bf16
+331  19579920  512       bf16    1    1    32   8    /decoder/layers.3/norm3/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+332  3278848   12800     int32   1    1    3200 1    decoder.layers.3.linear1.bias
+333  54625424  3276800   bf16    512  3200 1    1    onnx::MatMul_2367_bf16
+334  42430992  512       bf16    1    1    32   8    /decoder/layers.3/Mul_1_output_0_GELU_slope_table_bf16
+335  19711504  512       bf16    1    1    32   8    /decoder/layers.3/Mul_1_output_0_GELU_slope_slope_table_bf16
+336  3276800   2048      int32   1    1    512  1    decoder.layers.3.linear2.bias
+337  0         3276800   bf16    3200 512  1    1    onnx::MatMul_2368_bf16
+338  35734800  1024      bf16    1    1    512  1    decoder.norm.weight_bf16
+339  59540624  1024      bf16    1    1    512  1    decoder.norm.bias_bf16
+340  45923344  512       bf16    1    1    32   8    /decoder/norm/LayerNormalization_output_0_LayerNormalization_table_bf16
+341  19579920  512       bf16    1    1    32   8    /decoder/norm/LayerNormalization_output_0_LayerNormalization_mantissa_table_bf16
+342  14896640  12        int32   1    1    3    1    action_head.bias
+343  14348288  3072      bf16    512  3    1    1    onnx::MatMul_2369_bf16
+
+Program #0
+    batch_num   : 0
+    private_gmem_size: 0
+    shared_gmem_size: 1206272
+    inputs      : image,state,latent
+    outputs     : action_Add_f32
+    routines    :
+     #00  tpu
+        inputs  : image,state,latent
+        outputs : action_Add_f32
+        section : subfunc_0
+
+    tensor_map  :
+        ID   OFFSET      TYPE  N    C    H    W    QSCALE     MEM     NAME
+        000  0           fp32  1    3    224  224  1.000000   io_mem  image
+        001  0           fp32  1    2    1    1    1.000000   io_mem  state
+        002  0           fp32  1    32   1    1    1.000000   io_mem  latent
+        003  0           bf16  1    32   1    1    1.000000   shared  latent/latent_proj/Gemm_output_0_Gemm_bf16
+        004  1205248     bf16  1    512  1    1    1.000000   shared  /latent_proj/Gemm_output_0_Gemm
+        005  1205248     bf16  1    1    512  1    1.000000   shared  /Unsqueeze_output_0_Unsqueeze
+        006  0           bf16  1    2    1    1    1.000000   shared  state/state_encoder/Unsqueeze_output_0_Unsqueeze_bf16
+        007  0           bf16  1    1    2    1    1.000000   shared  /state_encoder/Unsqueeze_output_0_Unsqueeze
+        008  1204224     bf16  1    1    512  1    1.000000   shared  /state_encoder/encoder/encoder.0/Add_output_0_Add
+        009  0           bf16  1    3    224  224  1.000000   shared  image/backbone/backbone.2/Relu_output_0_Relu_bf16
+        010  401408      bf16  1    64   56   56   1.000000   shared  /backbone/backbone.3/MaxPool_output_0_MaxPool
+        011  0           bf16  1    64   56   56   1.000000   shared  /backbone/backbone.4/backbone.4.0/relu/Relu_output_0_Relu
+        012  802816      bf16  1    64   56   56   1.000000   shared  /backbone/backbone.4/backbone.4.0/relu_1/Relu_output_0_Relu
+        013  401408      bf16  1    64   56   56   1.000000   shared  /backbone/backbone.4/backbone.4.1/relu/Relu_output_0_Relu
+        014  0           bf16  1    64   56   56   1.000000   shared  /backbone/backbone.4/backbone.4.1/relu_1/Relu_output_0_Relu
+        015  602112      bf16  1    128  28   28   1.000000   shared  /backbone/backbone.5/backbone.5.0/downsample/downsample.0/Conv_output_0_Conv
+        016  401408      bf16  1    128  28   28   1.000000   shared  /backbone/backbone.5/backbone.5.0/relu/Relu_output_0_Relu
+        017  0           bf16  1    128  28   28   1.000000   shared  /backbone/backbone.5/backbone.5.0/conv2/Conv_output_0_Conv
+        018  401408      bf16  1    128  28   28   1.000000   shared  /backbone/backbone.5/backbone.5.0/relu_1/Relu_output_0_Relu
+        019  200704      bf16  1    128  28   28   1.000000   shared  /backbone/backbone.5/backbone.5.1/relu/Relu_output_0_Relu
+        020  0           bf16  1    128  28   28   1.000000   shared  /backbone/backbone.5/backbone.5.1/conv2/Conv_output_0_Conv
+        021  200704      int8  1    128  28   28   0.033764   shared  /backbone/backbone.5/backbone.5.1/relu_1/Relu_output_0_Relu/backbone/backbone.6/backbone.6.0/relu/Relu_output_0_Relu_si8
+        022  150528      int8  1    256  14   14   0.009609   shared  /backbone/backbone.6/backbone.6.0/downsample/downsample.0/Conv_output_0_Conv
+        023  50176       int8  1    256  14   14   0.020024   shared  /backbone/backbone.6/backbone.6.0/relu/Relu_output_0_Relu
+        024  0           int8  1    256  14   14   0.023248   shared  /backbone/backbone.6/backbone.6.0/conv2/Conv_output_0_Conv
+        025  100352      int8  1    256  14   14   0.028113   shared  /backbone/backbone.6/backbone.6.0/relu_1/Relu_output_0_Relu
+        026  0           int8  1    256  14   14   0.023596   shared  /backbone/backbone.6/backbone.6.1/relu/Relu_output_0_Relu
+        027  50176       int8  1    256  14   14   0.026986   shared  /backbone/backbone.6/backbone.6.1/conv2/Conv_output_0_Conv
+        028  0           int8  1    256  14   14   0.032187   shared  /backbone/backbone.6/backbone.6.1/relu_1/Relu_output_0_Relu
+        029  75264       int8  1    512  7    7    0.024739   shared  /backbone/backbone.7/backbone.7.0/downsample/downsample.0/Conv_output_0_Conv
+        030  50176       int8  1    512  7    7    0.026326   shared  /backbone/backbone.7/backbone.7.0/relu/Relu_output_0_Relu
+        031  0           int8  1    512  7    7    0.031976   shared  /backbone/backbone.7/backbone.7.0/conv2/Conv_output_0_Conv
+        032  50176       int8  1    512  7    7    0.054127   shared  /backbone/backbone.7/backbone.7.0/relu_1/Relu_output_0_Relu
+        033  0           int8  1    512  7    7    0.024988   shared  /backbone/backbone.7/backbone.7.1/relu/Relu_output_0_Relu
+        034  25088       int8  1    512  7    7    0.209986   shared  /backbone/backbone.7/backbone.7.1/conv2/Conv_output_0_Conv
+        035  0           int8  1    512  7    7    0.174012   shared  /backbone/backbone.7/backbone.7.1/relu_1/Relu_output_0_Relu
+        036  50176       bf16  1    512  7    7    1.000000   shared  /backbone/backbone.7/backbone.7.1/relu_1/Relu_output_0_Relu/encoder_img_feat_input_proj/Conv_output_0_Conv_bf16
+        037  0           bf16  1    512  7    7    1.000000   shared  /encoder_img_feat_input_proj/Conv_output_0_Conv
+        038  50176       bf16  1    512  7    7    1.000000   shared  /Add_output_0_Add
+        039  0           bf16  1    1    512  1    1.000000   shared  /state_encoder/encoder/encoder.1/Mul_1_output_0_GELU
+        040  100352      bf16  1    1    512  1    1.000000   shared  /state_encoder/encoder/encoder.2/Add_output_0_Add
+        041  50176       bf16  1    512  49   1    1.000000   shared  /Reshape_output_0_Reshape
+        042  0           bf16  1    49   512  1    1.000000   shared  /Transpose_output_0_Transpose
+        043  261120      bf16  1    51   512  1    1.000000   shared  /Concat_1_output_0_Concat
+        044  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/norm1/LayerNormalization_output_0_LayerNormalization
+        045  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_1_output_0_Transpose
+        046  130560      int8  51   1    512  1    0.036028   shared  /encoder/layers.0/self_attn/Transpose_1_output_0_Transpose/encoder/layers.0/self_attn/Add_2_output_0_Add_si8
+        047  52224       bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/Add_output_0_Add
+        048  52224       bf16  51   1    512  1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_output_0_Transpose
+        049  104448      int8  51   1    512  1    0.037216   shared  /encoder/layers.0/self_attn/Add_2_output_0_Add
+        050  104448      int8  51   8    64   1    0.037216   shared  /encoder/layers.0/self_attn/Reshape_2_output_0_Reshape
+        051  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.0/self_attn/Reshape_2_output_0_Reshape/encoder/layers.0/self_attn/Transpose_3_output_0_Transpose_bf16
+        052  104448      int8  51   1    512  1    0.036143   shared  /encoder/layers.0/self_attn/Transpose_output_0_Transpose/encoder/layers.0/self_attn/Add_output_0_Add_si8
+        053  78336       int8  51   1    512  1    0.050776   shared  /encoder/layers.0/self_attn/Add_1_output_0_Add
+        054  78336       int8  51   8    64   1    0.050776   shared  /encoder/layers.0/self_attn/Reshape_1_output_0_Reshape
+        055  52224       int8  51   1    512  1    0.051500   shared  /encoder/layers.0/self_attn/Add_output_0_Add
+        056  52224       int8  51   8    64   1    0.051500   shared  /encoder/layers.0/self_attn/Reshape_output_0_Reshape
+        057  208896      bf16  8    51   64   1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_3_output_0_Transpose
+        058  156672      bf16  51   8    64   1    1.000000   shared  /encoder/layers.0/self_attn/Reshape_1_output_0_Reshape/encoder/layers.0/self_attn/Transpose_4_output_0_Transpose_bf16
+        059  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.0/self_attn/Reshape_output_0_Reshape/encoder/layers.0/self_attn/Transpose_2_output_0_Transpose_bf16
+        060  104448      bf16  8    51   64   1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_2_output_0_Transpose
+        061  52224       bf16  8    64   51   1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_4_output_0_Transpose
+        062  0           bf16  8    51   64   1    1.000000   shared  /encoder/layers.0/self_attn/Mul_output_0_Mul
+        063  104448      bf16  8    51   51   1    1.000000   shared  /encoder/layers.0/self_attn/MatMul_3_output_0_MatMul
+        064  0           bf16  8    51   51   1    1.000000   shared  /encoder/layers.0/self_attn/Softmax_output_0_Softmax
+        065  52224       bf16  8    51   64   1    1.000000   shared  /encoder/layers.0/self_attn/MatMul_4_output_0_MatMul
+        066  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_5_output_0_Transpose
+        067  0           bf16  51   512  1    1    1.000000   shared  /encoder/layers.0/self_attn/Reshape_3_output_0_Reshape
+        068  78336       int8  51   512  1    1    0.037216   shared  /encoder/layers.0/self_attn/Reshape_3_output_0_Reshape/encoder/layers.0/self_attn/Gemm_output_0_Gemm_si8
+        069  52224       int8  51   512  1    1    0.064060   shared  /encoder/layers.0/self_attn/Gemm_output_0_Gemm
+        070  52224       int8  51   1    512  1    0.064060   shared  /encoder/layers.0/self_attn/Reshape_4_output_0_Reshape
+        071  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.0/self_attn/Reshape_4_output_0_Reshape/encoder/layers.0/self_attn/Transpose_6_output_0_Transpose_bf16
+        072  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/self_attn/Transpose_6_output_0_Transpose
+        073  652800      bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/Add_1_output_0_Add
+        074  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/norm2/LayerNormalization_output_0_LayerNormalization
+        075  163200      int8  1    51   512  1    0.035915   shared  /encoder/layers.0/norm2/LayerNormalization_output_0_LayerNormalization/encoder/layers.0/linear1/Add_output_0_Add_si8
+        076  0           int8  1    51   3200 1    0.030535   shared  /encoder/layers.0/linear1/Add_output_0_Add
+        077  326400      bf16  1    51   3200 1    1.000000   shared  /encoder/layers.0/linear1/Add_output_0_Add/encoder/layers.0/Mul_1_output_0_GELU_bf16
+        078  0           bf16  1    51   3200 1    1.000000   shared  /encoder/layers.0/Mul_1_output_0_GELU
+        079  326400      int8  1    51   3200 1    0.014368   shared  /encoder/layers.0/Mul_1_output_0_GELU/encoder/layers.0/linear2/Add_output_0_Add_si8
+        080  489600      int8  1    51   512  1    0.039409   shared  /encoder/layers.0/linear2/Add_output_0_Add
+        081  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/linear2/Add_output_0_Add/encoder/layers.0/Add_3_output_0_Add_bf16
+        082  261120      bf16  1    51   512  1    1.000000   shared  /encoder/layers.0/Add_3_output_0_Add
+        083  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/norm1/LayerNormalization_output_0_LayerNormalization
+        084  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_1_output_0_Transpose
+        085  130560      int8  51   1    512  1    0.037335   shared  /encoder/layers.1/self_attn/Transpose_1_output_0_Transpose/encoder/layers.1/self_attn/Add_2_output_0_Add_si8
+        086  52224       bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/Add_output_0_Add
+        087  52224       bf16  51   1    512  1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_output_0_Transpose
+        088  104448      int8  51   1    512  1    0.036274   shared  /encoder/layers.1/self_attn/Add_2_output_0_Add
+        089  104448      int8  51   8    64   1    0.036274   shared  /encoder/layers.1/self_attn/Reshape_2_output_0_Reshape
+        090  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.1/self_attn/Reshape_2_output_0_Reshape/encoder/layers.1/self_attn/Transpose_3_output_0_Transpose_bf16
+        091  104448      int8  51   1    512  1    0.036524   shared  /encoder/layers.1/self_attn/Transpose_output_0_Transpose/encoder/layers.1/self_attn/Add_output_0_Add_si8
+        092  78336       int8  51   1    512  1    0.040867   shared  /encoder/layers.1/self_attn/Add_1_output_0_Add
+        093  78336       int8  51   8    64   1    0.040867   shared  /encoder/layers.1/self_attn/Reshape_1_output_0_Reshape
+        094  52224       int8  51   1    512  1    0.047589   shared  /encoder/layers.1/self_attn/Add_output_0_Add
+        095  52224       int8  51   8    64   1    0.047589   shared  /encoder/layers.1/self_attn/Reshape_output_0_Reshape
+        096  208896      bf16  8    51   64   1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_3_output_0_Transpose
+        097  156672      bf16  51   8    64   1    1.000000   shared  /encoder/layers.1/self_attn/Reshape_1_output_0_Reshape/encoder/layers.1/self_attn/Transpose_4_output_0_Transpose_bf16
+        098  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.1/self_attn/Reshape_output_0_Reshape/encoder/layers.1/self_attn/Transpose_2_output_0_Transpose_bf16
+        099  104448      bf16  8    51   64   1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_2_output_0_Transpose
+        100  52224       bf16  8    64   51   1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_4_output_0_Transpose
+        101  0           bf16  8    51   64   1    1.000000   shared  /encoder/layers.1/self_attn/Mul_output_0_Mul
+        102  104448      bf16  8    51   51   1    1.000000   shared  /encoder/layers.1/self_attn/MatMul_3_output_0_MatMul
+        103  0           bf16  8    51   51   1    1.000000   shared  /encoder/layers.1/self_attn/Softmax_output_0_Softmax
+        104  52224       bf16  8    51   64   1    1.000000   shared  /encoder/layers.1/self_attn/MatMul_4_output_0_MatMul
+        105  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_5_output_0_Transpose
+        106  0           bf16  51   512  1    1    1.000000   shared  /encoder/layers.1/self_attn/Reshape_3_output_0_Reshape
+        107  78336       int8  51   512  1    1    0.033884   shared  /encoder/layers.1/self_attn/Reshape_3_output_0_Reshape/encoder/layers.1/self_attn/Gemm_output_0_Gemm_si8
+        108  52224       int8  51   512  1    1    0.040563   shared  /encoder/layers.1/self_attn/Gemm_output_0_Gemm
+        109  52224       int8  51   1    512  1    0.040563   shared  /encoder/layers.1/self_attn/Reshape_4_output_0_Reshape
+        110  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.1/self_attn/Reshape_4_output_0_Reshape/encoder/layers.1/self_attn/Transpose_6_output_0_Transpose_bf16
+        111  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/self_attn/Transpose_6_output_0_Transpose
+        112  652800      bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/Add_1_output_0_Add
+        113  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization
+        114  163200      int8  1    51   512  1    0.036857   shared  /encoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization/encoder/layers.1/linear1/Add_output_0_Add_si8
+        115  0           int8  1    51   3200 1    0.028503   shared  /encoder/layers.1/linear1/Add_output_0_Add
+        116  326400      bf16  1    51   3200 1    1.000000   shared  /encoder/layers.1/linear1/Add_output_0_Add/encoder/layers.1/Mul_1_output_0_GELU_bf16
+        117  0           bf16  1    51   3200 1    1.000000   shared  /encoder/layers.1/Mul_1_output_0_GELU
+        118  326400      int8  1    51   3200 1    0.017417   shared  /encoder/layers.1/Mul_1_output_0_GELU/encoder/layers.1/linear2/Add_output_0_Add_si8
+        119  489600      int8  1    51   512  1    0.037175   shared  /encoder/layers.1/linear2/Add_output_0_Add
+        120  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/linear2/Add_output_0_Add/encoder/layers.1/Add_3_output_0_Add_bf16
+        121  261120      bf16  1    51   512  1    1.000000   shared  /encoder/layers.1/Add_3_output_0_Add
+        122  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/norm1/LayerNormalization_output_0_LayerNormalization
+        123  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_1_output_0_Transpose
+        124  130560      int8  51   1    512  1    0.037960   shared  /encoder/layers.2/self_attn/Transpose_1_output_0_Transpose/encoder/layers.2/self_attn/Add_2_output_0_Add_si8
+        125  52224       bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/Add_output_0_Add
+        126  52224       bf16  51   1    512  1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_output_0_Transpose
+        127  104448      int8  51   1    512  1    0.038305   shared  /encoder/layers.2/self_attn/Add_2_output_0_Add
+        128  104448      int8  51   8    64   1    0.038305   shared  /encoder/layers.2/self_attn/Reshape_2_output_0_Reshape
+        129  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.2/self_attn/Reshape_2_output_0_Reshape/encoder/layers.2/self_attn/Transpose_3_output_0_Transpose_bf16
+        130  104448      int8  51   1    512  1    0.037928   shared  /encoder/layers.2/self_attn/Transpose_output_0_Transpose/encoder/layers.2/self_attn/Add_output_0_Add_si8
+        131  78336       int8  51   1    512  1    0.051209   shared  /encoder/layers.2/self_attn/Add_1_output_0_Add
+        132  78336       int8  51   8    64   1    0.051209   shared  /encoder/layers.2/self_attn/Reshape_1_output_0_Reshape
+        133  52224       int8  51   1    512  1    0.046775   shared  /encoder/layers.2/self_attn/Add_output_0_Add
+        134  52224       int8  51   8    64   1    0.046775   shared  /encoder/layers.2/self_attn/Reshape_output_0_Reshape
+        135  208896      bf16  8    51   64   1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_3_output_0_Transpose
+        136  156672      bf16  51   8    64   1    1.000000   shared  /encoder/layers.2/self_attn/Reshape_1_output_0_Reshape/encoder/layers.2/self_attn/Transpose_4_output_0_Transpose_bf16
+        137  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.2/self_attn/Reshape_output_0_Reshape/encoder/layers.2/self_attn/Transpose_2_output_0_Transpose_bf16
+        138  104448      bf16  8    51   64   1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_2_output_0_Transpose
+        139  52224       bf16  8    64   51   1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_4_output_0_Transpose
+        140  0           bf16  8    51   64   1    1.000000   shared  /encoder/layers.2/self_attn/Mul_output_0_Mul
+        141  104448      bf16  8    51   51   1    1.000000   shared  /encoder/layers.2/self_attn/MatMul_3_output_0_MatMul
+        142  0           bf16  8    51   51   1    1.000000   shared  /encoder/layers.2/self_attn/Softmax_output_0_Softmax
+        143  52224       bf16  8    51   64   1    1.000000   shared  /encoder/layers.2/self_attn/MatMul_4_output_0_MatMul
+        144  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_5_output_0_Transpose
+        145  0           bf16  51   512  1    1    1.000000   shared  /encoder/layers.2/self_attn/Reshape_3_output_0_Reshape
+        146  78336       int8  51   512  1    1    0.029609   shared  /encoder/layers.2/self_attn/Reshape_3_output_0_Reshape/encoder/layers.2/self_attn/Gemm_output_0_Gemm_si8
+        147  52224       int8  51   512  1    1    0.034896   shared  /encoder/layers.2/self_attn/Gemm_output_0_Gemm
+        148  52224       int8  51   1    512  1    0.034896   shared  /encoder/layers.2/self_attn/Reshape_4_output_0_Reshape
+        149  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.2/self_attn/Reshape_4_output_0_Reshape/encoder/layers.2/self_attn/Transpose_6_output_0_Transpose_bf16
+        150  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/self_attn/Transpose_6_output_0_Transpose
+        151  652800      bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/Add_1_output_0_Add
+        152  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization
+        153  163200      int8  1    51   512  1    0.032557   shared  /encoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization/encoder/layers.2/linear1/Add_output_0_Add_si8
+        154  0           int8  1    51   3200 1    0.026907   shared  /encoder/layers.2/linear1/Add_output_0_Add
+        155  326400      bf16  1    51   3200 1    1.000000   shared  /encoder/layers.2/linear1/Add_output_0_Add/encoder/layers.2/Mul_1_output_0_GELU_bf16
+        156  0           bf16  1    51   3200 1    1.000000   shared  /encoder/layers.2/Mul_1_output_0_GELU
+        157  326400      int8  1    51   3200 1    0.025039   shared  /encoder/layers.2/Mul_1_output_0_GELU/encoder/layers.2/linear2/Add_output_0_Add_si8
+        158  489600      int8  1    51   512  1    0.033116   shared  /encoder/layers.2/linear2/Add_output_0_Add
+        159  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/linear2/Add_output_0_Add/encoder/layers.2/Add_3_output_0_Add_bf16
+        160  261120      bf16  1    51   512  1    1.000000   shared  /encoder/layers.2/Add_3_output_0_Add
+        161  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/norm1/LayerNormalization_output_0_LayerNormalization
+        162  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_1_output_0_Transpose
+        163  130560      int8  51   1    512  1    0.040150   shared  /encoder/layers.3/self_attn/Transpose_1_output_0_Transpose/encoder/layers.3/self_attn/Add_2_output_0_Add_si8
+        164  52224       bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/Add_output_0_Add
+        165  52224       bf16  51   1    512  1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_output_0_Transpose
+        166  104448      int8  51   1    512  1    0.028351   shared  /encoder/layers.3/self_attn/Add_2_output_0_Add
+        167  104448      int8  51   8    64   1    0.028351   shared  /encoder/layers.3/self_attn/Reshape_2_output_0_Reshape
+        168  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.3/self_attn/Reshape_2_output_0_Reshape/encoder/layers.3/self_attn/Transpose_3_output_0_Transpose_bf16
+        169  104448      int8  51   1    512  1    0.032908   shared  /encoder/layers.3/self_attn/Transpose_output_0_Transpose/encoder/layers.3/self_attn/Add_output_0_Add_si8
+        170  78336       int8  51   1    512  1    0.038868   shared  /encoder/layers.3/self_attn/Add_1_output_0_Add
+        171  78336       int8  51   8    64   1    0.038868   shared  /encoder/layers.3/self_attn/Reshape_1_output_0_Reshape
+        172  52224       int8  51   1    512  1    0.043227   shared  /encoder/layers.3/self_attn/Add_output_0_Add
+        173  52224       int8  51   8    64   1    0.043227   shared  /encoder/layers.3/self_attn/Reshape_output_0_Reshape
+        174  208896      bf16  8    51   64   1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_3_output_0_Transpose
+        175  156672      bf16  51   8    64   1    1.000000   shared  /encoder/layers.3/self_attn/Reshape_1_output_0_Reshape/encoder/layers.3/self_attn/Transpose_4_output_0_Transpose_bf16
+        176  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.3/self_attn/Reshape_output_0_Reshape/encoder/layers.3/self_attn/Transpose_2_output_0_Transpose_bf16
+        177  104448      bf16  8    51   64   1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_2_output_0_Transpose
+        178  52224       bf16  8    64   51   1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_4_output_0_Transpose
+        179  0           bf16  8    51   64   1    1.000000   shared  /encoder/layers.3/self_attn/Mul_output_0_Mul
+        180  104448      bf16  8    51   51   1    1.000000   shared  /encoder/layers.3/self_attn/MatMul_3_output_0_MatMul
+        181  0           bf16  8    51   51   1    1.000000   shared  /encoder/layers.3/self_attn/Softmax_output_0_Softmax
+        182  52224       bf16  8    51   64   1    1.000000   shared  /encoder/layers.3/self_attn/MatMul_4_output_0_MatMul
+        183  0           bf16  51   8    64   1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_5_output_0_Transpose
+        184  0           bf16  51   512  1    1    1.000000   shared  /encoder/layers.3/self_attn/Reshape_3_output_0_Reshape
+        185  78336       int8  51   512  1    1    0.021654   shared  /encoder/layers.3/self_attn/Reshape_3_output_0_Reshape/encoder/layers.3/self_attn/Gemm_output_0_Gemm_si8
+        186  52224       int8  51   512  1    1    0.032516   shared  /encoder/layers.3/self_attn/Gemm_output_0_Gemm
+        187  52224       int8  51   1    512  1    0.032516   shared  /encoder/layers.3/self_attn/Reshape_4_output_0_Reshape
+        188  0           bf16  51   1    512  1    1.000000   shared  /encoder/layers.3/self_attn/Reshape_4_output_0_Reshape/encoder/layers.3/self_attn/Transpose_6_output_0_Transpose_bf16
+        189  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/self_attn/Transpose_6_output_0_Transpose
+        190  652800      bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/Add_1_output_0_Add
+        191  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization
+        192  163200      int8  1    51   512  1    0.038447   shared  /encoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization/encoder/layers.3/linear1/Add_output_0_Add_si8
+        193  0           int8  1    51   3200 1    0.034370   shared  /encoder/layers.3/linear1/Add_output_0_Add
+        194  326400      bf16  1    51   3200 1    1.000000   shared  /encoder/layers.3/linear1/Add_output_0_Add/encoder/layers.3/Mul_1_output_0_GELU_bf16
+        195  0           bf16  1    51   3200 1    1.000000   shared  /encoder/layers.3/Mul_1_output_0_GELU
+        196  326400      int8  1    51   3200 1    0.024956   shared  /encoder/layers.3/Mul_1_output_0_GELU/encoder/layers.3/linear2/Add_output_0_Add_si8
+        197  0           int8  1    51   512  1    0.030224   shared  /encoder/layers.3/linear2/Add_output_0_Add
+        198  52224       bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/linear2/Add_output_0_Add/encoder/layers.3/Add_3_output_0_Add_bf16
+        199  0           bf16  1    51   512  1    1.000000   shared  /encoder/layers.3/Add_3_output_0_Add
+        200  104448      bf16  1    51   512  1    1.000000   shared  /encoder/norm/LayerNormalization_output_0_LayerNormalization
+        201  104448      bf16  51   1    512  1    1.000000   shared  /decoder/layers.0/multihead_attn/Transpose_2_output_0_Transpose
+        202  0           bf16  51   1    512  1    1.000000   shared  /decoder/layers.3/multihead_attn/Add_2_output_0_Add
+        203  0           bf16  51   8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Reshape_2_output_0_Reshape
+        204  417792      bf16  8    51   64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Transpose_2_output_0_Transpose
+        205  156672      int8  51   1    512  1    0.032570   shared  /decoder/layers.0/multihead_attn/Transpose_2_output_0_Transpose/decoder/layers.0/multihead_attn/Add_2_output_0_Add_si8
+        206  52224       bf16  1    51   512  1    1.000000   shared  /decoder/layers.0/Add_3_output_0_Add
+        207  52224       bf16  51   1    512  1    1.000000   shared  /decoder/layers.0/multihead_attn/Transpose_1_output_0_Transpose
+        208  0           bf16  51   1    512  1    1.000000   shared  /decoder/layers.3/multihead_attn/Add_1_output_0_Add
+        209  0           bf16  51   8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Reshape_1_output_0_Reshape
+        210  365568      bf16  8    64   51   1    1.000000   shared  /decoder/layers.3/multihead_attn/Transpose_3_output_0_Transpose
+        211  26112       int8  51   1    512  1    0.034784   shared  /decoder/layers.2/multihead_attn/Add_2_output_0_Add
+        212  26112       int8  51   8    64   1    0.034784   shared  /decoder/layers.2/multihead_attn/Reshape_2_output_0_Reshape
+        213  182784      int8  51   1    512  1    0.026412   shared  /decoder/layers.1/multihead_attn/Add_2_output_0_Add
+        214  182784      int8  51   8    64   1    0.026412   shared  /decoder/layers.1/multihead_attn/Reshape_2_output_0_Reshape
+        215  0           int8  51   1    512  1    0.042804   shared  /decoder/layers.0/multihead_attn/Add_2_output_0_Add
+        216  0           int8  51   8    64   1    0.042804   shared  /decoder/layers.0/multihead_attn/Reshape_2_output_0_Reshape
+        217  104448      bf16  51   8    64   1    1.000000   shared  /decoder/layers.0/multihead_attn/Reshape_2_output_0_Reshape/decoder/layers.0/multihead_attn/Transpose_4_output_0_Transpose_bf16
+        218  156672      int8  51   1    512  1    0.032935   shared  /decoder/layers.0/multihead_attn/Transpose_1_output_0_Transpose/decoder/layers.0/multihead_attn/Add_1_output_0_Add_si8
+        219  52224       bf16  51   8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Reshape_2_output_0_Reshape/decoder/layers.2/multihead_attn/Transpose_2_output_0_Transpose_bf16
+        220  0           bf16  51   8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Reshape_2_output_0_Reshape/decoder/layers.1/multihead_attn/Transpose_2_output_0_Transpose_bf16
+        221  313344      bf16  8    51   64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Transpose_2_output_0_Transpose
+        222  470016      int8  51   1    512  1    0.028354   shared  /decoder/layers.2/multihead_attn/Add_1_output_0_Add
+        223  470016      int8  51   8    64   1    0.028354   shared  /decoder/layers.2/multihead_attn/Reshape_1_output_0_Reshape
+        224  26112       int8  51   1    512  1    0.038760   shared  /decoder/layers.1/multihead_attn/Add_1_output_0_Add
+        225  26112       int8  51   8    64   1    0.038760   shared  /decoder/layers.1/multihead_attn/Reshape_1_output_0_Reshape
+        226  0           int8  51   1    512  1    0.048214   shared  /decoder/layers.0/multihead_attn/Add_1_output_0_Add
+        227  0           int8  51   8    64   1    0.048214   shared  /decoder/layers.0/multihead_attn/Reshape_1_output_0_Reshape
+        228  261120      bf16  8    51   64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Transpose_2_output_0_Transpose
+        229  208896      bf16  8    51   64   1    1.000000   shared  /decoder/layers.0/multihead_attn/Transpose_4_output_0_Transpose
+        230  156672      bf16  51   8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Reshape_1_output_0_Reshape/decoder/layers.2/multihead_attn/Transpose_3_output_0_Transpose_bf16
+        231  104448      bf16  51   8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Reshape_1_output_0_Reshape/decoder/layers.1/multihead_attn/Transpose_3_output_0_Transpose_bf16
+        232  52224       bf16  51   8    64   1    1.000000   shared  /decoder/layers.0/multihead_attn/Reshape_1_output_0_Reshape/decoder/layers.0/multihead_attn/Transpose_5_output_0_Transpose_bf16
+        233  0           bf16  8    64   51   1    1.000000   shared  /decoder/layers.0/multihead_attn/Transpose_5_output_0_Transpose
+        234  52224       bf16  8    8    51   1    1.000000   shared  /decoder/layers.0/multihead_attn/MatMul_3_output_0_MatMul
+        235  8192        bf16  8    8    51   1    1.000000   shared  /decoder/layers.0/multihead_attn/Softmax_output_0_Softmax
+        236  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.0/multihead_attn/MatMul_4_output_0_MatMul
+        237  208896      bf16  8    8    64   1    1.000000   shared  /decoder/layers.0/multihead_attn/Transpose_6_output_0_Transpose
+        238  208896      bf16  8    512  1    1    1.000000   shared  /decoder/layers.0/multihead_attn/Reshape_3_output_0_Reshape
+        239  52224       bf16  8    64   51   1    1.000000   shared  /decoder/layers.2/multihead_attn/Transpose_3_output_0_Transpose
+        240  0           bf16  8    64   51   1    1.000000   shared  /decoder/layers.1/multihead_attn/Transpose_3_output_0_Transpose
+        241  217088      int8  8    512  1    1    0.040716   shared  /decoder/layers.0/multihead_attn/Reshape_3_output_0_Reshape/decoder/layers.0/multihead_attn/Gemm_output_0_Gemm_si8
+        242  223232      int8  8    512  1    1    0.065745   shared  /decoder/layers.0/multihead_attn/Gemm_output_0_Gemm
+        243  223232      int8  8    1    512  1    0.065745   shared  /decoder/layers.0/multihead_attn/Reshape_4_output_0_Reshape
+        244  215040      bf16  8    1    512  1    1.000000   shared  /decoder/layers.0/multihead_attn/Reshape_4_output_0_Reshape/decoder/layers.0/multihead_attn/Transpose_7_output_0_Transpose_bf16
+        245  215040      bf16  1    8    512  1    1.000000   shared  /decoder/layers.0/multihead_attn/Transpose_7_output_0_Transpose
+        246  206848      bf16  1    8    512  1    1.000000   shared  /decoder/layers.0/Add_4_output_0_Add
+        247  104448      bf16  1    8    512  1    1.000000   shared  /decoder/layers.0/norm3/LayerNormalization_output_0_LayerNormalization
+        248  215040      int8  1    8    512  1    0.037227   shared  /decoder/layers.0/norm3/LayerNormalization_output_0_LayerNormalization/decoder/layers.0/linear1/Add_output_0_Add_si8
+        249  104448      int8  1    8    3200 1    0.076552   shared  /decoder/layers.0/linear1/Add_output_0_Add
+        250  155648      bf16  1    8    3200 1    1.000000   shared  /decoder/layers.0/linear1/Add_output_0_Add/decoder/layers.0/Mul_1_output_0_GELU_bf16
+        251  104448      bf16  1    8    3200 1    1.000000   shared  /decoder/layers.0/Mul_1_output_0_GELU
+        252  155648      int8  1    8    3200 1    0.043500   shared  /decoder/layers.0/Mul_1_output_0_GELU/decoder/layers.0/linear2/Add_output_0_Add_si8
+        253  181248      int8  1    8    512  1    0.257415   shared  /decoder/layers.0/linear2/Add_output_0_Add
+        254  104448      bf16  1    8    512  1    1.000000   shared  /decoder/layers.0/linear2/Add_output_0_Add/decoder/layers.0/Add_6_output_0_Add_bf16
+        255  145408      bf16  1    8    512  1    1.000000   shared  /decoder/layers.0/Add_6_output_0_Add
+        256  104448      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/norm1/LayerNormalization_output_0_LayerNormalization
+        257  104448      bf16  8    1    512  1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_1_output_0_Transpose
+        258  124928      int8  8    1    512  1    0.065165   shared  /decoder/layers.1/self_attn/Transpose_1_output_0_Transpose/decoder/layers.1/self_attn/Add_2_output_0_Add_si8
+        259  112640      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/Add_output_0_Add
+        260  112640      bf16  8    1    512  1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_output_0_Transpose
+        261  120832      int8  8    1    512  1    0.022834   shared  /decoder/layers.1/self_attn/Add_2_output_0_Add
+        262  120832      int8  8    8    64   1    0.022834   shared  /decoder/layers.1/self_attn/Reshape_2_output_0_Reshape
+        263  104448      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Reshape_2_output_0_Reshape/decoder/layers.1/self_attn/Transpose_3_output_0_Transpose_bf16
+        264  120832      int8  8    1    512  1    0.069351   shared  /decoder/layers.1/self_attn/Transpose_output_0_Transpose/decoder/layers.1/self_attn/Add_output_0_Add_si8
+        265  116736      int8  8    1    512  1    0.044911   shared  /decoder/layers.1/self_attn/Add_1_output_0_Add
+        266  116736      int8  8    8    64   1    0.044911   shared  /decoder/layers.1/self_attn/Reshape_1_output_0_Reshape
+        267  112640      int8  8    1    512  1    0.037282   shared  /decoder/layers.1/self_attn/Add_output_0_Add
+        268  112640      int8  8    8    64   1    0.037282   shared  /decoder/layers.1/self_attn/Reshape_output_0_Reshape
+        269  137216      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_3_output_0_Transpose
+        270  129024      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Reshape_1_output_0_Reshape/decoder/layers.1/self_attn/Transpose_4_output_0_Transpose_bf16
+        271  104448      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Reshape_output_0_Reshape/decoder/layers.1/self_attn/Transpose_2_output_0_Transpose_bf16
+        272  120832      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_2_output_0_Transpose
+        273  112640      bf16  8    64   8    1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_4_output_0_Transpose
+        274  104448      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Mul_output_0_Mul
+        275  120832      bf16  8    8    8    1    1.000000   shared  /decoder/layers.1/self_attn/MatMul_3_output_0_MatMul
+        276  104448      bf16  8    8    8    1    1.000000   shared  /decoder/layers.1/self_attn/Softmax_output_0_Softmax
+        277  112640      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/MatMul_4_output_0_MatMul
+        278  104448      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_5_output_0_Transpose
+        279  104448      bf16  8    512  1    1    1.000000   shared  /decoder/layers.1/self_attn/Reshape_3_output_0_Reshape
+        280  116736      int8  8    512  1    1    0.021547   shared  /decoder/layers.1/self_attn/Reshape_3_output_0_Reshape/decoder/layers.1/self_attn/Gemm_output_0_Gemm_si8
+        281  112640      int8  8    512  1    1    0.165725   shared  /decoder/layers.1/self_attn/Gemm_output_0_Gemm
+        282  112640      int8  8    1    512  1    0.165725   shared  /decoder/layers.1/self_attn/Reshape_4_output_0_Reshape
+        283  104448      bf16  8    1    512  1    1.000000   shared  /decoder/layers.1/self_attn/Reshape_4_output_0_Reshape/decoder/layers.1/self_attn/Transpose_6_output_0_Transpose_bf16
+        284  104448      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/self_attn/Transpose_6_output_0_Transpose
+        285  120832      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/Add_1_output_0_Add
+        286  112640      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/norm2/LayerNormalization_output_0_LayerNormalization
+        287  104448      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/Add_2_output_0_Add
+        288  104448      bf16  8    1    512  1    1.000000   shared  /decoder/layers.1/multihead_attn/Transpose_output_0_Transpose
+        289  116736      int8  8    1    512  1    0.078945   shared  /decoder/layers.1/multihead_attn/Transpose_output_0_Transpose/decoder/layers.1/multihead_attn/Add_output_0_Add_si8
+        290  112640      int8  8    1    512  1    0.034935   shared  /decoder/layers.1/multihead_attn/Add_output_0_Add
+        291  112640      int8  8    8    64   1    0.034935   shared  /decoder/layers.1/multihead_attn/Reshape_output_0_Reshape
+        292  104448      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Reshape_output_0_Reshape/decoder/layers.1/multihead_attn/Transpose_1_output_0_Transpose_bf16
+        293  112640      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Transpose_1_output_0_Transpose
+        294  104448      bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Mul_output_0_Mul
+        295  112640      bf16  8    8    51   1    1.000000   shared  /decoder/layers.1/multihead_attn/MatMul_3_output_0_MatMul
+        296  0           bf16  8    8    51   1    1.000000   shared  /decoder/layers.1/multihead_attn/Softmax_output_0_Softmax
+        297  8192        bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/MatMul_4_output_0_MatMul
+        298  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.1/multihead_attn/Transpose_4_output_0_Transpose
+        299  0           bf16  8    512  1    1    1.000000   shared  /decoder/layers.1/multihead_attn/Reshape_3_output_0_Reshape
+        300  108544      int8  8    512  1    1    0.025535   shared  /decoder/layers.1/multihead_attn/Reshape_3_output_0_Reshape/decoder/layers.1/multihead_attn/Gemm_output_0_Gemm_si8
+        301  104448      int8  8    512  1    1    0.178389   shared  /decoder/layers.1/multihead_attn/Gemm_output_0_Gemm
+        302  104448      int8  8    1    512  1    0.178389   shared  /decoder/layers.1/multihead_attn/Reshape_4_output_0_Reshape
+        303  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.1/multihead_attn/Reshape_4_output_0_Reshape/decoder/layers.1/multihead_attn/Transpose_5_output_0_Transpose_bf16
+        304  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/multihead_attn/Transpose_5_output_0_Transpose
+        305  104448      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/Add_3_output_0_Add
+        306  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/norm3/LayerNormalization_output_0_LayerNormalization
+        307  313344      bf16  1    8    3200 1    1.000000   shared  /decoder/layers.1/linear1/Add_output_0_Add
+        308  0           bf16  1    8    3200 1    1.000000   shared  /decoder/layers.1/Mul_1_output_0_GELU
+        309  321536      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/linear2/Add_output_0_Add
+        310  313344      bf16  1    8    512  1    1.000000   shared  /decoder/layers.1/Add_5_output_0_Add
+        311  8192        bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/norm1/LayerNormalization_output_0_LayerNormalization
+        312  8192        bf16  8    1    512  1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_1_output_0_Transpose
+        313  16384       int8  8    1    512  1    0.093112   shared  /decoder/layers.2/self_attn/Transpose_1_output_0_Transpose/decoder/layers.2/self_attn/Add_2_output_0_Add_si8
+        314  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/Add_output_0_Add
+        315  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_output_0_Transpose
+        316  8192        int8  8    1    512  1    0.025726   shared  /decoder/layers.2/self_attn/Add_2_output_0_Add
+        317  8192        int8  8    8    64   1    0.025726   shared  /decoder/layers.2/self_attn/Reshape_2_output_0_Reshape
+        318  40960       bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Reshape_2_output_0_Reshape/decoder/layers.2/self_attn/Transpose_3_output_0_Transpose_bf16
+        319  12288       int8  8    1    512  1    0.095781   shared  /decoder/layers.2/self_attn/Transpose_output_0_Transpose/decoder/layers.2/self_attn/Add_output_0_Add_si8
+        320  0           int8  8    1    512  1    0.021577   shared  /decoder/layers.2/self_attn/Add_1_output_0_Add
+        321  0           int8  8    8    64   1    0.021577   shared  /decoder/layers.2/self_attn/Reshape_1_output_0_Reshape
+        322  8192        int8  8    1    512  1    0.022402   shared  /decoder/layers.2/self_attn/Add_output_0_Add
+        323  8192        int8  8    8    64   1    0.022402   shared  /decoder/layers.2/self_attn/Reshape_output_0_Reshape
+        324  32768       bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_3_output_0_Transpose
+        325  24576       bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Reshape_1_output_0_Reshape/decoder/layers.2/self_attn/Transpose_4_output_0_Transpose_bf16
+        326  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Reshape_output_0_Reshape/decoder/layers.2/self_attn/Transpose_2_output_0_Transpose_bf16
+        327  16384       bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_2_output_0_Transpose
+        328  8192        bf16  8    64   8    1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_4_output_0_Transpose
+        329  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Mul_output_0_Mul
+        330  40960       bf16  8    8    8    1    1.000000   shared  /decoder/layers.2/self_attn/MatMul_3_output_0_MatMul
+        331  0           bf16  8    8    8    1    1.000000   shared  /decoder/layers.2/self_attn/Softmax_output_0_Softmax
+        332  8192        bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/MatMul_4_output_0_MatMul
+        333  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_5_output_0_Transpose
+        334  0           bf16  8    512  1    1    1.000000   shared  /decoder/layers.2/self_attn/Reshape_3_output_0_Reshape
+        335  12288       int8  8    512  1    1    0.023272   shared  /decoder/layers.2/self_attn/Reshape_3_output_0_Reshape/decoder/layers.2/self_attn/Gemm_output_0_Gemm_si8
+        336  8192        int8  8    512  1    1    0.231510   shared  /decoder/layers.2/self_attn/Gemm_output_0_Gemm
+        337  8192        int8  8    1    512  1    0.231510   shared  /decoder/layers.2/self_attn/Reshape_4_output_0_Reshape
+        338  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.2/self_attn/Reshape_4_output_0_Reshape/decoder/layers.2/self_attn/Transpose_6_output_0_Transpose_bf16
+        339  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/self_attn/Transpose_6_output_0_Transpose
+        340  16384       bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/Add_1_output_0_Add
+        341  8192        bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/norm2/LayerNormalization_output_0_LayerNormalization
+        342  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/Add_2_output_0_Add
+        343  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.2/multihead_attn/Transpose_output_0_Transpose
+        344  12288       int8  8    1    512  1    0.100380   shared  /decoder/layers.2/multihead_attn/Transpose_output_0_Transpose/decoder/layers.2/multihead_attn/Add_output_0_Add_si8
+        345  8192        int8  8    1    512  1    0.023638   shared  /decoder/layers.2/multihead_attn/Add_output_0_Add
+        346  8192        int8  8    8    64   1    0.023638   shared  /decoder/layers.2/multihead_attn/Reshape_output_0_Reshape
+        347  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Reshape_output_0_Reshape/decoder/layers.2/multihead_attn/Transpose_1_output_0_Transpose_bf16
+        348  8192        bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Transpose_1_output_0_Transpose
+        349  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Mul_output_0_Mul
+        350  8192        bf16  8    8    51   1    1.000000   shared  /decoder/layers.2/multihead_attn/MatMul_3_output_0_MatMul
+        351  0           bf16  8    8    51   1    1.000000   shared  /decoder/layers.2/multihead_attn/Softmax_output_0_Softmax
+        352  313344      bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/MatMul_4_output_0_MatMul
+        353  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.2/multihead_attn/Transpose_4_output_0_Transpose
+        354  0           bf16  8    512  1    1    1.000000   shared  /decoder/layers.2/multihead_attn/Reshape_3_output_0_Reshape
+        355  12288       int8  8    512  1    1    0.029542   shared  /decoder/layers.2/multihead_attn/Reshape_3_output_0_Reshape/decoder/layers.2/multihead_attn/Gemm_output_0_Gemm_si8
+        356  8192        int8  8    512  1    1    0.263336   shared  /decoder/layers.2/multihead_attn/Gemm_output_0_Gemm
+        357  8192        int8  8    1    512  1    0.263336   shared  /decoder/layers.2/multihead_attn/Reshape_4_output_0_Reshape
+        358  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.2/multihead_attn/Reshape_4_output_0_Reshape/decoder/layers.2/multihead_attn/Transpose_5_output_0_Transpose_bf16
+        359  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/multihead_attn/Transpose_5_output_0_Transpose
+        360  102400      bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/Add_3_output_0_Add
+        361  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/norm3/LayerNormalization_output_0_LayerNormalization
+        362  51200       bf16  1    8    3200 1    1.000000   shared  /decoder/layers.2/linear1/Add_output_0_Add
+        363  0           bf16  1    8    3200 1    1.000000   shared  /decoder/layers.2/Mul_1_output_0_GELU
+        364  51200       bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/linear2/Add_output_0_Add
+        365  32768       bf16  1    8    512  1    1.000000   shared  /decoder/layers.2/Add_5_output_0_Add
+        366  16384       bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/norm1/LayerNormalization_output_0_LayerNormalization
+        367  16384       bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_1_output_0_Transpose
+        368  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/self_attn/Add_2_output_0_Add
+        369  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Reshape_2_output_0_Reshape
+        370  24576       bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_3_output_0_Transpose
+        371  8192        bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/Add_output_0_Add
+        372  8192        bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_output_0_Transpose
+        373  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/self_attn/Add_output_0_Add
+        374  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Reshape_output_0_Reshape
+        375  16384       bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_2_output_0_Transpose
+        376  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/self_attn/Add_1_output_0_Add
+        377  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Reshape_1_output_0_Reshape
+        378  8192        bf16  8    64   8    1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_4_output_0_Transpose
+        379  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Mul_output_0_Mul
+        380  16384       bf16  8    8    8    1    1.000000   shared  /decoder/layers.3/self_attn/MatMul_3_output_0_MatMul
+        381  8192        bf16  8    8    8    1    1.000000   shared  /decoder/layers.3/self_attn/Softmax_output_0_Softmax
+        382  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/MatMul_4_output_0_MatMul
+        383  8192        bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_5_output_0_Transpose
+        384  8192        bf16  8    512  1    1    1.000000   shared  /decoder/layers.3/self_attn/Reshape_3_output_0_Reshape
+        385  0           bf16  8    512  1    1    1.000000   shared  /decoder/layers.3/self_attn/Gemm_output_0_Gemm
+        386  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/self_attn/Transpose_6_output_0_Transpose
+        387  16384       bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/Add_1_output_0_Add
+        388  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/norm2/LayerNormalization_output_0_LayerNormalization
+        389  8192        bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/Add_2_output_0_Add
+        390  8192        bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/multihead_attn/Transpose_output_0_Transpose
+        391  0           bf16  8    1    512  1    1.000000   shared  /decoder/layers.3/multihead_attn/Add_output_0_Add
+        392  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Reshape_output_0_Reshape
+        393  8192        bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Transpose_1_output_0_Transpose
+        394  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Mul_output_0_Mul
+        395  24576       bf16  8    8    51   1    1.000000   shared  /decoder/layers.3/multihead_attn/MatMul_3_output_0_MatMul
+        396  8192        bf16  8    8    51   1    1.000000   shared  /decoder/layers.3/multihead_attn/Softmax_output_0_Softmax
+        397  0           bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/MatMul_4_output_0_MatMul
+        398  8192        bf16  8    8    64   1    1.000000   shared  /decoder/layers.3/multihead_attn/Transpose_4_output_0_Transpose
+        399  8192        bf16  8    512  1    1    1.000000   shared  /decoder/layers.3/multihead_attn/Reshape_3_output_0_Reshape
+        400  0           bf16  8    512  1    1    1.000000   shared  /decoder/layers.3/multihead_attn/Gemm_output_0_Gemm
+        401  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/multihead_attn/Transpose_5_output_0_Transpose
+        402  102400      bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/Add_3_output_0_Add
+        403  0           bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/norm3/LayerNormalization_output_0_LayerNormalization
+        404  51200       bf16  1    8    3200 1    1.000000   shared  /decoder/layers.3/linear1/Add_output_0_Add
+        405  0           bf16  1    8    3200 1    1.000000   shared  /decoder/layers.3/Mul_1_output_0_GELU
+        406  51200       bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/linear2/Add_output_0_Add
+        407  8192        bf16  1    8    512  1    1.000000   shared  /decoder/layers.3/Add_5_output_0_Add
+        408  0           bf16  1    8    512  1    1.000000   shared  /decoder/norm/LayerNormalization_output_0_LayerNormalization
+        409  8192        bf16  1    8    3    1    1.000000   shared  action_Add
+        410  0           fp32  1    8    3    1    1.000000   io_mem  action_Add_f32
