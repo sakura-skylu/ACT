@@ -168,44 +168,43 @@ Assertion failed: 0 (../../src/soc/common/cvi_device_mem.cpp: mem_alloc_raw: 451
 - 将 `sha256sum` 移至所有模型推理完成并释放内存**之后**执行，保证加载模型前全局物理页分配器无大块 `PageCache` 碎片；
 - 同时通过阅读 `os/StarryOS/kernel/src/pseudofs/proc.rs` 发现，StarryOS 的 `/proc/meminfo` 将 `UsageKind::Dma` 计入总已用内存且定义 `MemAvailable = MemFree + PageCache`——因此在 `act_e2e_infer.c` 中加入模型加载前 / 加载后 / 清理后的 `/proc/meminfo` 采样，用 `MemAvailable` 差值准确剥离 `PageCache` 波动，首次在 StarryOS 上测得可靠的 DMA + 运行时内存占用及清理归还数据。
 
-### 5.3 StarryOS 10.0.0 vs Buildroot 5.10.4 实板完整数据对照
+### 5.3 StarryOS 10.0.0 vs Buildroot 5.10.4 实板完整数据对照（v1 & v2 双轮实测）
 
-完整原始日志见 [evidence/starry-e2e.log](../evidence/starry-e2e.log) 与 [evidence/buildroot-e2e-smoke.log](../evidence/buildroot-e2e-smoke.log)：
+完整原始日志见 [evidence/starry-e2e-v2.log](../evidence/starry-e2e-v2.log)、[evidence/buildroot-e2e-v2.log](../evidence/buildroot-e2e-v2.log) 与 [evidence/starry-e2e.log](../evidence/starry-e2e.log)：
 
-| 指标 | Buildroot · `stage7` | StarryOS · `stage7` | Buildroot · `late34_encoder_ffn` | **StarryOS · `late34_encoder_ffn`** |
-|---|---:|---:|---:|---:|
-| 操作系统 | Linux 5.10.4-tag- | **StarryOS 10.0.0** | Linux 5.10.4-tag- | **StarryOS 10.0.0** |
-| 可执行文件大小 | 55,520 B | 55,520 B | 55,520 B | **55,520 B** |
-| 模型文件大小 | 91,439,160 B | 91,439,160 B | 76,090,128 B | **76,090,128 B** |
-| 模型冷加载耗时 | 8,174.3 ms | 26,190.6 ms | 6,789.4 ms | **21,296.6 ms**（-4.9 s） |
-| 预处理耗时 (320×240 JPEG→NCHW) | 25.2–42.6 ms | 78.9–119.9 ms | 25.1–26.2 ms | **61.2–79.2 ms** |
-| **TPU 前向均值 / P95** | 76.90 / 76.94 ms | 80.06 / 80.21 ms | **63.55 / 63.57 ms** | **66.84 / 67.03 ms** |
-| 后处理耗时 | 0.004 ms | 0.018 ms | 0.004 ms | **0.018 ms** |
-| **端到端耗时 (前向+前后处理)** | 102.1–119.5 ms | 159.0–200.0 ms | **88.7–89.8 ms** | **128.1–146.1 ms** |
-| 进程峰值 RSS | 3,576 KiB | 2,788 KiB | 3,608 KiB | **3,092 KiB** |
-| 运行时 ION / DMA 占用 | 88.77 MiB (ION) | 97.07 MiB (`MemAvail` Δ) | 74.14 MiB (ION) | **82.12 MiB** (`MemAvail` Δ) |
-| 退出后内存释放核验 | ION = `0 B` | 残留 `123 KiB` (~99.9% 释放) | ION = `0 B` | **残留 `90 KiB` (~99.9% 释放)** |
-| `frame_000000` (FP32 `+0.009020 LEFT`) | `+0.008691` **LEFT** | `+0.008691` **LEFT** | `+0.008691` **LEFT** | `+0.008691` **LEFT** |
-| `frame_000227` (FP32 `-0.005805 RIGHT`) | `-0.005762` **RIGHT** | `-0.005762` **RIGHT** | `-0.005762` **RIGHT** | `-0.005762` **RIGHT** |
-| 跨 OS 输出二进制一致性 | — | **逐字节一致 (`cmp` 0)** | — | **逐字节一致 (`cmp` 0)** |
+| 指标 | StarryOS · `stage7` (R1 v1) | StarryOS · `late34_encoder_ffn` (R1 v2) | **StarryOS · `late34_enc_all_dec0_ffn_dec012_attn` (R2 高精度)** | **StarryOS · `late234_enc_all_dec01_ffn` (R2 速度均衡)** | **StarryOS · `late234_enc_all_dec012_ffn` (R2 极速极省)** | Buildroot 同最优模型 (`late234_enc_all_dec012_ffn` v2) |
+|---|---:|---:|---:|---:|---:|---:|
+| 操作系统 | StarryOS 10.0.0 | StarryOS 10.0.0 | **StarryOS 10.0.0** | **StarryOS 10.0.0** | **StarryOS 10.0.0** | Linux 5.10.4-tag- |
+| 可执行文件大小 | 55,520 B | 67,880 B | **67,880 B** | **67,880 B** | **67,880 B** | 67,880 B |
+| 模型文件大小 | 91,439,160 B | 76,090,128 B | **63,601,160 B** | **64,726,304 B** | **61,437,576 B** | 61,437,576 B |
+| 模型冷加载耗时（热加载） | 26,190.6 ms | 21,376.3 ms | **17,575.3 ms**（9,904 ms） | **17,974.5 ms**（16,213 ms） | **17,000.1 ms**（14,042 ms） | 5,492.6 ms |
+| 稳态预处理 (`decode`+`resize`+`copy`) | 78.9–119.9 ms | 52.61 ms (34.4+**11.0**+6.6) | **52.38 ms** (34.2+**11.1**+6.6) | **53.36 ms** (35.2+**11.2**+6.6) | **53.04 ms** (34.6+**11.4**+7.1) | 21.75 ms (11.9+9.3+0.62) |
+| **TPU 前向均值 / P95** | 80.06 / 80.21 ms | 66.85 / 67.12 ms | **63.13 / 63.22 ms** (`<65`) | **56.74 / 56.97 ms** (`<60`) | **56.05 / 56.39 ms** (`<57`) | 53.00 / 53.01 ms |
+| 端到端耗时（串行稳态） | 159.0–200.0 ms | 119.62 ms | **115.63 ms** | **110.27 ms** | **109.19 ms** | 74.76 ms |
+| 端到端耗时（`--pipeline` 20 帧） | — | 138.22 ms (7.23 FPS) | **113.32 ms (8.82 FPS)** | **111.83 ms (8.94 FPS)** | **107.38 ms (9.31 FPS)** | **55.03 ms (18.17 FPS)** |
+| 进程峰值 RSS（串行） | 2,788 KiB | 3,828 KiB | **3,948 KiB** | **3,880 KiB** | **3,884 KiB** | 4,224 KiB |
+| **精确 DMA / ION 增量** | 97.07 MiB (`MemAvail` Δ) | 74.14 MiB (`77,746,176 B`) | **62.22 MiB** (`65,245,184 B`) | **63.31 MiB** (`66,383,872 B`) | **60.17 MiB** (`63,094,784 B`) | 60.17 MiB (`63,094,784 B`) |
+| **退出后 DMA / ION 释放核验** | 残留 123 KiB | **`starry_dma_retained = 0 B`** | **`starry_dma_retained = 0 B`** | **`starry_dma_retained = 0 B`** | **`starry_dma_retained = 0 B`** | `ion_after = 0 B` |
+| `frame_000000` (FP32 `+0.009020 LEFT`) | `+0.008691` **LEFT** | `+0.008691` **LEFT** | **`+0.008691` LEFT** | **`+0.010742` LEFT** | **`+0.010254` LEFT** | `+0.010254` **LEFT** |
+| `frame_000227` (FP32 `-0.005805 RIGHT`) | `-0.005762` **RIGHT** | `-0.005762` **RIGHT** | **`-0.006250` RIGHT** | **`-0.005078` RIGHT** | **`-0.005273` RIGHT** | `-0.005273` **RIGHT** |
+| 跨 OS 输出二进制一致性 | 逐字节一致 (`cmp` 0) | 逐字节一致 (`cmp` 0) | **串行 & 流水线均逐字节一致** | **串行 & 流水线均逐字节一致** | **串行 & 流水线均逐字节一致** | 基准 |
 
 ### 5.4 StarryOS 内核级性能瓶颈精确归因与补丁集
 
 通过对照同一二进制、同一模型在 StarryOS 10.0.0 与 Buildroot 5.10.4 上的实测数据，并深入审查 `rcore-os/tgoskits`（commit `93ad9be`）源码及板级 DTB（`licheerv-nano-sg2002.dtb` vs Buildroot `linux-live.dtb`），我们彻底坐实了此前所有系统级差距的内核代码根因：
 
 1. **TPU 纯前向高度接近 Linux**：`stage7`（80.06 vs 76.90 ms，+3.16 ms）与 `late34_encoder_ffn`（66.84 vs 63.55 ms，+3.29 ms）的差异高度稳定在 ~3.2 ms，说明 StarryOS `/dev/cvi-tpu0` 的提交与中断等待路径已非常高效。
-2. **CPU 预处理慢 2.4–3×（61–79 ms vs 25–26 ms）、后处理慢 4.5×（0.018 vs 0.004 ms）及冷加载偏慢的共同内核根因——`/dev/ion` 非缓存映射与 `cache_flush` 空桩**：
-   - `drivers/tpu/sg2002-tpu/src/tpu/device.rs:341-371` 中的 `cache_flush_paddr` / `cache_invalidate_paddr` 仅执行了 `fence iorw, iorw` 内存屏障，未发出平头哥 C906 物理地址数据缓存维护指令（而同仓库 `components/axcpu/src/arch/riscv64/cache.rs:35` 已完整实现了 `th.dcache.cpa` `0x0295000b` / `th.dcache.cipa` `0x02b5000b` + `th.sync.is` `0x01b0000b`）；
-   - 受此限制，`os/StarryOS/kernel/src/file/ion.rs:87` 与 `os/StarryOS/kernel/src/pseudofs/dev/ion/device.rs:306` 将全部 `/dev/ion` 缓冲区强制映射为非缓存的 `DeviceMmap::Physical(..., None)`（同时遗漏了 `Some(Arc<IonBuffer>)` VMA 生命周期锚点，存在先 `close(fd)` 后访问 `mmap` 的悬空风险）；
-   - 这导致 v1 预处理中 150,528 次跨 200 KB 平面的 4 字节写入、后处理 24 次 `float` 读取以及 `CVI_NN_RegisterModel` 写入 76 MB 模型权重全部退化为非缓存总线事务。
-3. **冷加载差距（21.3 s vs 6.8 s）的叠加因素**：除上述向非缓存 ION 缓冲拷贝 76 MB 权重外，实核 `licheerv-nano-sg2002.dtb` 与 Buildroot `linux-live.dtb` 的 `cvitek,cv181x-sd` 均配置 `max-frequency = 25 MHz`（`0x17d7840`），Linux 5.10 达到了 11.2 MB/s（接近 25 MHz 4-bit SD 理论峰值 12.5 MB/s 的 90%），而 StarryOS `rsext4` + `cv181x-sdhci` 有效读盘吞吐约 3.5 MB/s；通过 Round 2 模型瘦身（76.1 MB → **61.4–63.6 MB**）与内核补丁可进一步缩短冷加载。
-4. **StarryOS 原生内存可观测性发现与内核补丁（[patches/](../patches/README.md)）**：
-   - 核查 `os/StarryOS/kernel/src/pseudofs/proc.rs:2183` 发现 StarryOS 原生提供了 `/proc/meminfo2`（直接输出 `allocator.usages()` 中的 `UsageKind::Dma`）；`act_e2e_infer.c` v2 已自动兼容读取 `/proc/ion` 与 `/proc/meminfo2`；
-   - 我们针对 `tgoskits` (`93ad9be`) 编写并通过 `git apply --check` 校验了两份外科手术式内核补丁：
-     - [0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch](../patches/0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch)：在 `Sg2002Tpu` 中接入真实的 C906 `th.dcache.cpa` / `th.dcache.cipa` + `th.sync.is` 刷/失效实现，并将 `/dev/ion` 升级为带 VMA 引用锚点的 `DeviceMmap::PhysicalCached(..., Some(retainer))`；
-     - [0002-starryos-proc-ion-observability.patch](../patches/0002-starryos-proc-ion-observability.patch)：在 `proc.rs`（`#[cfg(feature = "sg2002")]`）暴露与 Linux debugfs 格式一致的 `/proc/ion`（`buffers:<n> used:<bytes>`）。
+2. **实板拆分计时直接证伪“CPU 降频猜想”，并实证非缓存 `/dev/ion` 映射 11× 写入惩罚**：
+   - 在 `starry-e2e-v2.log` 中，StarryOS 上运行于普通可缓存堆内存的纯 CPU 视觉缩放与归一化 **`resize_norm_ms` 仅为 `11.04–11.35 ms`**，与 Buildroot（`9.16–9.32 ms`）几乎持平，证明 C906 CPU 算力在 StarryOS 下完全正常；
+   - 然而将同样的 602 KB NCHW 缓冲 `memcpy` 写入 `/dev/ion` 时，Buildroot 仅需 **`0.62 ms`**（~970 MB/s），而 StarryOS 需 **`6.56–7.18 ms`**（~85 MB/s，**慢 11×**），且读 24 个 `float` 后处理慢 4.5×（`0.020 vs 0.005 ms`）——与我们在内核源码定位的 `DeviceMmap::Physical(..., None)` 非缓存映射根因（源于 `drivers/tpu/sg2002-tpu/src/tpu/device.rs:341-371` 的 `cache_flush_paddr` / `cache_invalidate_paddr` 仅为 `fence iorw, iorw` 空桩，未接入 `components/axcpu/src/arch/riscv64/cache.rs:35` 已实现的 C906 `th.dcache.cpa` / `th.dcache.cipa`）形成完美硬件闭环！
+3. **单核调度与 TPU 等待轮询对多线程重叠的影响**：
+   - Buildroot 下 `--pipeline` 将 21.7 ms 预处理几乎 100% 隐藏在 53.0 ms TPU 前向之后（`mean_wait_pre_ms = 1.09 ms`，稳态 **18.17 FPS**）；
+   - StarryOS 下同一 `--pipeline` 仅获得部分重叠（`late234_enc_all_dec012_ffn` 从 109.19 ms 降至 **107.38 ms / 9.31 FPS**，`mean_wait_pre_ms = 33.8 ms`、`mean_copy_ms = 16.3 ms`）。核查 `drivers/tpu/sg2002-tpu/src/tpu/device.rs:274-306` 发现，StarryOS TPU 驱动在 `wait_irq` 路径采用周期唤醒轮询（`wait_irq_blocking(WAIT_POLL_INTERVAL_US)` + MMIO 兜底），在单核 C906 上与后台预处理线程的 VFS/ext4 小块读盘（`decode_ms = 34.6 ms`）产生 CPU 与内核锁竞争；若在实车链路跳过磁盘 JPEG 解码、直接输入摄像头 RGB 帧，未改内核的 StarryOS 稳态端到端为 `11.35 + 7.10 + 56.13 =` **`74.6 ms`（~13.4 FPS）**。
+4. **StarryOS `/proc/meminfo2` 精确零泄漏观测与内核补丁集（[patches/](../patches/README.md)）**：
+   - 借助 StarryOS 原生 `/proc/meminfo2`（`proc.rs:2183`），`act_e2e_infer` v2 在 StarryOS 上直接测得全部 4 组模型的 `starry_dma_delta_bytes` 与 Linux ION debugfs **逐字节完全相等**，且退出后全部 **`starry_dma_retained_bytes = 0`**；
+   - 针对 `tgoskits` (`93ad9be`) 交付了两份经 `git apply --check` 校验的内核补丁：[0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch](../patches/0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch) 与 [0002-starryos-proc-ion-observability.patch](../patches/0002-starryos-proc-ion-observability.patch)。
 
-> **实测边界诚实说明**：表 5.3 中的 StarryOS 10.0.0 实板数据来自未打补丁官方内核 + Round 1 模型 + `act_e2e_infer` v1（[evidence/starry-e2e.log](../evidence/starry-e2e.log)）；Round 2 双达标模型与 `act_e2e_infer` v2（含 `--pipeline` 18.17 FPS）已完成全量 Buildroot 实板回归与逐字节核验（[evidence/buildroot-e2e-v2.log](../evidence/buildroot-e2e-v2.log)），StarryOS v2 自动化脚本 [scripts/run_starry_e2e_v2.sh](../scripts/run_starry_e2e_v2.sh) 与 [scripts/uEnv-e2e-v2.txt](../scripts/uEnv-e2e-v2.txt) 亦已预置至板卡 `/mnt/data/.../e2e/`，可在现场有物理复位条件时一键完成 StarryOS 实板复测。
+> **实测边界诚实说明**：表 5.3 全部 StarryOS 10.0.0 实板数据（含 Round 2 三组双达标模型与 20 帧 `--pipeline`）均在未打补丁的 StarryOS 10.0.0 官方镜像上实板采集并通过逐字节核验（[evidence/starry-e2e-v2.log](../evidence/starry-e2e-v2.log)）；`patches/` 内核补丁集已完成 `tgoskits` (`93ad9be`) 源码静态校验，重编 `starry-act.fit` 并测出补丁前后对比列为下一步工作。
 
 ---
 
@@ -218,8 +217,8 @@ Assertion failed: 0 (../../src/soc/common/cvi_device_mem.cpp: mem_alloc_raw: 451
 - **OS 内核深度归因与可应用补丁**：除规避 StarryOS `PageCache`/DMA 连续页竞争 `ENOMEM` 外，进一步定位 `sg2002-tpu` 缺少平头哥 C906 dcache 指令导致 `/dev/ion` 被迫非缓存映射的根因，并交付两份经 `git apply --check` 验证的 `tgoskits` 内核补丁。
 
 **后续工作**：
-1. 在现场物理复位保障下使用 [scripts/uEnv-e2e-v2.txt](../scripts/uEnv-e2e-v2.txt) 执行 [scripts/run_starry_e2e_v2.sh](../scripts/run_starry_e2e_v2.sh)，采齐 Round 2 双达标模型与 `--pipeline` 在 StarryOS 10.0.0 上的实板日志；
-2. 将 [patches/](../patches/README.md) 应用至 `tgoskits` 重编 `starry-act.fit`，实板验证可缓存 `/dev/ion` 映射与 `/proc/ion` 带来的冷加载与预处理加速；
+1. 将 [patches/](../patches/README.md) 细化（按 `ION_FLAG_CACHED` 标志区分可缓存/非缓存映射并复用 `axklib` 接口）后应用至 `tgoskits` 重编 `starry-act.fit`、向 StarryOS 上游提交内核 PR，并实板对比补丁前后的 `copy_in_ms`（当前 6.6–7.1 ms vs Linux 0.62 ms）与冷加载加速；
+2. 优化 StarryOS `sg2002-tpu` 单核中断阻塞等待（取代周期轮询），释放 `--pipeline` 多线程在 StarryOS 上的完整重叠潜力（向 Buildroot 18.17 FPS 对齐）；
 3. 在 StarryOS 内核为 `/dev/ion` 实现独立 Carveout 预留堆（对齐 DTB `ion-region` `0x6900000` / 105 MiB），并将 Buildroot 已验通的硬件 VPSS 零拷贝链路移植至 StarryOS，接入真实 MIPI/UVC 摄像头与底盘串口控制闭环。
 
 ---

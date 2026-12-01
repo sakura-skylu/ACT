@@ -90,11 +90,13 @@ validate() {
     run_model late34_encoder_ffn "$work/targeted/late34_encoder_ffn.cvimodel" "$outdir" || rc=1
     run_model late34_enc_all_dec0_ffn_dec012_attn "$work/round2/late34_enc_all_dec0_ffn_dec012_attn.cvimodel" "$outdir" || rc=1
     run_model late234_enc_all_dec01_ffn "$work/round2/late234_enc_all_dec01_ffn.cvimodel" "$outdir" || rc=1
+    run_model late234_enc_all_dec012_ffn "$work/round2/late234_enc_all_dec012_ffn.cvimodel" "$outdir" || rc=1
     say_console "=== ACT_STARRY_E2E_V2_SHA256 ==="
     sha256sum "$e2e/act_e2e_infer_v2" \
         "$work/targeted/late34_encoder_ffn.cvimodel" \
         "$work/round2/late34_enc_all_dec0_ffn_dec012_attn.cvimodel" \
         "$work/round2/late234_enc_all_dec01_ffn.cvimodel" \
+        "$work/round2/late234_enc_all_dec012_ffn.cvimodel" \
         "$base/inputs/frame_000000.jpg" \
         "$base/inputs/frame_000227.jpg" || true
     sync
