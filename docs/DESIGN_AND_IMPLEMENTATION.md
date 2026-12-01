@@ -200,24 +200,29 @@ Assertion failed: 0 (../../src/soc/common/cvi_device_mem.cpp: mem_alloc_raw: 451
 3. **单核调度与 TPU 等待轮询对多线程重叠的影响**：
    - Buildroot 下 `--pipeline` 将 21.7 ms 预处理几乎 100% 隐藏在 53.0 ms TPU 前向之后（`mean_wait_pre_ms = 1.09 ms`，稳态 **18.17 FPS**）；
    - StarryOS 下同一 `--pipeline` 仅获得部分重叠（`late234_enc_all_dec012_ffn` 从 109.19 ms 降至 **107.38 ms / 9.31 FPS**，`mean_wait_pre_ms = 33.8 ms`、`mean_copy_ms = 16.3 ms`）。核查 `drivers/tpu/sg2002-tpu/src/tpu/device.rs:274-306` 发现，StarryOS TPU 驱动在 `wait_irq` 路径采用周期唤醒轮询（`wait_irq_blocking(WAIT_POLL_INTERVAL_US)` + MMIO 兜底），在单核 C906 上与后台预处理线程的 VFS/ext4 小块读盘（`decode_ms = 34.6 ms`）产生 CPU 与内核锁竞争；若在实车链路跳过磁盘 JPEG 解码、直接输入摄像头 RGB 帧，未改内核的 StarryOS 稳态端到端为 `11.35 + 7.10 + 56.13 =` **`74.6 ms`（~13.4 FPS）**。
-4. **StarryOS `/proc/meminfo2` 精确零泄漏观测与内核补丁集（[patches/](../patches/README.md)）**：
-   - 借助 StarryOS 原生 `/proc/meminfo2`（`proc.rs:2183`），`act_e2e_infer` v2 在 StarryOS 上直接测得全部 4 组模型的 `starry_dma_delta_bytes` 与 Linux ION debugfs **逐字节完全相等**，且退出后全部 **`starry_dma_retained_bytes = 0`**；
-   - 针对 `tgoskits` (`93ad9be`) 交付了两份经 `git apply --check` 校验的内核补丁：[0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch](../patches/0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch) 与 [0002-starryos-proc-ion-observability.patch](../patches/0002-starryos-proc-ion-observability.patch)。
+4. **StarryOS 内核补丁集实板编译与闭环验收（[patches/](../patches/README.md) & [evidence/starry-e2e-patched.log](../evidence/starry-e2e-patched.log)）**：
+   - 基于 `rcore-os/tgoskits` (`93ad9be`) 实现了两份文件集互不重叠、零编译警告（`-D warnings`）的内核补丁：
+     - **补丁 0001**（`0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch`）：在 `sg2002-tpu` 与 StarryOS `/dev/ion` 路径保留并传递用户态传入的 `ION_FLAG_CACHED (1)`；同步修复 `file/ion.rs`、`pseudofs/dev/ion/device.rs` 与 **`syscall/mm/mmap.rs`（`IonBufferFile` 专用快速路径原本硬编码 `MappingFlags::UNCACHED`）**，同时挂载 `Some(Arc<IonBuffer>)` 锚定 VMA 生命周期；并在 `pseudofs/dev/tpu/device.rs` 的 4 个缓存 ioctl 及 `submit_dmabuf` 中经 `phys_ram_ranges()` 边界校验后调用 `ax_hal::mem::dcache_range` 执行平头哥 C906 `th.dcache.cpa` / `th.dcache.cipa` + `th.sync.is` 维护；
+     - **补丁 0002**（`0002-starryos-proc-ion-observability.patch`）：在 `sg2002-tpu` 增加 `IonBufferManager::stats()`，在 `pseudofs/proc.rs`（`#[cfg(feature = "sg2002")]`）注册 `/proc/ion` 输出 `buffers:<n> used:<bytes>`。
+   - 打包为独立实验内核 `starry-act-patched.fit`（SHA-256 `ffd59e06...`）一次性安全引导实板验收，对比未打补丁原版（`starry-e2e-v2.log`）与补丁版（`starry-e2e-patched.log`）：
+     - **串行 `copy_in_ms` 暴降 10.6–11.4×（追平 Linux）**：全部 4 个模型从 `6.56–7.13 ms` 降至 **`0.623–0.627 ms`**（与 Buildroot `0.62 ms` 完全齐平）；
+     - **20 帧 `--pipeline` `mean_copy_ms` 加速 11.2–15.0×，端到端吞吐提升 +8.6% 至 +26.8%**：`late34_encoder_ffn` 从 `7.23 → 9.17 FPS`（`mean_copy_ms` `18.36 → 1.56 ms`），`late234_enc_all_dec01_ffn` 从 `8.94 → 9.86 FPS`（`mean_copy_ms` `16.84 → 1.12 ms`），`late234_enc_all_dec012_ffn` 从 `9.31 → 10.13 FPS`（`mean_frame_ms = 98.70 ms`，在 StarryOS 上突破 **10 FPS / <100 ms**）；不含磁盘 JPEG 解码的纯摄像头帧端到端降至 **`68.0 ms`（~14.7 FPS）**；
+     - **100% DMA 缓存一致与零泄漏**：全部 4 模型 ×（串行 + 20 帧流水线）8 组输出均通过 `BITEXACT_MATCH`（与 Buildroot `cmp` 0 字节差异）；`/proc/ion` 实测占用与 Linux debugfs 逐字节相等（`77,730,040` / `65,229,560` / `66,367,096` / `63,078,776 B`），退出后 `ion_bytes_after_cleanup=0` 且 `starry_dma_retained_bytes=0`。
 
-> **实测边界诚实说明**：表 5.3 全部 StarryOS 10.0.0 实板数据（含 Round 2 三组双达标模型与 20 帧 `--pipeline`）均在未打补丁的 StarryOS 10.0.0 官方镜像上实板采集并通过逐字节核验（[evidence/starry-e2e-v2.log](../evidence/starry-e2e-v2.log)）；`patches/` 内核补丁集已完成 `tgoskits` (`93ad9be`) 源码静态校验，重编 `starry-act.fit` 并测出补丁前后对比列为下一步工作。
+> **实测边界诚实说明**：本项目同时保留未打补丁 StarryOS 10.0.0 官方镜像实板日志（[evidence/starry-e2e-v2.log](../evidence/starry-e2e-v2.log)）与打补丁重编内核 `starry-act-patched.fit` 的实板日志（[evidence/starry-e2e-patched.log](../evidence/starry-e2e-patched.log)），所有对照指标均为 SG2002 真机实测数据；开发板原版 `starry-act.fit`、`/boot/boot.sd` 及 `/boot/fip.bin` 全程未改动。
 
 ---
 
 ## 6. 结论与后续演进方向
 
 本项目在国产操作系统 StarryOS 10.0.0 与 SG2002 硬件平台上完成了 ACT 模型的纯 C 端到端 TPU 适配与全栈优化：
-- **功能完整与跨 OS 一致**：纯 C 零 Python 程序（v1 54.2 KiB / v2 66.3 KiB）在 StarryOS 10.0.0 与 Buildroot 上跑通原始 320×240 JPEG + 原始机器人状态到转向决策闭环，输出逐字节一致、与 PyTorch FP32 方向完全一致；
+- **功能完整与跨 OS 一致**：纯 C 零 Python 程序（v1 54.2 KiB / v2 66.3 KiB）在 StarryOS 10.0.0（原版与内核补丁版）及 Buildroot 上跑通原始 320×240 JPEG + 原始机器人状态到转向决策闭环，输出逐字节一致、与 PyTorch FP32 方向完全一致；
 - **量化同时突破 `<65 ms` 与 `<65 MiB` 且 0 反转**：通过 21 组两轮混合精度消融精确归因 Decoder 末层 `layers.3` 为 59 次反转唯一根因，构建出 `late34_enc_all_dec0_ffn_dec012_attn`（**59.94–60.27 ms / 62.22 MiB ION / 0 反转 / P99 0.00290 / RMSE 0.000908**）与 `late234_enc_all_dec01_ffn` / `late234_enc_all_dec012_ffn`（**53.00–53.92 ms / 60.17–63.31 MiB ION / 0 反转**）；
 - **端到端实时吞吐翻倍**：v2 缓存暂存 + `count=2/3/4` 行序特化将纯视觉预处理压至 **9.2 ms**，2-slot 双缓冲 CPU/TPU 重叠流水线将 Buildroot 端到端原始 JPEG 推理推进至 **55.03 ms（18.17 FPS，较初版串行提升 +62.2%）**，且与串行输出逐字节一致；
-- **OS 内核深度归因与可应用补丁**：除规避 StarryOS `PageCache`/DMA 连续页竞争 `ENOMEM` 外，进一步定位 `sg2002-tpu` 缺少平头哥 C906 dcache 指令导致 `/dev/ion` 被迫非缓存映射的根因，并交付两份经 `git apply --check` 验证的 `tgoskits` 内核补丁。
+- **OS 内核深度归因、补丁实板闭环与上游就绪**：除规避 StarryOS `PageCache`/DMA 连续页竞争 `ENOMEM` 外，打通 `ION_FLAG_CACHED` + `mmap.rs` + `ax_hal::mem::dcache_range`（平头哥 C906 dcache）+ VMA `Arc<IonBuffer>` 锚点 + `/proc/ion` 全链路并在 SG2002 真机实测验证：`copy_in_ms` 提速 **11.4×**（`7.10 → 0.624 ms`，追平 Linux），流水线吞吐提升 **+8.6% 至 +26.8%**（突破 **10.13 FPS**），8/8 组输出逐字节一致且退出释放归零。
 
 **后续工作**：
-1. 将 [patches/](../patches/README.md) 细化（按 `ION_FLAG_CACHED` 标志区分可缓存/非缓存映射并复用 `axklib` 接口）后应用至 `tgoskits` 重编 `starry-act.fit`、向 StarryOS 上游提交内核 PR，并实板对比补丁前后的 `copy_in_ms`（当前 6.6–7.1 ms vs Linux 0.62 ms）与冷加载加速；
+1. 将已完成实板验证的两份独立补丁（[patches/0001](../patches/0001-sg2002-tpu-thead-dcache-and-cached-ion-mmap.patch) 与 [patches/0002](../patches/0002-starryos-proc-ion-observability.patch)）正式向上游 `rcore-os/tgoskits` 提交 PR；
 2. 优化 StarryOS `sg2002-tpu` 单核中断阻塞等待（取代周期轮询），释放 `--pipeline` 多线程在 StarryOS 上的完整重叠潜力（向 Buildroot 18.17 FPS 对齐）；
 3. 在 StarryOS 内核为 `/dev/ion` 实现独立 Carveout 预留堆（对齐 DTB `ion-region` `0x6900000` / 105 MiB），并将 Buildroot 已验通的硬件 VPSS 零拷贝链路移植至 StarryOS，接入真实 MIPI/UVC 摄像头与底盘串口控制闭环。
 

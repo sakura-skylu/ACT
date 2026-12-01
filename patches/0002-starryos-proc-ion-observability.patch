@@ -1,13 +1,3 @@
-From: ACT Optimization Team <act@local>
-Subject: [PATCH 2/2] starryos: expose /proc/ion buffer count and byte usage
-
-Base commit: tgoskits 93ad9be
-
-Exposes live ION allocation count and total byte usage via `/proc/ion`
-(`buffers:<n> used:<bytes>`), matching the `used:<bytes>` format used by
-Linux CV181x ION debugfs so userspace inference benchmarks can verify
-exact ION occupancy and zero-leak cleanup on StarryOS.
-
 diff --git a/drivers/tpu/sg2002-tpu/src/ion/buffer.rs b/drivers/tpu/sg2002-tpu/src/ion/buffer.rs
 index 127db8c..90959fe 100644
 --- a/drivers/tpu/sg2002-tpu/src/ion/buffer.rs
